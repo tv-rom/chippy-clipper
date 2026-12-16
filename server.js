@@ -13,7 +13,7 @@ const PORT = +process.env.PORT || 3000;
 const DATA = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const MAX = (+process.env.MAX_GB || 20) * 1024 ** 3, PART_MAX = 64 * 1024 ** 2, DOC_MAX = 512 * 1024;
 
-const DB = path.join(DATA, 'db'), AUDIO = path.join(DATA, 'audio'), COLS = ['recordings', 'moments', 'comments', 'waves', 'layers'];
+const DB = path.join(DATA, 'db'), AUDIO = path.join(DATA, 'audio'), COLS = ['recordings', 'moments', 'comments', 'waves', 'layers', 'folders'];
 for (const d of [AUDIO, ...COLS.map(c => path.join(DB, c))]) fs.mkdirSync(d, { recursive: true });
 
 function writeSafe(file, text) { const t = file + '.' + crypto.randomBytes(4).toString('hex') + '.tmp'; fs.writeFileSync(t, text); fs.renameSync(t, file); }

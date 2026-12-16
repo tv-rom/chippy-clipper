@@ -116,7 +116,9 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ht:hover::before,#ht.on::before{border-color:var(--b)}#ht.on{cursor:grabbing}
 @media(pointer:coarse){#hs,#hook{height:28px}#ht{left:-28px;width:56px}#ht::before{width:25px;margin-left:-12.5px;border-width:2px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn{font-size:13px;color:var(--g);margin-top:8px}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
-#left .bd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}#lt{margin-right:auto;color:var(--w)}
+#tl{list-style:none;margin:0;padding:4px 16px}#tl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}#tl li:first-child{border:0}#tl .nm{border-bottom:1px dashed var(--lo);border-radius:0}#tl .up{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
+.rw{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ln)}.rw:first-child{border:0}#recs#recs .rw .open{border:0;flex:1;padding:10px 0}#recs#recs .rw .del{flex:none;border:0;padding:10px 0 10px 8px;font-size:13px;width:auto;display:inline-block}
+@media(max-width:600px){#tl li{grid-template-columns:auto minmax(0,1fr)}#tl .tb{grid-column:1/-1;display:flex;align-items:center;gap:18px}#tl .tb .up{flex:1}}@media(min-width:601px){#tl .tb{display:contents}}
 @media(max-width:600px){.pg>header{gap:8px}.pg>header .mk{font-size:20px}}
 #home#home{color:var(--y);text-decoration:none;text-align:left}:root:not(.night) #home#home{color:var(--k)}#all2{font-size:12.5px;margin-bottom:4px}
 </style>
@@ -131,7 +133,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
   <button id="up" hidden>upload</button>
   <input id="file" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.flac,.ogg,.aac,.mp4,.mov" hidden></header>
 <section id="rp" class="box" hidden><div class="bd"><div id="rr"><i id="rd"></i><span id="rt" role="timer">0:00</span><canvas id="rl" aria-hidden="true"></canvas><button id="rs">stop</button><button id="rx" class="a">discard</button></div><div id="rn">keep this screen open</div></div></section>
-<section id="left" class="box" hidden><div class="bd"><span id="lt"></span><button id="lu">upload</button><button id="lx" class="a">delete</button></div></section>
+<section id="left" class="box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section>
 <p id="wait" role="status">loading</p>
 <main id="empty" class="box" hidden><div class="bd"><p id="emptytext" hidden style="margin:0 0 12px"></p><button id="drop">upload</button></div></main>
 <main id="app" hidden>
@@ -379,7 +381,7 @@ function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;t
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
   $('wait').hidden=true;$('empty').hidden=recs.size>0;$('side').hidden=!recs.size;$('app').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='No practices.';$('drop').hidden=assets===null&&askedA;
-  const box=$('recs');box.replaceChildren(...order().map(([id,x])=>{const b=document.createElement('button'),s=document.createElement('strong'),t=document.createElement('span'),n=[...moms.values()].filter(m=>m.rec===id).length;s.textContent=x.title||'Untitled practice';t.textContent=`${day(x.at)} · ${fmt(x.dur)} · ${n} moment${n===1?'':'s'}${names[x.by]?' · by '+names[x.by]:''}`;b.append(s,t);b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};return b}));
+  const box=$('recs');if(!box.querySelector('[data-sure]')||[...box.children].some(w=>!recs.has(w.dataset.id)))box.replaceChildren(...order().map(([id,x])=>{const b=document.createElement('button'),s=document.createElement('strong'),t=document.createElement('span'),n=[...moms.values()].filter(m=>m.rec===id).length;s.textContent=x.title||'Untitled practice';t.textContent=`${day(x.at)} · ${fmt(x.dur)} · ${n} moment${n===1?'':'s'}${names[x.by]?' · by '+names[x.by]:''}`;b.append(s,t);b.setAttribute('aria-current',id===cur);b.className='open';b.onclick=()=>{show(id);scrollTo({top:0})};const w=document.createElement('div');w.className='rw';w.dataset.id=id;w.append(b);if(assets&&canWrite){const x=document.createElement('button');x.className='a del';x.textContent='delete';sure(x,()=>scrap(id));w.append(x)}return w}));
   learn();if(!cur)return;const r=rec();wave(cur);
   if(document.activeElement!==$('title'))$('title').value=r.title||'';$('title').readOnly=!canWrite;
   $('meta').textContent=`${day(r.at)} · ${fmt(r.dur)}${names[r.by]?' · by '+names[r.by]:''}`;$('tot').textContent='/ '+fmt(r.dur);wv.setAttribute('aria-valuemax',Math.round(dur()));
@@ -391,7 +393,8 @@ async function meter(){if(!assets)return;try{const{usage:u}=await assets.list();
 
 /* ---------- upload ---------- */
 /* turn it up, and round off anything that would clip */
-const louder=g=>a=>{const n=a.numberOfFrames,c=a.numberOfChannels,d=new Float32Array(n*c);a.copyTo(d,{planeIndex:0,format:'f32'});for(let i=0;i<d.length;i++){const x=d[i]*g,m=Math.abs(x);d[i]=m<=.7?x:Math.sign(x)*(.7+.28*Math.tanh((m-.7)/.28))}return new Mediabunny.AudioSample({data:d,format:'f32',numberOfChannels:c,sampleRate:a.sampleRate,timestamp:a.timestamp})};
+/* side: the one channel that has sound, when a phone leaves the other empty; it goes to both */
+const louder=(g,side)=>a=>{const n=a.numberOfFrames,c=a.numberOfChannels,d=new Float32Array(n*c);a.copyTo(d,{planeIndex:0,format:'f32'});if(side!=null&&c===2)for(let i=0;i<d.length;i+=2)d[i]=d[i+1]=d[i+side];for(let i=0;i<d.length;i++){const x=d[i]*g,m=Math.abs(x);d[i]=m<=.7?x:Math.sign(x)*(.7+.28*Math.tanh((m-.7)/.28))}return new Mediabunny.AudioSample({data:d,format:'f32',numberOfChannels:c,sampleRate:a.sampleRate,timestamp:a.timestamp})};
 async function upload(file,resume){if(!file)return;if(job)return toast('Upload already in progress.');if(!assets||!db)return toast('No edit access.');
   const M=Mediabunny;let id=resume||file.ccId||uid(),input;job={id,text:'Reading the file…',pc:0};unlock();if(resume)ui();
   try{
@@ -404,18 +407,18 @@ async function upload(file,resume){if(!file)return;if(job)return toast('Upload a
     if(!mode)throw{say:'This browser can’t prepare that file. Try Chrome on a computer.'};
     const old=resume&&recs.get(resume);if(old&&Math.abs(old.dur-d)>2)throw{say:'Different file. Pick the original.'};
     if(!old)try{const{usage:u}=await assets.list(),need=d*KBPS/8*1.03,left=u.maxBytes-u.bytes;if(need>left)throw{say:`This needs about ${Math.ceil(need/1048576)} MB and there’s ${Math.floor(left/1048576)} MB left. Delete an old practice to make room.`}}catch(e){if(e?.say)throw e}
-    let gain=num(old?.gain,1);const done=old?[...(old.parts||[])]:[];
-    if(!old){const r={title:file.name.replace(/\.[^.]+$/,'').slice(0,120),at:Date.now(),dur:+d.toFixed(2),partLen:PART,parts:[],status:'uploading',by:me};await save('recordings/'+id,x=>x.set(r));recs.set(id,r)}
+    let gain=num(old?.gain,1),side=old?.side??null;const done=old?[...(old.parts||[])]:[];
+    if(!old){const r={title:(file.ccTitle||file.name.replace(/\.[^.]+$/,'')).slice(0,120),at:Date.now(),dur:+d.toFixed(2),partLen:PART,parts:[],status:'uploading',by:me};await save('recordings/'+id,x=>x.set(r));recs.set(id,r)}
     local.set(id,URL.createObjectURL(file));waves.set(id,waves.get(id)||null);show(id);ui();
     const say=(t,p)=>{job.text=t+' Keep this page open.';job.pc=p;if(cur===id){$('pt').textContent=job.text;$('pb').style.width=p*100+'%'}};
-    if(dec&&!waves.get(id)){const rate=Math.min(10,150000/d),n=Math.ceil(d*rate)+1,v=new Float32Array(n);let buf=new Float32Array(0),last=0;
-      for await(const s of new M.AudioSampleSink(tr).samples()){const f=s.numberOfFrames;if(buf.length<f)buf=new Float32Array(f);s.copyTo(buf.subarray(0,f),{planeIndex:0,format:'f32-planar'});const t0=s.timestamp*rate,k=rate/s.sampleRate;for(let i=0;i<f;i+=3){const b=(t0+i*k)|0,a=Math.abs(buf[i]);if(b>=0&&b<n&&a>v[b])v[b]=a}s.close();
+    if(dec&&!waves.get(id)){const rate=Math.min(10,150000/d),n=Math.ceil(d*rate)+1,v=new Float32Array(n);let buf=new Float32Array(0),last=0;const en=[0,0];
+      for await(const s of new M.AudioSampleSink(tr).samples()){const f=s.numberOfFrames;if(buf.length<f)buf=new Float32Array(f);const t0=s.timestamp*rate,k=rate/s.sampleRate;for(let c=0;c<Math.min(2,s.numberOfChannels);c++){s.copyTo(buf.subarray(0,f),{planeIndex:c,format:'f32-planar'});for(let i=0;i<f;i+=3){const b=(t0+i*k)|0,a=Math.abs(buf[i]);en[c]+=a*a;if(b>=0&&b<n&&a>v[b])v[b]=a}}s.close();
         const now=performance.now();if(now-last>400){last=now;say('Drawing the waveform.',.25*Math.min(1,s.timestamp/d));const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0));waves.set(id,{rate,v:Uint8Array.from(v,x=>x/mx*255)});draw()}}
-      const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0)),o=Uint8Array.from(v,x=>x/mx*255);waves.set(id,{rate,v:o});draw();if(file.ccId&&!old){/* bring a phone recording up to a normal level: set by its loud parts, so one snare hit does not hold everything down */const q=[...v].sort((a,b)=>a-b),hi=q[Math.floor(q.length*.97)]||0;if(hi>.004){gain=+clamp(.75/hi,1,12).toFixed(2);if(gain>1){recs.set(id,{...recs.get(id),gain});await save('recordings/'+id,x=>x.update({gain}))}}}let s='';for(let i=0;i<o.length;i+=8192)s+=String.fromCharCode(...o.subarray(i,i+8192));await save('waves/'+id,x=>x.set({rate,data:btoa(s)}))}
+      const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0)),o=Uint8Array.from(v,x=>x/mx*255);waves.set(id,{rate,v:o});draw();if(file.ccId&&!old){/* bring a phone recording up to a normal level: set by its loud parts, so one snare hit does not hold everything down */const q=[...v].sort((a,b)=>a-b),hi=q[Math.floor(q.length*.97)]||0;if(hi>.004){gain=+clamp(.75/hi,1,12).toFixed(2);}if(ch===2&&Math.max(...en)>0&&Math.min(...en)<Math.max(...en)*.02)side=en[0]>en[1]?0:1;if(gain>1||side!=null){const o={gain,...(side!=null?{side}:{})};recs.set(id,{...recs.get(id),...o});await save('recordings/'+id,x=>x.update(o))}}let s='';for(let i=0;i<o.length;i+=8192)s+=String.fromCharCode(...o.subarray(i,i+8192));await save('waves/'+id,x=>x.set({rate,data:btoa(s)}))}
     const N=Math.max(1,Math.ceil((d-.5)/PART));
     for(let i=done.length;i<N;i++){const p=x=>say(`Uploading, ${Math.round((i+x)/N*100)}% done.`,.25+.75*(i+x)/N);p(0);
       const webm=mode==='opus',target=new M.BufferTarget(),out=new M.Output({format:webm?new M.WebMOutputFormat():new M.Mp4OutputFormat({fastStart:'in-memory'}),target});
-      const c=await M.Conversion.init({input,output:out,trim:{start:i*PART,end:Math.min(d,(i+1)*PART+LAP)},video:{discard:true},audio:mode==='copy'?{}:{codec:mode,bitrate:KBPS,numberOfChannels:ch,forceTranscode:true,...(gain>1?{process:louder(gain)}:{})},showWarnings:false});
+      const c=await M.Conversion.init({input,output:out,trim:{start:i*PART,end:Math.min(d,(i+1)*PART+LAP)},video:{discard:true},audio:mode==='copy'?{}:{codec:mode,bitrate:KBPS,numberOfChannels:ch,forceTranscode:true,...(gain>1||side!=null?{process:louder(gain,side)}:{})},showWarnings:false});
       if(!c.isValid)throw{say:'This browser can’t prepare that file. Try Chrome on a computer.'};
       c.onProgress=x=>p(x*.6);await c.execute();
       const blob=new Blob([target.buffer],{type:webm?'video/webm':'video/mp4'});let a;
@@ -425,40 +428,51 @@ async function upload(file,resume){if(!file)return;if(job)return toast('Upload a
   }catch(e){console.error(e);toast(e?.say||(e?.code==='quota_or_state'?'Storage is full. Delete an old practice to make room.':e?.code?e.message:'Upload stopped. Pick the same file to resume.'))}
   finally{try{input?.dispose?.()}catch{}job=null;meter();ui()}}
 let resumeId=null;const pick=id=>{resumeId=id;$('file').value='';$('file').click()};
-$('file').onchange=e=>upload(e.target.files[0],resumeId);$('up').onclick=$('drop').onclick=()=>pick(null);$('again').onclick=async()=>{const k=await kept();k&&k.id===cur?sendKept():pick(cur)};
+$('file').onchange=e=>upload(e.target.files[0],resumeId);$('up').onclick=$('drop').onclick=()=>pick(null);$('again').onclick=async()=>{(await kept(cur))?sendKept(cur):pick(cur)};
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
 addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('over');if(e.dataTransfer.files[0])upload(e.dataTransfer.files[0],null)});
 addEventListener('beforeunload',e=>{if(job||mic)e.preventDefault()});
-async function scrap(){const id=cur,r=rec(),ids=[...(r.parts||[])],ms=mine().map(x=>x[0]);if(job?.id===id)return toast('Upload in progress.');
-  try{await save('recordings/'+id,d=>d.delete())}catch{return}recs.delete(id);local.delete(id);cur=null;reset();ui();
+async function scrap(id=cur){const r=recs.get(id);if(!r)return;const ids=[...(r.parts||[])],ms=[...moms].filter(([,m])=>m.rec===id).map(x=>x[0]);if(job?.id===id)return toast('Upload in progress.');
+  try{await save('recordings/'+id,d=>d.delete())}catch{return}recs.delete(id);local.delete(id);if(cur===id)show(null);else ui();
   for(const m of ms){moms.delete(m);save('moments/'+m,d=>d.delete()).catch(()=>{})}for(const[k,c]of[...comms])if(c.rec===id){comms.delete(k);save('comments/'+k,d=>d.delete()).catch(()=>{})}save('waves/'+id,d=>d.delete()).catch(()=>{});for(const a of ids)try{await assets.delete(a)}catch{}meter()}
 for(const b of['rm','scrap']){const el=$(b),label=el.textContent;let t;el.onclick=()=>{if(el.dataset.sure){delete el.dataset.sure;el.textContent=label;clearTimeout(t);scrap()}else{el.dataset.sure=1;el.textContent='confirm: permanently delete audio, moments, comments';t=setTimeout(()=>{delete el.dataset.sure;el.textContent=label},5000)}}}
 
 /* ---------- recording: every few seconds goes into this device's own storage, and stays until it is uploaded ---------- */
 let mic=null;const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.indexedDB);
-const store=(()=>{let d;const open=()=>d||=new Promise((ok,no)=>{const q=indexedDB.open('chippy-rec',1);q.onupgradeneeded=()=>{q.result.createObjectStore('meta');q.result.createObjectStore('bits')};q.onsuccess=()=>ok(q.result);q.onerror=()=>{d=null;no(q.error)}});
+const store=(()=>{let d;const open=()=>d||=new Promise((ok,no)=>{const q=indexedDB.open('chippy-rec',2);q.onupgradeneeded=e=>{if(!e.oldVersion){q.result.createObjectStore('meta');q.result.createObjectStore('bits');return}
+    /* earlier version kept a single recording: keep it, filed under its id */
+    const M=q.transaction.objectStore('meta'),B=q.transaction.objectStore('bits');M.get('now').onsuccess=v=>{const m=v.target.result;if(!m)return;M.delete('now');M.put(m,m.id);B.openCursor().onsuccess=c=>{const u=c.target.result;if(!u)return;if(typeof u.key==='number'){B.put(u.value,[m.id,u.key]);u.delete()}u.continue()}}};q.onsuccess=()=>ok(q.result);q.onerror=()=>{d=null;no(q.error)}});
   return async(name,m,f)=>{const b=await open();return new Promise((ok,no)=>{const t=b.transaction(name,m),q=f(t.objectStore(name));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})}})();
-const kept=async()=>{if(!canRec)return null;try{const m=await store('meta','readonly',o=>o.get('now'));return m&&m.n?m:null}catch{return null}};
-const wipe=async()=>{try{await store('bits','readwrite',o=>o.clear());await store('meta','readwrite',o=>o.clear())}catch{}showKept()};
-async function showKept(){const k=await kept(),busy=mic||(k&&job?.id===k.id);$('left').hidden=!k||!!busy||!assets;if(k)$('lt').textContent=`recording not uploaded · ${day(k.at)} · ${fmt(k.sec)}`}
-async function sendKept(){const k=await kept();if(!k)return;if(job)return toast('Upload already in progress.');const bits=await store('bits','readonly',o=>o.getAll());const f=new File(bits,k.title+(k.type.includes('mp4')?'.mp4':'.webm'),{type:k.type.split(';')[0]});f.ccId=k.id;$('left').hidden=true;
-  const ok=await upload(f,recs.has(k.id)?k.id:null);if(ok)await wipe();else showKept()}
-async function recName(){const d=new Date(),n=me?(await who?.profiles([me]).catch(()=>null))?.[me]?.name:'',t=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')} live recording${n?' by '+n:''}`,have=new Set([...recs.values()].map(r=>r.title));let k=1;while(have.has(k>1?t+' '+k:t))k++;return k>1?t+' '+k:t}
-async function record(){if(mic)return;if(!assets)return toast('No edit access.');if(await kept())return toast('Upload or delete the last recording first.');if(playing)stop();unlock();
+const bitsOf=id=>IDBKeyRange.bound([id,0],[id,1e9]);
+const takes=async()=>{if(!canRec)return[];try{return(await store('meta','readonly',o=>o.getAll())).filter(m=>m?.n).sort((a,b)=>a.at-b.at)}catch{return[]}};
+const kept=async id=>(await takes()).find(m=>m.id===id);
+const wipe=async id=>{if(tkId===id)hush();try{await store('bits','readwrite',o=>o.delete(bitsOf(id)));await store('meta','readwrite',o=>o.delete(id))}catch{}showKept()};
+const takeFile=async k=>{const bits=await store('bits','readonly',o=>o.getAll(bitsOf(k.id))),f=new File(bits,'take',{type:k.type.split(';')[0]});f.ccId=k.id;f.ccTitle=k.title;return f};
+const tk=new Audio();let tkId=null,tkUrl='';function hush(){tk.pause();tkId=null;if(tkUrl)URL.revokeObjectURL(tkUrl);tkUrl='';for(const b of $('tl').querySelectorAll('.pp'))b.innerHTML=IC.play}tk.onended=hush;
+async function hear(id,btn){if(tkId===id)return hush();hush();if(playing)stop();tk.src=SILENT;tk.play().catch(()=>{});const k=await kept(id);if(!k)return;tkUrl=URL.createObjectURL(await takeFile(k));tkId=id;tk.src=tkUrl;try{await tk.play();btn.innerHTML=IC.pause}catch{hush();toast('Press play again.')}}
+function sure(el,f){const label=el.textContent;let t;const no=()=>{clearTimeout(t);delete el.dataset.sure;el.textContent=label};el.onclick=()=>{if(el.dataset.sure){no();f()}else{el.dataset.sure=1;el.textContent='sure?';t=setTimeout(no,5000)}}}
+async function showKept(){const l=(await takes()).filter(k=>k.id!==mic?.meta.id&&k.id!==job?.id);$('left').hidden=!l.length||!assets;const ul=$('tl'),old=new Map([...ul.children].map(e=>[e.dataset.id,e]));
+  ul.replaceChildren(...l.map(k=>{let li=old.get(k.id);if(li)return li;li=document.createElement('li');li.dataset.id=k.id;li.style.setProperty('--m','var(--y)');li.innerHTML=`<button class="pp" aria-label="Play take">${IC.play}</button><div><input class="nm" aria-label="Take name" maxlength="120" autocomplete="off"><div class="sub"></div></div><div class="tb"><button class="up">upload</button><button class="a">delete</button></div>`;
+    const[a,b,c]=li.querySelectorAll('button'),n=li.querySelector('input');n.value=k.title;li.querySelector('.sub').textContent=fmt(k.sec)+' · '+new Date(k.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    n.onkeydown=e=>{if(e.key==='Enter')n.blur()};n.onchange=async()=>{const m=await kept(k.id);if(!m)return;m.title=n.value.trim()||k.title;n.value=m.title;await store('meta','readwrite',o=>o.put(m,m.id)).catch(()=>{})};
+    a.onclick=()=>hear(k.id,a);b.onclick=()=>sendKept(k.id);sure(c,()=>wipe(k.id));return li}))}
+async function sendKept(id){if(job)return toast('Upload already in progress.');const k=await kept(id);if(!k)return;hush();const f=await takeFile(k),go=upload(f,recs.has(id)?id:null);showKept();if(await go)await wipe(id);else showKept()}
+async function recName(){const d=new Date(),n=me?(await who?.profiles([me]).catch(()=>null))?.[me]?.name:'',t=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')} live recording${n?' by '+n:''}`,have=new Set([...recs.values(),...await takes()].map(r=>r.title));let k=1;while(have.has(k>1?t+' '+k:t))k++;return k>1?t+' '+k:t}
+async function record(){if(mic)return;if(!assets)return toast('No edit access.');if(playing)stop();hush();unlock();
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000});
   const meta={id:uid(),at:Date.now(),title:await recName(),type:mr.mimeType||type||'audio/mp4',n:0,sec:0};let q=Promise.resolve(),bad=false;
   const m=mic={mr,st,meta,t0:performance.now(),drop:false,lv:[]};
-  mr.ondataavailable=e=>{if(!e.data.size)return;const n=meta.n++,c=e.data;meta.sec=(performance.now()-m.t0)/1000;const snap={...meta};q=q.then(async()=>{await store('bits','readwrite',o=>o.put(c,n));await store('meta','readwrite',o=>o.put(snap,'now'))}).catch(()=>{if(!bad){bad=true;toast('This device is out of space. Stopping.');finish()}})};
-  mr.onstop=async()=>{clearInterval(m.iv);st.getTracks().forEach(t=>t.stop());m.ac?.close().catch(()=>{});m.lock?.release?.().catch(()=>{});await q;mic=null;$('rp').hidden=true;ui();if(m.drop)await wipe();else await sendKept()};
+  mr.ondataavailable=e=>{if(!e.data.size)return;const n=meta.n++,c=e.data;meta.sec=(performance.now()-m.t0)/1000;const snap={...meta};q=q.then(async()=>{await store('bits','readwrite',o=>o.put(c,[meta.id,n]));await store('meta','readwrite',o=>o.put(snap,meta.id))}).catch(()=>{if(!bad){bad=true;toast('This device is out of space. Stopping.');finish()}})};
+  mr.onstop=async()=>{clearInterval(m.iv);st.getTracks().forEach(t=>t.stop());m.ac?.close().catch(()=>{});m.lock?.release?.().catch(()=>{});await q;mic=null;$('rp').hidden=true;ui();if(m.drop)await wipe(meta.id);else await showKept()};
   st.getAudioTracks()[0].onended=()=>finish();
   try{const A=window.AudioContext||window.webkitAudioContext;m.ac=new A();m.ac.resume();m.an=m.ac.createAnalyser();m.an.fftSize=2048;m.ac.createMediaStreamSource(st).connect(m.an);m.buf=new Uint8Array(m.an.fftSize)}catch{}
   mr.start(4000);awake();$('rp').hidden=false;ui();m.iv=setInterval(()=>{$('rt').textContent=fmt((performance.now()-m.t0)/1000);const g=ctx($('rl'));if(!g||!m.an)return;const[x,W,H]=g;m.an.getByteTimeDomainData(m.buf);let v=0;for(const b of m.buf)v=Math.max(v,Math.abs(b-128));m.lv.push(v/128);const n=Math.floor(W/4);if(m.lv.length>n)m.lv.splice(0,m.lv.length-n);m.lv.forEach((l,i)=>{const h=Math.max(2,l*H);x.fillStyle=l>.97?'#ff5a5a':COL[0];x.fillRect(i*4,(H-h)/2,2.6,h)})},100)}
 function finish(){if(mic&&mic.mr.state!=='inactive')mic.mr.stop()}
 async function awake(){try{if(mic&&document.visibilityState==='visible')mic.lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',awake);
-$('rec').onclick=record;$('rs').onclick=finish;$('lu').onclick=sendKept;
-for(const[b,f]of[['rx',()=>{if(mic){mic.drop=true;finish()}}],['lx',wipe]]){const el=$(b),label=el.textContent;let t;const no=()=>{clearTimeout(t);delete el.dataset.sure;el.textContent=label};el.onclick=()=>{if(el.dataset.sure){no();f()}else{el.dataset.sure=1;el.textContent='are you sure?';t=setTimeout(no,5000)}}}
+$('rec').onclick=record;$('rs').onclick=finish;
+sure($('rx'),()=>{if(mic){mic.drop=true;finish()}});
 
 /* ---------- controls ---------- */
 function mark(){if(!canWrite)return;if(pending==null){pending=T;unlock();if(!playing)seek(T,true);paint()}else{const a=Math.min(pending,T),b=Math.max(pending,T);pending=null;setSel(a,b)}}

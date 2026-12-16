@@ -124,8 +124,8 @@ body{position:relative;min-height:100vh}#wall{position:absolute;inset:0;overflow
 #top{position:relative;z-index:3}.pg{position:relative;z-index:1;padding-bottom:max(56px,38vh)}
 #wt{margin-left:auto;display:flex;gap:14px}#wt:not([hidden])+#night{margin-left:14px}#wt .a[aria-pressed=true]{background:var(--y);color:var(--k);text-decoration:none;padding-inline:6px}
 body.ink #wall{cursor:crosshair;touch-action:none}body.ink{-webkit-user-select:none;user-select:none}body.ink .cols,body.ink #night{display:none}
-body.ink .box>*,body.ink .pg>header{opacity:.35}#wx{display:none}body.ink #wx{display:block}#top #wd,#top #we{margin-left:0}body.ink #wt{margin-left:0;flex:1}body.ink #wx{margin-left:auto}
-@media(pointer:coarse){.pg{padding-bottom:100vh}body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}body.ink .pg>header{opacity:.12}#wt .a#wd,#wt .a#we,#wt .a#wx{font-size:14px;padding-inline:8px}}
+body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}body.ink .pg>header{opacity:.12}#wx{display:none}body.ink #wx{display:block}#top #wd,#top #we{margin-left:0}body.ink #wt{margin-left:0;flex:1}body.ink #wx{margin-left:auto}
+@media(pointer:coarse){.pg{padding-bottom:100vh}#wt .a#wd,#wt .a#we,#wt .a#wx{font-size:14px;padding-inline:8px}}
 @media(max-width:600px){#top>div{gap:2px}#wt{gap:8px}#wt:not([hidden])+#night{margin-left:8px}#wt .a,#top #night{font-size:12px}.cols+.cols{margin-left:1px!important;padding-left:2px!important}.sw.sw,#top .own{width:20px!important;padding-inline:3.5px!important}}
 #home#home{color:var(--y);text-decoration:none;text-align:left}:root:not(.night) #home#home{color:var(--k)}#all2{font-size:12.5px;margin-bottom:4px}
 </style>
@@ -521,11 +521,11 @@ async function startWall(W){const w=W.w,h=W.h,S=3,cv=$('wc'),x=cv.getContext('2d
   $('wt').hidden=false;$('wd').onclick=()=>pick('d');$('we').onclick=()=>pick('e');$('wx').onclick=()=>pick(tool);addEventListener('keydown',e=>{if(e.key==='Escape'&&tool)pick(tool)});
   const at=e=>{const r=box.getBoundingClientRect();return[clamp(Math.floor((e.clientX-r.left)/S)-mid()+w/2,0,w-1),clamp(Math.floor((e.clientY-r.top)/S),0,h-1)]};
   const flush=()=>{if(!stroke||stroke.p.length<2)return;const p=stroke.p,e=stroke.e;stroke.p=p.slice(-2);stroke.sent=true;last=performance.now();q=q.then(()=>W.send(p,e)).catch(()=>{toast('Drawing not saved.');load()})};
-  const fine=matchMedia('(pointer:fine)'),covered=e=>fine.matches&&[...document.querySelectorAll('.box')].some(b=>{const r=b.getBoundingClientRect();return r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}),fingers=new Map();let pan=null;
+  const fingers=new Map();let pan=null;
   const go=()=>{if(stroke.held){stroke.held=false;const k=stroke.p;ink(k,stroke.e)}};
   box.onpointerdown=e=>{if(!tool||e.button)return;e.preventDefault();box.setPointerCapture(e.pointerId);const touch=e.pointerType==='touch';if(touch)fingers.set(e.pointerId,e.clientY);
     if(fingers.size===2){if(stroke&&!stroke.held&&stroke.p.length>2)flush();stroke=null;pan=[...fingers.values()].reduce((a,b)=>a+b)/2;return}
-    if(stroke||pan!=null||covered(e))return;stroke={id:e.pointerId,e:tool==='e',p:at(e),held:touch,x:e.clientX,y:e.clientY};if(!touch)ink(stroke.p,stroke.e);last=performance.now()};
+    if(stroke||pan!=null)return;stroke={id:e.pointerId,e:tool==='e',p:at(e),held:touch,x:e.clientX,y:e.clientY};if(!touch)ink(stroke.p,stroke.e);last=performance.now()};
   box.onpointermove=e=>{if(fingers.has(e.pointerId))fingers.set(e.pointerId,e.clientY);if(pan!=null){if(fingers.size>1){const y=[...fingers.values()].reduce((a,b)=>a+b)/fingers.size;scrollBy(0,pan-y);pan=y}return}
     if(!stroke||e.pointerId!==stroke.id)return;if(stroke.held&&Math.hypot(e.clientX-stroke.x,e.clientY-stroke.y)<5)return;go();
     const l=e.getCoalescedEvents?.()||[];for(const c of l.length?l:[e]){const p=at(c),s=stroke.p,n=s.length;if(p[0]===s[n-2]&&p[1]===s[n-1])continue;ink([s[n-2],s[n-1],...p],stroke.e);s.push(...p)}if(performance.now()-last>120||stroke.p.length>1500)flush()};

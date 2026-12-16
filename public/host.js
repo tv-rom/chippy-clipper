@@ -10,7 +10,8 @@
   const fire = c => { if (!cols[c]) return; const docs = Object.keys(cols[c]).sort().map(id => snap(id, cols[c][id])); for (const f of subs[c] || []) f({ docs, size: docs.length, empty: !docs.length, metadata: live }); };
   const put = (c, id, d) => { if (!cols[c]) return; if (d) cols[c][id] = d; else delete cols[c][id]; fire(c); };
   const pull = async c => { try { cols[c] = await call('GET', '/api/db/' + c); fire(c); } catch (e) { if (e.code !== 'not_granted') setTimeout(() => pull(c), 3000); } };
-  let es; const listen = () => { if (es) return; es = new EventSource('/api/events'); let first = true; es.onopen = () => { if (!first) Object.keys(subs).forEach(pull); first = false; }; es.onmessage = e => { const m = JSON.parse(e.data); put(m.c, m.id, m.data); }; };
+  let inked = null;
+  let es; const listen = () => { if (es) return; es = new EventSource('/api/events'); let first = true; es.onopen = () => { if (!first) { Object.keys(subs).forEach(pull); if (inked) inked({ reload: true }); } first = false; }; es.onmessage = e => { const m = JSON.parse(e.data); if (m.wall) return inked && inked(m); put(m.c, m.id, m.data); }; };
   const db = {
     doc(p) { const [c, id] = p.split('/'), u = '/api/db/' + c + '/' + id; return {
       get: async () => snap(id, (await call('GET', u)).data),
@@ -26,5 +27,8 @@
     profiles: async ids => { const { users } = await call('GET', '/api/me'); return Object.fromEntries(ids.map(i => [i, { name: users[i] || '' }])); } };
   const downloads = { async save({ filename, data }) { const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return { status: 'saved' }; } };
   if (/^#[\w-]{8,}$/.test(location.hash) && !/^#p[a-z0-9]{14,}$/.test(location.hash)) history.replaceState(null, '', '/');  // already in, so keep the band key out of the address bar
-  const all = { db, assets, user, downloads }; window.claude = { use: async n => all[n] || null };
+  const from = Math.random().toString(36).slice(2, 12);
+  const wall = { w: 800, h: 1600, load: async () => { const r = await fetch('/api/wall'); if (!r.ok) throw { code: 'upstream_error' }; return new Uint8Array(await r.arrayBuffer()); },
+    send: (p, e) => call('POST', '/api/wall', { p, e, from }), on(f) { inked = m => { if (m.from !== from) f(m); }; listen(); } };
+  const all = { wall, db, assets, user, downloads }; window.claude = { use: async n => all[n] || null };
 })();

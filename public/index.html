@@ -120,13 +120,19 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 .rw{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ln)}.rw:first-child{border:0}#recs#recs .rw .open{border:0;flex:1;padding:10px 0}#recs#recs .rw .del{flex:none;border:0;padding:10px 0 10px 8px;font-size:13px;width:auto;display:inline-block}
 @media(max-width:600px){#tl li{grid-template-columns:auto minmax(0,1fr)}#tl .tb{grid-column:1/-1;display:flex;align-items:center;gap:18px}#tl .tb .up{flex:1}}@media(min-width:601px){#tl .tb{display:contents}}
 @media(max-width:600px){.pg>header{gap:8px}.pg>header .mk{font-size:20px}}
+body{position:relative;min-height:100vh}#wall{position:absolute;inset:0;overflow:hidden;z-index:0}#wc{position:absolute;inset:auto;left:0;top:0;image-rendering:pixelated}
+#top{position:relative;z-index:3}.pg{position:relative;z-index:1;padding-bottom:max(56px,38vh)}
+#wt{margin-left:auto;display:flex;gap:14px}#wt:not([hidden])+#night{margin-left:14px}#wt .a[aria-pressed=true]{background:var(--y);color:var(--k);text-decoration:none;padding-inline:6px}
+body.ink #wall{cursor:crosshair;touch-action:none}body.ink .pg{pointer-events:none}body.ink .pg :is(.box,button,input,a,label){pointer-events:auto}body.ink{-webkit-user-select:none;user-select:none}
+@media(max-width:600px){#top>div{gap:2px}#wt{gap:8px}#wt:not([hidden])+#night{margin-left:8px}#wt .a,#top #night{font-size:12px}.cols+.cols{margin-left:1px!important;padding-left:2px!important}.sw.sw,#top .own{width:20px!important;padding-inline:3.5px!important}}
 #home#home{color:var(--y);text-decoration:none;text-align:left}:root:not(.night) #home#home{color:var(--k)}#all2{font-size:12.5px;margin-bottom:4px}
 </style>
 <script>try{const d=document.documentElement,z=0;for(const[k,v]of[['cc-1','--y'],['cc-2','--b']]){const c=localStorage.getItem(k);if(/^#[0-9a-f]{6}$/i.test(c||''))d.style.setProperty(v,c)}d.classList.toggle('night',localStorage.getItem('cc-day')!=='1')}catch{document.documentElement.classList.add('night')}</script>
 </head>
 <body>
 
-<div id="top"><div><div class="cols" id="c1" role="radiogroup" aria-label="Color 1"></div><div class="cols" id="c2" role="radiogroup" aria-label="Color 2"></div><button id="night" class="a">day</button></div></div>
+<div id="top"><div><div class="cols" id="c1" role="radiogroup" aria-label="Color 1"></div><div class="cols" id="c2" role="radiogroup" aria-label="Color 2"></div><div id="wt" hidden><button id="wd" class="a" aria-pressed="false">draw</button><button id="we" class="a" aria-pressed="false">erase</button></div><button id="night" class="a">day</button></div></div>
+<div id="wall" aria-hidden="true"><canvas id="wc"></canvas></div>
 <div class="pg">
 <header><button id="home" class="a mk">chippy clipper</button>
   <button id="rec" hidden>record</button>
@@ -162,7 +168,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 <div id="tip" hidden><b></b><span></span><p></p></div>
 <div id="toast" role="status" hidden><span></span><button hidden>undo</button></div>
 
-<script src="host.js"></script>
+<script src="host.js?v=2"></script>
 <script src="mediabunny.js"></script>
 <script src="lamejs.js" defer></script>
 <script src="fflate.js" defer></script>
@@ -175,7 +181,7 @@ const fmt=s=>{s=Math.max(0,Math.floor(s+1e-3));const h=Math.floor(s/3600),m=Math
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const uid=()=>'p'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')+Date.now().toString(36);
 const num=(v,d=0)=>Number.isFinite(v)?v:d;
-let askedA=false,dl=null,db=null,assets=null,canWrite=true,recs=new Map(),moms=new Map(),gotR=false,gotM=false,cur=null,waves=new Map(),local=new Map(),job=null,pending=null,openId=null,loop=false;
+let wallPaint=()=>{},askedA=false,dl=null,db=null,assets=null,canWrite=true,recs=new Map(),moms=new Map(),gotR=false,gotM=false,cur=null,waves=new Map(),local=new Map(),job=null,pending=null,openId=null,loop=false;
 
 /* ---------- saving ---------- */
 const q={};
@@ -493,15 +499,36 @@ new ResizeObserver(draw).observe(wv);document.fonts?.ready.then(draw);
 {const root=document.documentElement,SW=[['yellow','#f0d722'],['green','#5fd98f'],['blue','#8f9dff'],['red','#ff6f70']],keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{const c=localStorage.getItem(k);return/^#[0-9a-f]{6}$/i.test(c||'')?c:''}catch{return''}};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),lum=a=>a.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
 for(const i of[0,1]){const n=i+1,box=$('c'+n);box.innerHTML=SW.map(([w,c])=>`<button class="sw" role="radio" aria-label="${w} ${n}" title="${w}" data-c="${c}" style="--c:${c}"></button>`).join('')+`<label class="own" title="custom">+<input id="pick${n}" type="color" aria-label="Custom color ${n}"></label>`;
-  const set=(c,store)=>{let v=rgb(c);while(lum(v)<.3)v=mix(v,[255,255,255],.08);c=hex(v);root.style.setProperty(i?'--b':'--y',c);COL[i]=c;if(!i)WV=hex(mix(v,[13,13,12],.5));let hit=false;for(const b of box.querySelectorAll('.sw')){const on=b.dataset.c===c;hit||=on;b.setAttribute('aria-checked',on)}box.querySelector('.own').classList.toggle('on',!hit);$('pick'+n).value=c;if(store)keep('cc-'+n,c);draw()};
+  const set=(c,store)=>{let v=rgb(c);while(lum(v)<.3)v=mix(v,[255,255,255],.08);c=hex(v);root.style.setProperty(i?'--b':'--y',c);COL[i]=c;if(!i)WV=hex(mix(v,[13,13,12],.5));let hit=false;for(const b of box.querySelectorAll('.sw')){const on=b.dataset.c===c;hit||=on;b.setAttribute('aria-checked',on)}box.querySelector('.own').classList.toggle('on',!hit);$('pick'+n).value=c;if(store)keep('cc-'+n,c);draw();wallPaint()};
   box.onclick=e=>{const b=e.target.closest('.sw');if(b)set(b.dataset.c,true)};$('pick'+n).oninput=e=>set(e.target.value,true);set(load('cc-'+n)||SW[i*2][1])}
-const nb=$('night'),lab=()=>nb.textContent=root.classList.contains('night')?'day':'night';nb.onclick=()=>{keep('cc-day',root.classList.toggle('night')?'0':'1');lab()};lab()}
+const nb=$('night'),lab=()=>nb.textContent=root.classList.contains('night')?'day':'night';nb.onclick=()=>{keep('cc-day',root.classList.toggle('night')?'0':'1');lab();wallPaint()};lab()}
+
+/* ---------- the wall ---------- */
+async function startWall(W){const w=W.w,h=W.h,S=3,cv=$('wc'),x=cv.getContext('2d'),box=$('wall');let bits=new Uint8Array(w*h/8),tool='',stroke=null,last=0,q=Promise.resolve(),ready=false,wait=[];
+  /* dots are counted from the middle of the page, so a drawing lines up the same on every screen */
+  const mid=()=>Math.floor(box.clientWidth/2/S),col=()=>{const r=document.documentElement;return r.classList.contains('night')?COL[0]:'#0d0d0c'};
+  const has=(a,b)=>{const i=b*w+a;return bits[i>>3]>>(i&7)&1};
+  const set=(a,b,on)=>{if(a<0||b<0||a>=w||b>=h)return;const i=b*w+a,m=1<<(i&7);if(on)bits[i>>3]|=m;else bits[i>>3]&=~m;const X=a-w/2+mid();on?x.fillRect(X,b,1,1):x.clearRect(X,b,1,1)};
+  const ink=(p,e)=>{x.fillStyle=col();const put=(a,b)=>{if(!e)return set(a,b,1);for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)set(a+i,b+j,0)};let a=p[0],b=p[1];put(a,b);
+    for(let i=2;i<p.length;i+=2){const X=p[i],Y=p[i+1],dx=Math.abs(X-a),dy=-Math.abs(Y-b),sx=a<X?1:-1,sy=b<Y?1:-1;let r=dx+dy;while(a!==X||b!==Y){const t=2*r;if(t>=dy){r+=dy;a+=sx}if(t<=dx){r+=dx;b+=sy}put(a,b)}}};
+  wallPaint=()=>{const cw=Math.ceil(box.clientWidth/S)+1,ch=Math.min(h,Math.ceil(box.clientHeight/S));if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;cv.style.width=cw*S+'px';cv.style.height=ch*S+'px'}x.clearRect(0,0,cw,ch);x.fillStyle=col();const o=w/2-mid();for(let b=0;b<ch;b++)for(let a=Math.max(0,o);a<Math.min(w,o+cw);a++)if(has(a,b))x.fillRect(a-o,b,1,1)};
+  const load=async()=>{ready=false;try{const b=await W.load();if(b.length===bits.length)bits=b;ready=true;for(const m of wait)ink(m.p,m.e);wait=[];wallPaint()}catch{setTimeout(load,4000)}};
+  W.on(m=>{if(m.reload)return load();if(ready)ink(m.p,m.e);else wait.push(m)});load();
+  new ResizeObserver(wallPaint).observe(box);
+  const pick=t=>{tool=tool===t?'':t;document.body.classList.toggle('ink',!!tool);$('wd').setAttribute('aria-pressed',tool==='d');$('we').setAttribute('aria-pressed',tool==='e')};
+  $('wt').hidden=false;$('wd').onclick=()=>pick('d');$('we').onclick=()=>pick('e');addEventListener('keydown',e=>{if(e.key==='Escape'&&tool)pick(tool)});
+  const at=e=>{const r=box.getBoundingClientRect();return[clamp(Math.floor((e.clientX-r.left)/S)-mid()+w/2,0,w-1),clamp(Math.floor((e.clientY-r.top)/S),0,h-1)]};
+  const flush=()=>{if(!stroke||stroke.p.length<2)return;const p=stroke.p,e=stroke.e;stroke.p=p.slice(-2);stroke.sent=true;last=performance.now();q=q.then(()=>W.send(p,e)).catch(()=>{toast('Drawing not saved.');load()})};
+  box.onpointerdown=e=>{if(!tool||e.button||stroke)return;e.preventDefault();box.setPointerCapture(e.pointerId);const p=at(e);stroke={id:e.pointerId,e:tool==='e',p};ink(p,stroke.e);last=performance.now()};
+  box.onpointermove=e=>{if(!stroke||e.pointerId!==stroke.id)return;for(const c of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const p=at(c),s=stroke.p,n=s.length;if(p[0]===s[n-2]&&p[1]===s[n-1])continue;ink([s[n-2],s[n-1],...p],stroke.e);s.push(...p)}if(performance.now()-last>120||stroke.p.length>1500)flush()};
+  box.onpointerup=box.onpointercancel=e=>{if(!stroke||e.pointerId!==stroke.id)return;if(!stroke.sent||stroke.p.length>2)flush();stroke=null}}
 
 /* ---------- start ---------- */
 (async()=>{
   const C=window.claude;if(!C?.use){$('wait').textContent='The server files are missing.';return}
   const slow=setTimeout(()=>{if(!gotR)$('wait').textContent='Still loading. Check your connection if this doesn’t change.'},10000);
   C.use('assets').then(a=>{assets=a;askedA=true;showKept();meter();ui()});
+  C.use('wall').then(w=>{if(w&&canWrite)startWall(w)});
   C.use('downloads').then(d=>{dl=d;ui()});
   C.use('user').then(async u=>{who=u;me=await u?.id?.()||null;boss=await u?.canEdit?.()??false;ui();const w=await u?.can?.('data.write');if(w===false){canWrite=false;ui()}}).catch(()=>{});
   db=await C.use('db');if(!db){clearTimeout(slow);$('wait').textContent='Sign in to hear these practices.';return}

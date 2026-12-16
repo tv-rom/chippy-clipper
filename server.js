@@ -50,6 +50,18 @@ function usage() {
   return { files, bytes, maxFiles: 1e6, maxBytes: Math.min(MAX, bytes + free) };
 }
 
+/* ---------- the wall: one shared bitmap behind the app, 1 bit per dot ---------- */
+const WW = 800, WH = 1600, wallFile = path.join(DATA, 'wall.bin');
+let wall = Buffer.alloc(WW * WH / 8); try { const b = fs.readFileSync(wallFile); if (b.length === wall.length) wall = b; } catch {}
+let wallTimer = null; const saveWall = () => { clearTimeout(wallTimer); wallTimer = null; try { writeSafe(wallFile, wall); } catch (e) { console.error(e); } };
+const dot = (x, y, on) => { if (x < 0 || y < 0 || x >= WW || y >= WH) return; const i = y * WW + x, m = 1 << (i & 7); if (on) wall[i >> 3] |= m; else wall[i >> 3] &= ~m; };
+function ink(p, erase) {  // same steps as the page takes, so everyone ends up with the same picture
+  const put = (x, y) => { if (!erase) return dot(x, y, true); for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) dot(x + a, y + b, false); };
+  let x = p[0], y = p[1]; put(x, y);
+  for (let i = 2; i < p.length; i += 2) { const X = p[i], Y = p[i + 1], dx = Math.abs(X - x), dy = -Math.abs(Y - y), sx = x < X ? 1 : -1, sy = y < Y ? 1 : -1; let e = dx + dy; while (x !== X || y !== Y) { const t = 2 * e; if (t >= dy) { e += dy; x += sx; } if (t <= dx) { e += dx; y += sy; } put(x, y); } }
+  if (!wallTimer) wallTimer = setTimeout(saveWall, 1000);
+}
+
 /* ---------- web ---------- */
 const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', ...extra }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
 const body = (req, max) => new Promise((ok, no) => { const a = []; let n = 0; req.on('data', d => { n += d.length; if (n > max) { no({ code: 413 }); req.destroy(); } else a.push(d); }); req.on('end', () => ok(Buffer.concat(a))); req.on('error', no); });
@@ -83,6 +95,16 @@ async function handle(req, res) {
   if (p === '/api/events') {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' }); res.write('retry: 2000\n\n');
     listeners.add(res); req.on('close', () => listeners.delete(res)); return;
+  }
+
+  if (p === '/api/wall') {
+    if (m === 'GET') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store', 'content-length': wall.length }); return res.end(wall); }
+    if (m === 'POST') {
+      const b = await json(req, 64 * 1024), q = b.p;
+      if (!Array.isArray(q) || q.length < 2 || q.length > 4000 || q.length % 2 || !q.every((v, i) => Number.isInteger(v) && v >= -8 && v < (i % 2 ? WH : WW) + 8)) return send(res, 400, {});
+      const e = !!b.e; ink(q, e); const line = `data: ${JSON.stringify({ wall: 1, p: q, e, from: String(b.from || '').slice(0, 20) })}\n\n`; for (const r of listeners) r.write(line);
+      return send(res, 200, {});
+    }
   }
 
   let x = /^\/api\/db\/([a-z]+)(?:\/([\w-]{1,64}))?$/.exec(p);
@@ -119,4 +141,4 @@ async function handle(req, res) {
 const server = http.createServer((q, s) => handle(q, s).catch(e => { if (!e.code) console.error(e); if (!s.headersSent) send(s, Number.isInteger(e.code) ? e.code : 500, { code: 'upstream_error', message: 'Something went wrong.' }); }));
 server.requestTimeout = 30 * 60 * 1000;
 server.listen(PORT, () => console.log(`Chippy Clipper is running on port ${PORT}. Data is in ${DATA}\nYour band link is your site address followed by /#${BAND}`));
-for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(0));
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (wallTimer) saveWall(); process.exit(0); });

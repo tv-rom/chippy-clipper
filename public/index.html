@@ -117,7 +117,13 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 @media(pointer:coarse){#hs,#hook{height:20px}#ht{left:-28px;top:-8px;width:56px;height:50px}#ht::before{top:8px;width:16px;height:20px;margin-left:-8px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn{font-size:13px;color:var(--g);margin-top:8px}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
 #ll{list-style:none;margin:0;padding:0}#ll li{border-top:1px solid var(--ln);padding:10px 0}#ll .l1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}#ll .tg{min-width:52px;padding-inline:6px!important}#ll li.on .tg{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
-#ll .lane{position:relative;height:30px;margin-top:8px;background:#151514}#ll .l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--g)}#ll .l2 span{display:flex;align-items:center;gap:6px}#ll .l2 button:not(.a){min-width:34px;padding-inline:4px!important}#ll .l2 input{width:90px;accent-color:var(--b)}#ll .sv{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
+#ll .lane{position:relative;height:30px;margin-top:8px;background:#151514}#ll .l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--g)}
+#ll .l3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);font-size:13px;color:var(--g)}
+#ll .l3 span{display:flex;align-items:center;gap:6px}
+#ll .l3 input{width:90px;accent-color:var(--b);-webkit-appearance:none;appearance:none;height:27px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/100% 2px no-repeat}
+#ll .l3 input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}
+#ll .l3 input::-moz-range-thumb{width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}
+#ll .so.on{background:var(--y);color:var(--b)}#ll .l2 span{display:flex;align-items:center;gap:6px}#ll .l2 button:not(.a){min-width:34px;padding-inline:4px!important}#ll .l2 input{width:90px;accent-color:var(--b)}#ll .sv{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
 #sy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--lo);border-radius:2px;padding:10px 12px;margin-bottom:14px;color:var(--w)}#sm{flex:1 1 100%}#sb2{display:flex;align-items:center;gap:8px 14px}#sl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g);width:100%}#sd{flex:1;max-width:280px;font:inherit;color:var(--w);background:#151514;border:1.5px solid var(--ln);border-radius:2px;padding:6px 8px}#lh{align-self:center;font-size:13px;color:var(--g)}#lg{display:flex;align-items:center;gap:14px}.dotr{width:11px;height:11px;border-radius:50%;background:#ff5a5a;animation:rb 1.2s steps(2,jump-none) infinite}#lc{font-size:20px;color:var(--b);min-width:4ch}
 #tl{list-style:none;margin:0;padding:4px 16px}#tl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}#tl li:first-child{border:0}#tl .nm{border-bottom:1px dashed var(--lo);border-radius:0}#tl .up{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
 .rw{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ln)}.rw:first-child{border:0}#recs#recs .rw .open{border:0;flex:1;padding:10px 0}#recs#recs .rw .del{flex:none;border:0;padding:10px 0 10px 8px;font-size:13px;width:auto;display:inline-block}
@@ -229,7 +235,7 @@ function chain(c){const g=v=>{const n=c.createGain();n.gain.value=v;return n},bq
   const q=g(.25),top=c.createWaveShaper();top.curve=curve(soft,4);last.connect(q);q.connect(top);top.connect(c.destination);const apply=()=>{for(const k in FX)mods[k](FX[k])};apply();return{input,apply,live}}
 function wire(e,v){if(!G||e.gn)return;const s=G.c.createMediaElementSource(e);e.gn=G.c.createGain();e.gn.gain.value=v;e.volume=1;s.connect(e.gn);e.gn.connect(G.input)}
 const level=(e,v)=>{if(e.gn)e.gn.gain.setTargetAtTime(v,G.c.currentTime,.02);else try{e.volume=clamp(v,0,1)}catch{}};
-function levels(){const t=G?.c.currentTime;if(bGain)bGain.gain.setTargetAtTime(clamp(mainVol,0,2),t,.02);for(const[i,g]of lGain)g.gain.setTargetAtTime(clamp(num(lays.get(i)?.vol,1),0,2),t,.02);for(const e of els)level(e,mainVol);for(const[i,e]of lEl)level(e,num(lays.get(i)?.vol,1))}
+function levels(){const t=G?.c.currentTime;if(bGain)bGain.gain.setTargetAtTime(clamp(mainVol,0,2),t,.02);for(const[i,g]of lGain)g.gain.setTargetAtTime(layVol(i),t,.02);for(const e of els)level(e,mainVol);for(const[i,e]of lEl)level(e,layVol(i));for(const[i,f]of lFx){const y=lays.get(i);if(y)f.set(y)}}
 /* must be called from a tap */
 function wake(){if(G){if(G.c.state!=='running')G.c.resume().catch(()=>{});return Promise.resolve(true)}if(!mixing())return Promise.resolve(false);if(waking)return waking;const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve(false);sess('playback');const c=new A({latencyHint:'playback'}),go=c.resume().catch(()=>{});
   return waking=Promise.race([go,new Promise(ok=>setTimeout(ok,1500))]).then(()=>{waking=null;if(c.state!=='running'){c.close().catch(()=>{});return false}G={c,...chain(c)};for(const e of els)wire(e,mainVol);for(const[i,e]of lEl)wire(e,num(lays.get(i)?.vol,1));levels();return true}).catch(e=>{console.error(e);waking=null;return false})}
@@ -248,12 +254,56 @@ function abLoad(){if(abFor===cur&&AB)return Promise.resolve(AB);if(abBusy)return
       AB=o;abFor=id;return o}catch(e){console.error(e);abBad.add(id);return null}finally{abBusy=null}})()}
 async function abReady(){if(!await wake())return false;if(abFor===cur&&AB)return true;return !!await abLoad()}
 function bKill(){if(bSrc){try{bSrc.stop()}catch{}bSrc=null}for(const[,q]of lSrc){try{q.stop()}catch{}}lSrc.clear()}
+/* One graph per layer with the effects as numbers on it: nothing is rebuilt
+   when a knob moves, so there is never a click. Chorus, doubler and wobble are
+   the same idea underneath -- a short delay whose length is wobbled by an LFO.
+   Wobble takes the dry signal down with it, otherwise it combs instead of
+   warbling. */
+const lFx=new Map();
+function layFx(c){
+  const g=v=>{const n=c.createGain();n.gain.value=v;return n},
+        dl=t=>{const n=c.createDelay(.3);n.delayTime.value=t;return n},
+        lfo=(hz,depth,to)=>{const o=c.createOscillator(),a=g(depth);o.frequency.value=hz;o.connect(a);a.connect(to);o.start();return o};
+  const bq=t=>{const n=c.createBiquadFilter();n.type=t;n.Q.value=.707;return n};
+  const input=g(1),hp=bq('highpass'),lp=bq('lowpass'),pan=c.createStereoPanner(),out=g(1),dry=g(1);
+  hp.frequency.value=20;lp.frequency.value=20000;
+  input.connect(hp);hp.connect(lp);lp.connect(pan);pan.connect(dry);dry.connect(out);
+  const cd=dl(.018),cg=g(0),cl=lfo(.55,.004,cd.delayTime);pan.connect(cd);cd.connect(cg);cg.connect(out);
+  const dA=dl(.021),pA=c.createStereoPanner(),gA=g(0),lA=lfo(.31,.0015,dA.delayTime);
+  const dB=dl(.034),pB=c.createStereoPanner(),gB=g(0),lB=lfo(.23,.0019,dB.delayTime);
+  pA.pan.value=-.6;pB.pan.value=.6;
+  pan.connect(dA);dA.connect(pA);pA.connect(gA);gA.connect(out);
+  pan.connect(dB);dB.connect(pB);pB.connect(gB);gB.connect(out);
+  const wd=dl(.01),wg=g(0),w1=lfo(.7,.0032,wd.delayTime),w2=lfo(6.3,.0004,wd.delayTime);
+  pan.connect(wd);wd.connect(wg);wg.connect(out);
+  const set=(y,now)=>{const t=c.currentTime,u=x=>clamp(num(x,0),0,1),
+      S=(p,v)=>{if(now)p.value=v;else p.setTargetAtTime(v,t,.03)},
+      ch=u(y.cho),db=u(y.dbl),wo=u(y.wob);
+    S(pan.pan,clamp(num(y.pan,0),-1,1));
+    S(hp.frequency,20*Math.pow(25,u(y.loc)));S(lp.frequency,20000*Math.pow(.075,u(y.hic)));
+    /* Wet trades against dry rather than piling on top, so a knob changes the
+       sound instead of just the loudness. Wet and dry are largely unrelated, so
+       they add as power, not as levels: hold dry^2 + wet^2 at one. */
+    const wc=.5*ch,wd=.5*db,ww=.95*wo,p=wc*wc+2*wd*wd+ww*ww,M=Math.min(1,Math.sqrt(p)),
+          k=p>0?Math.sin(M*Math.PI/2)/Math.sqrt(p):0;
+    S(dry.gain,Math.cos(M*Math.PI/2));
+    S(cg.gain,wc*k);S(gA.gain,wd*k);S(gB.gain,wd*k);S(wg.gain,ww*k)};
+  const kill=()=>{for(const o of[cl,lA,lB,w1,w2])try{o.stop()}catch{}
+    for(const n of[input,hp,lp,pan,out,dry,cd,cg,dA,pA,gA,dB,pB,gB,wd,wg])try{n.disconnect()}catch{}};
+  return{input,output:out,set,kill}}
+const layHasFx=y=>!!(num(y.pan,0)||num(y.cho,0)||num(y.dbl,0)||num(y.wob,0)||num(y.loc,0)||num(y.hic,0));
+async function layRender(b,y){
+  const c=new OfflineAudioContext(2,Math.ceil((b.duration+.3)*b.sampleRate),b.sampleRate),
+        f=layFx(c),q=c.createBufferSource();
+  q.buffer=b;q.connect(f.input);f.output.connect(c.destination);f.set(y,true);q.start(0);
+  return c.startRendering()}
 function lSched(id){if(!onBuf())return;const l=lays.get(id),ab=lAB.get(id);if(!l||!ab)return;const c=G.c;
-  let g=lGain.get(id);if(!g){g=c.createGain();g.connect(G.input);lGain.set(id,g)}g.gain.value=clamp(num(l.vol,1),0,2);
+  let g=lGain.get(id);if(!g){g=c.createGain();g.connect(G.input);lGain.set(id,g)}g.gain.value=layVol(id);
+  let fx=lFx.get(id);if(!fx){fx=layFx(c);fx.output.connect(g);lFx.set(id,fx);fx.set(l,true)}
   const o=lSrc.get(id);if(o){try{o.stop()}catch{}lSrc.delete(id)}
   const when=bT0+(layAt(l)-bP0),now=c.currentTime+.02;let at=when,off=0;
   if(when<now){off=now-when;if(off>=ab.duration-.02)return;at=now}
-  const q=c.createBufferSource();q.buffer=ab;q.connect(g);q.start(at,off);lSrc.set(id,q)}
+  const q=c.createBufferSource();q.buffer=ab;q.connect(fx.input);q.start(at,off);lSrc.set(id,q)}
 function seekBuf(t,go){T=clamp(t,0,Math.max(0,dur()-.05));playing=go;reveal(T);paint();bKill();els.forEach(e=>e.pause());const c=G.c;bP0=T;bT0=c.currentTime;if(!go)return;
   if(!bGain){bGain=c.createGain();bGain.connect(G.input)}bGain.gain.value=clamp(mainVol,0,2);
   const at=c.currentTime+.08,q=c.createBufferSource();q.buffer=AB;q.connect(bGain);q.start(at,Math.min(T,Math.max(0,AB.duration-.01)));bSrc=q;bT0=at;bP0=T;
@@ -273,7 +323,7 @@ async function seek(t,go=playing){const my=++tok;
     els[ei].currentTime=T-p.start;if(go)await els[ei].play();else els[ei].pause()}
   catch(e){if(my===tok&&e?.name!=='AbortError'){playing=false;paint();toast(e?.name==='NotAllowedError'?'Press play again.':'Audio didn’t load. Try again.')}}}
 function stop(){tok++;playing=false;els.forEach(e=>e.pause());bKill();paint()}
-function reset(){stop();for(const id of[...onL])layOff(id);AB=null;abFor='';lAB.clear();for(const[,g]of lGain)try{g.disconnect()}catch{}lGain.clear();T=0;part=-1;clip=null;zoomed=false;va=vb=0;loaded[0]=loaded[1]='';els.forEach(e=>e.removeAttribute('src'));}
+function reset(){stop();for(const id of[...onL])layOff(id);AB=null;abFor='';lAB.clear();for(const[,f]of lFx)f.kill();lFx.clear();for(const[,g]of lGain)try{g.disconnect()}catch{}lGain.clear();T=0;part=-1;clip=null;zoomed=false;va=vb=0;loaded[0]=loaded[1]='';els.forEach(e=>e.removeAttribute('src'));}
 function toggle(){unlock();if(playing)stop();else if(sel&&selFresh&&pending==null){clip='sel';seek(sel.start,true)}else{if(T>=dur()-.2)T=0;seek(T,true)}}
 function playClip(id){unlock();const m=moms.get(id);if(!m)return;if(clip===id&&playing)return stop();if(clip===id&&T>m.start&&T<m.end-.1)return seek(T,true);clip=id;seek(m.start,true)}
 function step(){if(!playing||drag?.hook)return;const was=T>=va&&T<=vb;let P,p;
@@ -436,7 +486,7 @@ function id3(tags){const fr=[];for(const[k,v]of Object.entries(tags)){const b=ne
 /* what you hear is what gets saved: volumes, the layers that are on, and filters. Works a minute at a time so a whole practice fits */
 async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.parts||[],out=id3(tags);if(Math.min(Math.ceil(r.dur/L)-1,Math.floor((m.end-.01)/L))>=ids.length)throw{say:'Still uploading.'};
   const enc=new lamejs.Mp3Encoder(2,SR,192),fx=fxOn(),bv=mainVol,add=[];let pause=performance.now(),have=[];const dec=async u=>new OfflineAudioContext(2,1,SR).decodeAudioData(await(await fetch(u)).arrayBuffer());
-  for(const id of onL){const y=lays.get(id);if(!y||y.rec!==cur||layAt(y)>=m.end||layAt(y)+y.dur<=m.start)continue;const b=await dec(await layUrl(id,y));add.push({at:layAt(y),vol:num(y.vol,1),b});halt()}
+  for(const id of onL){const y=lays.get(id);if(!y||y.rec!==cur||layAt(y)>=m.end||layAt(y)+y.dur<=m.start)continue;let b=await dec(await layUrl(id,y));if(layHasFx(y))b=await layRender(b,y);add.push({at:layAt(y),vol:num(y.vol,1),b});halt()}
   const part=async k=>{let h=have.find(x=>x.k===k);if(!h){have=have.slice(-1);h={k,b:await dec(await src({key:ids[k],id:ids[k]}))};have.push(h);halt()}return h.b},lay=(o,b,at,v,t,lo,hi)=>{for(let c=0;c<2;c++){const f=b.getChannelData(b.numberOfChannels>c?c:0),d=Math.round((t-at)*SR),D=o[c];for(let i=Math.max(0,-d,lo);i<Math.min(D.length,f.length-d,hi);i++)D[i]+=f[i+d]*v}};
   const take=async(t,n)=>{const o=[new Float32Array(n),new Float32Array(n)],lo=Math.round((m.start-t)*SR),hi=Math.round((m.end-t)*SR),e=t+n/SR;for(let k=Math.max(0,Math.floor(Math.max(t,m.start)/L));k<ids.length&&k*L<Math.min(e,m.end);k++)lay(o,await part(k),k*L,bv,t,Math.max(lo,Math.round((k*L-t)*SR)),Math.min(hi,Math.round(((k+1)*L-t)*SR)));for(const y of add)lay(o,y.b,y.at,y.vol,t,lo,hi);return o};
   const all=Math.round((m.end-m.start+(FX.reverb.on?2.4:0))*SR),step=60*SR,lead=fx?4*SR:0,ceil=bv!==1||add.length;
@@ -517,7 +567,7 @@ $('scl').onclick=()=>{if(sel)makeClip(sel.start,sel.end,`${rec()?.title||'practi
 /* ---------- practices ---------- */
 const rank=x=>Number.isFinite(x.pos)?x.pos:-num(x.at),order=()=>[...recs].sort((a,b)=>rank(a[1])-rank(b[1]));
 const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
-function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui()}
+function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
   $('wait').hidden=true;$('empty').hidden=recs.size>0;$('side').hidden=!recs.size;$('app').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='No practices.';$('drop').hidden=assets===null&&askedA;
@@ -743,7 +793,11 @@ async function snapLay(id,btn,quiet){
   snapping=false;if(btn){btn.disabled=false;btn.textContent=lbl}
 }
 /* ---------- layers: parts played along to a practice, kept apart from it and switched on or off by each listener ---------- */
-const lays=new Map(),onL=new Set(),lEl=new Map(),lUrl=new Map(),lRow=new Map();let lrec=null;const LMAX=1200;
+const lays=new Map(),onL=new Set(),soloL=new Set(),lEl=new Map(),lUrl=new Map(),lRow=new Map();let lrec=null;const LMAX=1200;
+/* solo stays on this device: if someone else is listening at the same time, the
+   mix should not change under them because you wanted a closer look */
+const soloing=()=>[...soloL].some(i=>onL.has(i)),
+      layVol=i=>soloing()&&!soloL.has(i)?0:clamp(num(lays.get(i)?.vol,1),0,2);
 /* new layers start with the timing last settled on, on this device; -40 ms until there is one */
 const here=new Set(),lag=()=>{try{const v=localStorage.getItem('cc-lag');return v==null?-40:clamp(num(+v,-40),-2000,2000)}catch{return-40}};
 const layIn=()=>[...lays].filter(([,l])=>l.rec===cur).sort((a,b)=>num(a[1].at)-num(b[1].at)),layAt=l=>num(l.start)+num(l.shift)/1000;
@@ -754,10 +808,16 @@ async function layArm(id,buf){const l=lays.get(id);if(!l)return;
   if(buf){const e=lEl.get(id);if(e){e.pause();e.removeAttribute('src');lEl.delete(id)}if(!lAB.has(id))lAB.set(id,await G.c.decodeAudioData(await(await fetch(await layUrl(id,l))).arrayBuffer()));return}
   const q=lSrc.get(id);if(q){try{q.stop()}catch{}lSrc.delete(id)}if(lEl.has(id))return;
   const e=new Audio();e.preload='auto';e.src=SILENT;e.play().catch(()=>{});lEl.set(id,e);const u=await layUrl(id,l);if(lEl.get(id)!==e)return;e.src=u;e.ready=true;if(G)wire(e,num(l.vol,1));level(e,num(l.vol,1))}
-async function layOn(id){const l=lays.get(id);if(!l)return;unlock();onL.add(id);layList();
+async function layOn(id,quiet){const l=lays.get(id);if(!l)return;unlock();onL.add(id);
+  if(!quiet&&canWrite&&!l.on)layPatch(id,{on:true});layList();
   try{const buf=needBuf()&&await abReady();if(!onL.has(id))return;await layArm(id,!!buf);if(!onL.has(id))return;
     if(playing){if(onBuf())lSched(id);else if(buf)await seek(T,true)}layList()}
-  catch(e){console.error(e);layOff(id);layList();toast('Layer didn’t load. Try again.')}}
+  catch(e){console.error(e);layOff(id);layList();if(!quiet)toast('Layer didn’t load. Try again.')}}
+/* layOff only tears down this device. Turning a layer off is a decision about the
+   piece, so it travels; everything else that calls layOff is housekeeping. */
+function layTurnOff(id){layOff(id);if(canWrite&&lays.get(id)?.on)layPatch(id,{on:false});layList()}
+function layReconcile(){for(const[id,l]of lays){if(l.rec!==cur)continue;
+  if(l.on&&!onL.has(id))layOn(id,true).catch(()=>{});else if(!l.on&&onL.has(id)){layOff(id);layList()}}}
 /* keep each layer lined up with the practice. Speed is never touched: when a layer is off, it hops to the right spot, and how long a start or a hop takes on this device is learned as it goes */
 const lead={start:0,hop:.04};
 function laySync(){if(onBuf())return;const t=playing&&!drag?.hook?exact():null,now=performance.now();for(const[id,e]of lEl){const l=lays.get(id);if(!l||!e.ready)continue;const w=t==null?-1:t-layAt(l);if(w<0||w>=num(l.dur)-.05){if(!e.paused)e.pause();continue}
@@ -807,14 +867,26 @@ const layKeep=(id,l)=>{const{blob,url,draft,busy,...d}=l;return store('bits','re
 async function layBack(){if(!canRec||!assets)return;let a=[];try{a=await store('bits','readonly',o=>o.getAll(IDBKeyRange.bound(['layer',''],['layer','\uffff'])))}catch{}for(const k of a){if(!k?.blob||lays.has(k.id))continue;lays.set(k.id,{...k.d,blob:k.blob,url:URL.createObjectURL(k.blob),draft:true})}if(a.length){layList();for(const k of a)await laySave(k.id)}}
 async function laySave(id){const l=lays.get(id);if(!l?.draft||l.busy)return;l.busy=true;l.err=false;layList();try{if(!l.asset)l.asset=(await assets.upload(l.blob)).id;if(!lays.has(id)){assets.delete(l.asset).catch(()=>{});return}
     const{blob,url,draft,busy,err,...d}=l;await db.doc('layers/'+id).set(d);if(!lays.has(id)){db.doc('layers/'+id).delete().catch(()=>{});assets.delete(d.asset).catch(()=>{});return}lays.set(id,{...d,url});layForget(id);meter()}catch(e){console.error(e);l.busy=false;l.err=true;toast('Layer not saved yet. It’s kept on this device.')}layList()}
-async function layDrop(id){const l=lays.get(id);layOff(id);lAB.delete(id);const lg=lGain.get(id);if(lg){try{lg.disconnect()}catch{}lGain.delete(id)}lays.delete(id);layForget(id);layList();if(l.draft){URL.revokeObjectURL(l.url);if(l.asset&&!l.busy)assets.delete(l.asset).catch(()=>{});return}save('layers/'+id,d=>d.delete()).catch(()=>{});try{await assets.delete(l.asset)}catch{}meter()}
+async function layDrop(id){const l=lays.get(id);layOff(id);lAB.delete(id);const lf=lFx.get(id);if(lf){lf.kill();lFx.delete(id)}const lg=lGain.get(id);if(lg){try{lg.disconnect()}catch{}lGain.delete(id)}lays.delete(id);layForget(id);layList();if(l.draft){URL.revokeObjectURL(l.url);if(l.asset&&!l.busy)assets.delete(l.asset).catch(()=>{});return}save('layers/'+id,d=>d.delete()).catch(()=>{});try{await assets.delete(l.asset)}catch{}meter()}
 const layPatch=(id,o)=>{const l=lays.get(id);if(!l)return;Object.assign(l.draft?l:(lays.set(id,{...l,...o}),lays.get(id)),o);layList();if(l.draft)layKeep(id,l);else save('layers/'+id,d=>d.update(o)).catch(()=>{})};
 function layList(){const l=layIn(),ul=$('ll'),ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
-  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span>timing <button aria-label="Earlier">&lt;</button><b></b><button aria-label="Later">&gt;</button> <button class="snap">snap</button></span><span class="vo">volume <input type="range" min="0" max="2" step=".05" aria-label="Layer volume"></span></div>`;
-      const s=q=>li.querySelector(q),[a,b]=li.querySelectorAll('.l2 button');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l2 b'),vo:s('.vo input'),snap:s('.snap')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?(layOff(id),layList()):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
-      for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=+R.vo.value;mixed()};R.vo.onchange=()=>layPatch(id,{vol:+R.vo.value});R.snap.onclick=()=>snapLay(id,R.snap)}
+  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span>timing <button aria-label="Earlier">&lt;</button><b></b><button aria-label="Later">&gt;</button> <button class="snap">snap</button></span><span class="vo">volume <input type="range" min="0" max="2" step=".05" aria-label="Layer volume"></span><button class="so">solo</button><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><span>pan <input class="k-pan" type="range" min="-1" max="1" step=".02" aria-label="pan"></span><span>low cut <input class="k-loc" type="range" min="0" max="1" step=".02" aria-label="low cut"></span><span>high cut <input class="k-hic" type="range" min="0" max="1" step=".02" aria-label="high cut"></span><span>chorus <input class="k-cho" type="range" min="0" max="1" step=".02" aria-label="chorus"></span><span>doubler <input class="k-dbl" type="range" min="0" max="1" step=".02" aria-label="doubler"></span><span>wobble <input class="k-wob" type="range" min="0" max="1" step=".02" aria-label="wobble"></span><button class="rs">reset</button></div>`;
+      const s=q=>li.querySelector(q),[a,b]=li.querySelectorAll('.l2 button');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l2 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3'),rs:s('.rs'),
+        k:Object.fromEntries(['pan','loc','hic','cho','dbl','wob'].map(n=>[n,s('.k-'+n)]))};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
+      for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=+R.vo.value;mixed()};R.vo.onchange=()=>layPatch(id,{vol:+R.vo.value});R.snap.onclick=()=>snapLay(id,R.snap);
+      R.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
+      R.av.onclick=()=>{R.adv=!R.adv;layList()};
+      R.rs.onclick=()=>layPatch(id,{pan:0,loc:0,hic:0,cho:0,dbl:0,wob:0});
+      for(const n in R.k){const q=R.k[n];
+        q.oninput=()=>{const y=lays.get(id);if(y){y[n]=+q.value;mixed()}};
+        q.onchange=()=>layPatch(id,{[n]:+q.value})}}
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
-    R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=num(y.vol,1)});
+    R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=num(y.vol,1);
+    const memo=dur()<=BUFMAX;R.av.hidden=!memo||!canWrite;R.so.hidden=!on;
+    R.so.classList.toggle('on',soloL.has(id));R.so.setAttribute('aria-pressed',soloL.has(id));
+    R.l3.hidden=!R.adv||!memo||!canWrite;R.av.setAttribute('aria-expanded',!!R.adv);
+    R.av.textContent=(R.adv?'hide':'advanced')+(layHasFx(y)?' *':'');
+    for(const n in R.k)if(document.activeElement!==R.k[n])R.k[n].value=num(y[n],0)});
   $('yh').firstElementChild.textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';$('lbox').hidden=!l.length&&(!assets||!canRec);dirty=true;layPaint()}
 let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
 $('lr').onclick=layRecord;$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
@@ -881,7 +953,7 @@ async function startWall(W){const w=W.w,h=W.h,S=3,cv=$('wc'),x=cv.getContext('2d
   const bad=()=>{clearTimeout(slow);toast('Lost the connection to your practices. Reload to reconnect.');if(!gotR)$('wait').textContent='Your practices didn’t load. Reload to try again.'};
   db.collection('recordings').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;clearTimeout(slow);gotR=true;const n=new Map(s.docs.map(d=>[d.id,d.data()]));if(job&&recs.has(job.id)&&!n.has(job.id))n.set(job.id,recs.get(job.id));recs=n;ui()},bad);
   db.collection('folders').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;folds.clear();for(const d of s.docs){const f=d.data();if(f&&typeof f.name==='string')folds.set(d.id,f)}if(gotR)recList()},bad);
-  db.collection('layers').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;const n=new Map(s.docs.map(d=>[d.id,d.data()]).filter(([,l])=>l&&l.asset&&Number.isFinite(l.start)&&Number.isFinite(l.dur)));for(const[id,l]of[...lays])if(!l.draft&&!n.has(id)){layOff(id);lays.delete(id)}for(const[id,l]of n){const e=lEl.get(id);if(e&&e.ready)level(e,num(l.vol,1));lays.set(id,{...l,url:lays.get(id)?.url})}ui()},bad);
+  db.collection('layers').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;const n=new Map(s.docs.map(d=>[d.id,d.data()]).filter(([,l])=>l&&l.asset&&Number.isFinite(l.start)&&Number.isFinite(l.dur)));for(const[id,l]of[...lays])if(!l.draft&&!n.has(id)){layOff(id);lays.delete(id)}for(const[id,l]of n){lays.set(id,{...l,url:lays.get(id)?.url});const e=lEl.get(id);if(e&&e.ready)level(e,layVol(id))}layReconcile();ui()},bad);
   db.collection('comments').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;comms.clear();for(const d of s.docs){const c=d.data();if(typeof c.text==='string')comms.set(d.id,c)}ui()},bad);
   db.collection('moments').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;moms=new Map(s.docs.map(d=>[d.id,d.data()]).filter(([,m])=>Number.isFinite(m.start)&&Number.isFinite(m.end)));ui()},bad);
 })();

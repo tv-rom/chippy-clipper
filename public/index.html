@@ -73,7 +73,7 @@ textarea{display:block;width:100%;min-height:60px;background:color-mix(in srgb,v
 .cs header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-size:12.5px}.cs header b{margin-right:auto;color:var(--y);font-size:14px;overflow-wrap:anywhere}.cs header .a{font-size:12.5px}
 .cs p{margin:2px 0 0;color:var(--w);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .cf{display:grid;gap:10px}.cf div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.cf label{display:flex;align-items:center;gap:7px;font-size:13px}.cf input{width:14px;height:14px;accent-color:var(--y);margin:0}
-.box>h2.fold{padding:0}#ch{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--y);font:inherit;padding:7px 16px 5px;text-align:left}#ch:hover span:first-child{text-decoration:underline}
+.box>h2.fold{padding:0}:is(#ch,#mh,#yh){display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--y);font:inherit;padding:7px 16px 5px;text-align:left}:is(#ch,#mh,#yh):hover span:first-child{text-decoration:underline}
 #recs{display:grid}#recs strong{display:inline-block;margin-right:14px}
 #recs button{display:block;text-align:left;border:0;border-top:1px solid var(--dim);background:none;color:var(--t);padding:9px 0;font:inherit;font-size:12.5px;line-height:1.45}#recs button:first-child{border:0;padding-top:0}
 #recs strong{font-size:15px;color:var(--y);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}#recs button:hover strong{background:var(--y);color:var(--k)}#recs [aria-current=true] strong{text-decoration:none}#recs [aria-current=true] strong::before{content:"> "}
@@ -101,7 +101,7 @@ button.a{color:var(--g);text-decoration-color:#5b5a54;border-radius:2px}button.a
 textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}textarea:focus{border-color:var(--b);outline:0}textarea::placeholder{color:#77766f}.cf input{accent-color:var(--b)}
 .cs header b{margin-right:0;color:var(--w)}.cs time{margin-left:auto}button.go.go.go{min-height:22px;padding:1px 10px 1px 7px;font-size:12.5px;color:var(--b);border-color:var(--b);display:inline-flex;align-items:center;gap:5px;max-width:100%}@media(hover:hover){button.go.go.go:hover{background:var(--b);border-color:var(--b);color:var(--k)}}.go svg{width:10px;height:10px;flex:none}.go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #recs#recs button{border:0;border-top:1px solid var(--ln);border-radius:0;background:none;color:var(--g);padding:9px 0}#recs#recs button:first-child{border:0;padding-top:0}#recs strong{color:var(--w);text-decoration-color:#5b5a54}#recs button:hover strong{background:none;color:var(--y)}#recs [aria-current=true] strong{color:var(--y)}
-#ch#ch{border:0;border-radius:0;background:none;color:var(--y);padding:7px 16px 5px}#ch#ch:hover{background:none;color:var(--y)}
+:is(#ch,#mh,#yh):is(#ch,#mh,#yh){border:0;border-radius:0;background:none;color:var(--y);padding:7px 16px 5px}:is(#ch,#mh,#yh):is(#ch,#mh,#yh):hover{background:none;color:var(--y)}
 #tip{border:1.5px solid var(--m);border-radius:2px;box-shadow:3px 3px 0 var(--m);color:var(--g)}#tip b{color:var(--w)}
 #toast{background:var(--w);border:0;border-radius:2px;outline:3px solid var(--k);padding-left:18px}#toast#toast button{background:var(--k);color:var(--w);border-color:var(--k)}
 #prog,#prog i{border-color:var(--ln);border-radius:2px}#prog b{background:var(--b);border-radius:2px}
@@ -161,11 +161,11 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
     <button id="back" class="a" aria-label="Back 10 seconds">-10</button><button id="fwd" class="a" aria-label="Forward 10 seconds">+10</button><button id="grab" class="a">last 30 sec</button><button id="mark" class="a">start moment</button></div>
 </div></section>
 <div id="cols2"><div>
-<section class="box"><h2>moments</h2><div class="bd">
+<section class="box"><h2 class="fold"><button id="mh" aria-expanded="true" aria-controls="mbody"><span>moments</span><span aria-hidden="true">-</span></button></h2><div class="bd" id="mbody">
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="box" id="lbox"><h2>layers</h2><div class="bd"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><button id="sg">start</button><button id="sn" class="a">close</button></div><ul id="ll"></ul></div></section>
+<section class="box" id="lbox"><h2 class="fold"><button id="yh" aria-expanded="true" aria-controls="ybody"><span>layers</span><span aria-hidden="true">-</span></button></h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><button id="sg">start</button><button id="sn" class="a">close</button></div><ul id="ll"></ul></div></section>
 <section class="box"><h2 class="fold"><button id="ch" aria-expanded="false" aria-controls="cbody"><span>comments</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="cbody" hidden><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 </div></div>
 </main>
@@ -310,7 +310,7 @@ async function addMoment(a,b){if(!db||!canWrite)return toast('No edit access.');
   const l=mine(),id=uid(),n=1+Math.max(0,...l.map(([,m])=>+(/^Moment (\d+)$/.exec(m.name||'')?.[1]||0)));
   const last=[...l].sort((p,q)=>num(q[1].at)-num(p[1].at))[0];
   const m={rec:cur,start:+a.toFixed(2),end:+b.toFixed(2),name:'Moment '+n,note:'',col:last?(num(last[1].col)+1)%COL.length:0,at:Date.now()};
-  moms.set(id,m);list();draw();const i=rows.get(id)?.nm;if(i&&matchMedia('(pointer:fine)').matches){i.focus();i.select()}
+  moms.set(id,m);if($('mbody').hidden)fold('mh',true,true);list();draw();const i=rows.get(id)?.nm;if(i&&matchMedia('(pointer:fine)').matches){i.focus();i.select()}
   save('moments/'+id,d=>d.set(m)).catch(()=>{moms.delete(id);list();draw()})}
 function patch(id,o){const m=moms.get(id);if(!m)return;moms.set(id,{...m,...o});list();draw();save('moments/'+id,d=>d.update(o)).catch(()=>{})}
 function remove(id){const m=moms.get(id),cs=talk(id);if(talkId===id)talkId=null;if(clip===id)clip=null;if(openId===id)openId=null;moms.delete(id);for(const[k]of cs){comms.delete(k);save('comments/'+k,d=>d.delete()).catch(()=>{})}ui();save('moments/'+id,d=>d.delete()).catch(()=>{});
@@ -340,7 +340,7 @@ function list(){const l=mine(),ol=$('list'),ids=new Set(l.map(x=>x[0]));for(cons
   l.forEach(([id,m],i)=>{let R=rows.get(id);if(!R)rows.set(id,R=row(id));if(ol.children[i]!==R.el&&!R.el.contains(document.activeElement)||!R.el.isConnected)ol.insertBefore(R.el,ol.children[i]||null);
     if(document.activeElement!==R.nm)R.nm.value=m.name||'';if(document.activeElement!==R.note)R.note.value=m.note||'';R.nm.placeholder='Name this moment';R.nm.readOnly=R.note.readOnly=!canWrite;
     R.no.textContent=i+1;R.el.style.setProperty('--m',`var(--${i%2?'b':'y'})`);R.mp3.hidden=!dl;const o=openId===id;R.ed.hidden=!o;R.edit.hidden=R.del.hidden=!canWrite;R.edit.textContent=o?'done':'edit';const cn=talk(id),to=talkId===id;R.talk.textContent=cn.length?`comments (${cn.length})`:'comment';R.talk.hidden=!cn.length&&!canWrite;R.th.hidden=!to;R.talk.setAttribute('aria-expanded',to);R.form.hidden=!canWrite;if(to)thread(R.cs,cn,true);R.edit.setAttribute('aria-expanded',o);text(id,R)});
-  $('none').hidden=l.length>0;$('all').hidden=$('loop').hidden=!l.length;$('exp').hidden=!l.length||!dl}
+  $('mh').firstElementChild.textContent=l.length?`moments (${l.length})`:'moments';$('none').hidden=l.length>0;$('all').hidden=$('loop').hidden=!l.length;$('exp').hidden=!l.length||!dl}
 
 /* ---------- comments ---------- */
 const comms=new Map(),names={};let who=null,me=null,boss=false,talkId=null;
@@ -357,9 +357,9 @@ function form(mom){const f=document.createElement('div');f.className='cf';f.inne
   ta.oninput=()=>{if(!ta.value)at=null;else at??=T};
   f.querySelector('button').onclick=()=>{const text=ta.value.trim();if(!text)return ta.focus();if(!db)return;const id=uid(),c={rec:cur,text,by:me,at:Date.now()};if(mom){c.mom=mom;const n=moms.get(mom),k=at??T;if(n&&k>n.start&&k<n.end)c.t=+k.toFixed(2)}else if(pin.checked)c.t=+(at??T).toFixed(2);
     comms.set(id,c);ta.value='';at=null;ui();save('comments/'+id,d=>d.set(c)).catch(()=>{comms.delete(id);ta.value=text;ui()})};return f}
-function fold(o){$('cbody').hidden=!o;$('ch').setAttribute('aria-expanded',o);$('ch').lastElementChild.textContent=o?'-':'+'}
-{let o=false;try{o=localStorage.getItem('cc-comments')==='1'}catch{}fold(o)}
-$('ch').onclick=()=>{const o=$('cbody').hidden;fold(o);try{localStorage.setItem('cc-comments',o?'1':'0')}catch{}};
+const FOLD={mh:['mbody','cc-moments',true],yh:['ybody','cc-layers',true],ch:['cbody','cc-comments',false]};
+function fold(k,o,keep){const[b,key]=FOLD[k];$(b).hidden=!o;$(k).setAttribute('aria-expanded',o);$(k).lastElementChild.textContent=o?'-':'+';if(keep){try{localStorage.setItem(key,o?'1':'0')}catch{}draw()}}
+for(const k in FOLD){const[b,key,def]=FOLD[k];let v=null;try{v=localStorage.getItem(key)}catch{}fold(k,v==null?def:v==='1');$(k).onclick=()=>{if(k==='yh'&&(lrec||syncing))return;fold(k,$(b).hidden,true)}}
 const mainForm=form(null);$('cbox').append(mainForm);
 let asked='';async function learn(){if(!who)return;const ids=[...new Set([...comms.values(),...recs.values(),...lays.values()].map(c=>c.by).filter(Boolean))].sort(),k=ids.join();if(!ids.length||k===asked)return;asked=k;try{const p=await who.profiles(ids);for(const i of ids)if(p[i]?.name)names[i]=p[i].name;ui()}catch{}}
 function chat(){const l=[...comms].filter(([,c])=>c.rec===cur&&(!c.mom||moms.has(c.mom))),pos=c=>num(c.t,c.mom?num(moms.get(c.mom)?.start,-1):-1);l.sort((a,b)=>pos(a[1])-pos(b[1])||num(a[1].at)-num(b[1].at));$('ch').firstElementChild.textContent=l.length?`comments (${l.length})`:'comments';thread($('cl'),l);mainForm.hidden=!canWrite;learn()}
@@ -552,8 +552,8 @@ function layList(){const l=layIn(),ul=$('ll'),ids=new Set(l.map(x=>x[0]));for(co
       for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const e=lEl.get(id);if(e)e.volume=+R.vo.value};R.vo.onchange=()=>layPatch(id,{vol:+R.vo.value})}
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
     R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=num(y.vol,1)});
-  $('lbox').hidden=!l.length&&(!assets||!canRec);dirty=true;layPaint()}
-let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
+  $('yh').firstElementChild.textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';$('lbox').hidden=!l.length&&(!assets||!canRec);dirty=true;layPaint()}
+let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
 $('lr').onclick=layRecord;$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */

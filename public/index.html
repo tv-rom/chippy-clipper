@@ -163,14 +163,14 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 <p id="wait" role="status">loading</p>
 <main id="empty" class="box" hidden><div class="bd"><p id="emptytext" hidden style="margin:0 0 12px"></p><button id="drop">upload</button></div></main>
 <main id="app" hidden>
-<section class="box"><div class="bd"><button id="all2" class="a">&lt; file cabinet</button><input id="title" aria-label="Practice name" maxlength="120" autocomplete="off"><div id="meta"></div>
+<section class="box"><div class="bd"><button id="all2" class="a">&lt; file cabinet</button><input id="title" aria-label="Recording name" maxlength="120" autocomplete="off"><div id="meta"></div>
   <div id="prog" role="status" hidden><span id="pt"></span><i><b id="pb"></b></i><button id="again" hidden>pick the file again</button><button id="scrap" hidden>delete this upload</button></div></div>
 <div id="deck">
   <div id="hs"><div id="hook"><div id="ht" aria-hidden="true"></div></div></div>
   <div id="wv" tabindex="0" role="slider" aria-label="Position in the recording" aria-valuemin="0"><canvas id="cv"></canvas></div>
   <div id="sb"><button id="sl" aria-label="Scroll left">&#9668;</button><div id="map" role="scrollbar" aria-label="Scroll the waveform" aria-controls="wv" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><canvas id="mc"></canvas><div id="th"></div></div><button id="sr" aria-label="Scroll right">&#9658;</button></div>
   <div id="zoom"><span>zoom</span><button id="zo" aria-label="Zoom out">-</button><input id="zr" type="range" min="0" max="100" step="any" value="0" aria-label="Zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zf">fit</button></div>
-  <div id="vrow"><span>volume</span><input id="vol" type="range" min="0" max="2" step=".05" value="1" aria-label="Practice volume"></div>
+  <div id="vrow"><span>volume</span><input id="vol" type="range" min="0" max="2" step=".05" value="1" aria-label="Main volume"></div>
   <div id="sel"><span id="st" role="status">no selection</span><button id="sp" disabled>play</button><button id="ss" disabled>save</button><button id="scl" disabled>clip</button><button id="sx" disabled>clear</button></div>
   <div id="bar"><button id="play" aria-label="Play"></button>
     <div id="time"><span id="now">0:00</span> <small id="tot"></small></div>
@@ -186,7 +186,7 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 <section class="box"><h2 class="fold"><button id="fh" aria-expanded="false" aria-controls="fbody"><span>audio zone</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="fbody" hidden><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section>
 </div></div>
 </main>
-<div id="side" hidden><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this practice</button></div></div></section></div>
+<div id="side" hidden><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
 <div id="toast" role="status" hidden><span></span><button hidden>undo</button></div>
@@ -242,8 +242,13 @@ function wake(){if(G){if(G.c.state!=='running')G.c.resume().catch(()=>{});return
 function mixed(){if(G)G.apply();levels();const p=wake();p?.then(ok=>{if(ok)G.apply()})}
 const dur=()=>num(rec()?.dur);
 
-/* ---------- exact transport: a short practice is decoded whole and played straight off the audio clock, the way a DAW does it, so layers are scheduled onto the sample instead of chasing a media element ---------- */
-const BUFMAX=420;let AB=null,abFor='',abBusy=null,bSrc=null,bT0=0,bP0=0,bGain=null;const abBad=new Set(),lAB=new Map(),lSrc=new Map(),lGain=new Map();
+/* ---------- exact transport: a memo is decoded whole and played straight off the audio clock, the way a DAW does it, so layers are scheduled onto the sample instead of chasing a media element ---------- */
+const BUFMAX=420;
+/* A memo is short enough to be held whole and played off one clock, which is
+   what makes layering exact; a session is the long one you listen to and clip
+   from. The line between them is the same one the transport already draws. */
+const kindOf=r=>num(r?.dur)>0&&num(r.dur)<=BUFMAX?'memo':'session';
+const kindCur=()=>kindOf(recs.get(cur));let AB=null,abFor='',abBusy=null,bSrc=null,bT0=0,bP0=0,bGain=null;const abBad=new Set(),lAB=new Map(),lSrc=new Map(),lGain=new Map();
 const needBuf=()=>!!(cur&&!abBad.has(cur)&&dur()>0&&dur()<=BUFMAX&&(onL.size||lrec||bSrc)),onBuf=()=>!!(G&&AB&&abFor===cur&&bSrc);
 function abLoad(){if(abFor===cur&&AB)return Promise.resolve(AB);if(abBusy)return abBusy;const id=cur,P=parts(),c=G.c;
   return abBusy=(async()=>{try{const bits=[];for(const p of P)bits.push(await c.decodeAudioData(await(await fetch(await src(p))).arrayBuffer()));
@@ -327,7 +332,7 @@ function reset(){stop();for(const id of[...onL])layOff(id);AB=null;abFor='';lAB.
 function toggle(){unlock();if(playing)stop();else if(sel&&selFresh&&pending==null){clip='sel';seek(sel.start,true)}else{if(T>=dur()-.2)T=0;seek(T,true)}}
 function playClip(id){unlock();const m=moms.get(id);if(!m)return;if(clip===id&&playing)return stop();if(clip===id&&T>m.start&&T<m.end-.1)return seek(T,true);clip=id;seek(m.start,true)}
 function step(){if(!playing||drag?.hook)return;const was=T>=va&&T<=vb;let P,p;
-  if(onBuf())T=Math.min(dur(),Math.max(bP0,bP0+(G.c.currentTime-bT0)));
+  if(onBuf())T=exact();   /* one clock, worked out in one place */
   else{P=parts();p=P[part];if(!p||els[ei].seeking||loaded[ei]!==p.key)return;T=p.start+els[ei].currentTime}
   if(was&&!drag)reveal(T);const c=clipOf();
   if(c&&T>=c.end){if(loop)return seek(c.start,true);if(clip==='sel'){T=c.end;return stop()}const l=mine(),n=l[l.findIndex(x=>x[0]===clip)+1];if(n){clip=n[0];return seek(n[1].start,true)}T=c.end;return stop()}
@@ -379,7 +384,7 @@ function paint(){const r=rec();if(!r||$('app').hidden)return;const g=ctx($('cv')
   x.drawImage(base,0,0,W,H);
   const sb=drag?.sel?[Math.min(drag.a,drag.b),Math.max(drag.a,drag.b)]:pending!=null?[Math.min(pending,T),Math.max(pending,T)]:sel?[sel.start,sel.end]:null;
   if(sb){x.fillStyle='#8f8f8f8c';x.fillRect(X(sb[0]),24,Math.max(2,X(sb[1])-X(sb[0])),H-42);if(sel&&!drag?.sel&&pending==null)for(const p of[X(sb[0]),X(sb[1])]){x.fillStyle='#0d0c08';x.fillRect(p-3,24,6,H-42);const q=coarse.matches?[6,15]:[5,11];x.fillRect(p-q[0]-2,H/2-q[1]-3,q[0]*2+4,q[1]*2+4);x.fillStyle='#fffdf2';x.fillRect(p-1,24,2,H-42);x.fillRect(p-q[0],H/2-q[1]-1,q[0]*2,q[1]*2)}}
-  const tx=sb?`<b>${fmt(sb[1]-sb[0])}</b> &nbsp;${fmt(sb[0])} to ${fmt(sb[1])}`:'no selection',on=clip==='sel'&&playing;if($('st').dataset.t!==tx){$('st').dataset.t=tx;$('st').innerHTML=tx;$('xt').textContent=sb?'selection, '+fmt(sb[1]-sb[0]):'whole practice, '+fmt(dur())}
+  const tx=sb?`<b>${fmt(sb[1]-sb[0])}</b> &nbsp;${fmt(sb[0])} to ${fmt(sb[1])}`:'no selection',on=clip==='sel'&&playing;if($('st').dataset.t!==tx){$('st').dataset.t=tx;$('st').innerHTML=tx;$('xt').textContent=sb?'selection, '+fmt(sb[1]-sb[0]):'whole '+kindCur()+', '+fmt(dur())}
   $('sp').disabled=$('ss').disabled=$('sx').disabled=!sel||pending!=null;$('scl').disabled=!sel||pending!=null||!assets||!canWrite;$('scl').hidden=!assets||!canWrite;if($('sp').textContent!==(on?'stop':'play'))$('sp').textContent=on?'stop':'play';
   if(T>=va&&T<=vb){const px=clamp(X(T),1.5,W-1.5);x.fillStyle='#0d0c08';const k=coarse.matches?1.5:1,o=$('ht').classList.contains('on');x.fillRect(px-k-1,0,k*2+2,H-18);x.fillStyle=o?COL[1]:'#fffdf2';x.fillRect(px-k,0,k*2,H-18)}
   $('zo').disabled=$('zf').disabled=!zoomed;$('sl').disabled=va<=0;$('sr').disabled=vb>=dur()-.01;$('zi').disabled=span()<=15.01||dur()<=15;
@@ -483,7 +488,7 @@ let making=null;const halt=()=>{if(making?.off)throw{code:'declined'}};
 const clean=s=>s.replace(/[\\/:*?"<>|#%\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().replace(/^\.+|\.+$/g,'').slice(0,80)||'untitled';
 function id3(tags){const fr=[];for(const[k,v]of Object.entries(tags)){const b=new Uint8Array(13+v.length*2),d=new DataView(b.buffer);for(let i=0;i<4;i++)b[i]=k.charCodeAt(i);d.setUint32(4,b.length-10);b[10]=1;b[11]=255;b[12]=254;for(let i=0;i<v.length;i++)d.setUint16(13+i*2,v.charCodeAt(i),true);fr.push(b)}
   const n=fr.reduce((a,b)=>a+b.length,0);return[new Uint8Array([73,68,51,3,0,0,n>>21&127,n>>14&127,n>>7&127,n&127]),...fr]}
-/* what you hear is what gets saved: volumes, the layers that are on, and filters. Works a minute at a time so a whole practice fits */
+/* what you hear is what gets saved: volumes, the layers that are on, and filters. Works a minute at a time so a whole session fits */
 async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.parts||[],out=id3(tags);if(Math.min(Math.ceil(r.dur/L)-1,Math.floor((m.end-.01)/L))>=ids.length)throw{say:'Still uploading.'};
   const enc=new lamejs.Mp3Encoder(2,SR,192),fx=fxOn(),bv=mainVol,add=[];let pause=performance.now(),have=[];const dec=async u=>new OfflineAudioContext(2,1,SR).decodeAudioData(await(await fetch(u)).arrayBuffer());
   for(const id of onL){const y=lays.get(id);if(!y||y.rec!==cur||layAt(y)>=m.end||layAt(y)+y.dur<=m.start)continue;let b=await dec(await layUrl(id,y));if(layHasFx(y))b=await layRender(b,y);add.push({at:layAt(y),vol:num(y.vol,1),b});halt()}
@@ -499,11 +504,11 @@ for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button a
 $('vol').oninput=()=>{let v=+$('vol').value;if(Math.abs(v-1)<.06)v=1;mainVol=v;mixed()};
 $('xm').onclick=()=>{const s=sel?{start:sel.start,end:sel.end}:{start:0,end:dur()};exportMp3(null,$('xm'),s)};
 async function exportMp3(ids,btn,whole){if(making){if(making.btn!==btn)return toast('Export in progress.');if(!making.saving){making.off=true;btn.textContent='canceling'}return}if(!dl)return;making={btn};const label=btn.textContent,r=rec(),l=mine(),files=[],say=p=>{halt();btn.textContent=`cancel ${p}%`};say(0);
-  try{if(whole){const t=(r.title||'Practice')+' - mix',b=await encode(whole,r,{TIT2:t,TALB:r.title||'Practice'},p=>say(Math.round(clamp(p,0,1)*100)));files.push([clean(r.title||'practice')+' - mix.mp3',b])}else for(let i=0;i<ids.length;i++){const n=l.findIndex(x=>x[0]===ids[i]),m=l[n]?.[1];if(!m)continue;const nm=m.name||'Untitled';
-      const b=await encode(m,r,{TIT2:nm,TALB:r.title||'Practice',TRCK:`${n+1}/${l.length}`},p=>say(Math.round((i+clamp(p,0,1))/ids.length*100)));files.push([`${clean(r.title||'practice')} - ${clean(nm)} - ${String(n+1).padStart(2,'0')}.mp3`,b])}
+  try{if(whole){const t=(r.title||'Mix')+' - mix',b=await encode(whole,r,{TIT2:t,TALB:r.title||'Chippy Clipper'},p=>say(Math.round(clamp(p,0,1)*100)));files.push([clean(r.title||kindOf(r))+' - mix.mp3',b])}else for(let i=0;i<ids.length;i++){const n=l.findIndex(x=>x[0]===ids[i]),m=l[n]?.[1];if(!m)continue;const nm=m.name||'Untitled';
+      const b=await encode(m,r,{TIT2:nm,TALB:r.title||'Chippy Clipper',TRCK:`${n+1}/${l.length}`},p=>say(Math.round((i+clamp(p,0,1))/ids.length*100)));files.push([`${clean(r.title||kindOf(r))} - ${clean(nm)} - ${String(n+1).padStart(2,'0')}.mp3`,b])}
     if(!files.length)return;halt();making.saving=true;btn.textContent='saving';
     if(files.length===1)await dl.save({filename:files[0][0],data:files[0][1]});
-    else{const z={};for(const[n,b]of files)z[n]=[new Uint8Array(await b.arrayBuffer()),{level:0}];await dl.save({filename:clean(r.title||'practice')+' - moments.zip',data:new Blob([fflate.zipSync(z)])})}
+    else{const z={};for(const[n,b]of files)z[n]=[new Uint8Array(await b.arrayBuffer()),{level:0}];await dl.save({filename:clean(r.title||kindOf(r))+' - moments.zip',data:new Blob([fflate.zipSync(z)])})}
   }catch(e){if(e?.code!=='declined'){console.error(e);toast(e?.say||(e?.code==='host_unavailable'?'This app can’t save files. Open the page in a browser to get your MP3s.':e?.code==='rate_limited'?'A save is already open.':'Export failed. Try again.'))}}
   finally{if(making.off)toast('Canceled');making=null;btn.textContent=label}}
 
@@ -514,11 +519,11 @@ function newFolder(then){const id=uid(),f={name:'New folder',at:Date.now(),by:me
 const fileIn=(id,f)=>{const x=recs.get(id);if(!x)return;recs.set(id,{...x,folder:f});save('recordings/'+id,d=>d.update({folder:f})).catch(()=>{})};
 function dropFolder(id){for(const[k]of inF(id))fileIn(k,'');folds.delete(id);fOpen.delete(id);fKeep();save('folders/'+id,d=>d.delete()).catch(()=>{});recList(true)}
 function recRow([id,x]){const el=(t,c,v)=>{const e=document.createElement(t);if(c)e.className=c;if(v!=null)e.textContent=v;return e},n=[...moms.values()].filter(m=>m.rec===id).length,b=el('button','open'),w=el('div','rw');w.dataset.id=id;
-  b.append(el('strong','',x.title||'Untitled practice'),el('span','',`${day(x.at)} · ${fmt(x.dur)}${n?` · ${n} moment${n===1?'':'s'}`:''}${names[x.by]?' · by '+names[x.by]:''}`));b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};w.append(b);
+  b.append(el('strong','',x.title||('Untitled '+kindOf(x))),el('span','',`${day(x.at)} · ${fmt(x.dur)}${n?` · ${n} moment${n===1?'':'s'}`:''}${names[x.by]?' · by '+names[x.by]:''}`));b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};w.append(b);
   if(assets&&canWrite){const m=el('select','mv'),opt=(v,t)=>{const o=el('option','',t);o.value=v;m.append(o)};m.setAttribute('aria-label','Move to folder');opt('','move');const at=folds.has(x.folder)?x.folder:'';for(const[f,q]of fList())if(f!==at)opt(f,q.name||'Folder');if(at)opt('-','no folder');opt('+','new folder');m.onchange=()=>{const v=m.value;m.blur();if(v==='+')return newFolder(f=>fileIn(id,f));if(v){fileIn(id,v==='-'?'':v);if(v!=='-'){fOpen.add(v);fKeep()}}recList(true)};m.onblur=()=>setTimeout(recList);
     const d=el('button','a del','delete');sure(d,()=>scrap(id));w.prepend(grip2(id,'rec',()=>w));w.append(m,d)}return w}
 const fRank=f=>Number.isFinite(f.pos)?f.pos:num(f.at),fList=()=>[...folds].sort((a,b)=>fRank(a[1])-fRank(b[1]));
-/* drag by the handle: practices go between rows or into a folder, folders go between folders */
+/* drag by the handle: recordings go between rows or into a folder, folders go between folders */
 let haul=null;const between=(l,i,k)=>!l.length?0:i<=0?k(l[0][1])-1e6:i>=l.length?k(l[l.length-1][1])+1e6:(k(l[i-1][1])+k(l[i][1]))/2;
 function grip2(id,kind,block){const g=document.createElement('span');g.className='gr';g.setAttribute('aria-hidden','true');g.onpointerdown=e=>{if(e.button||haul)return;e.preventDefault();g.setPointerCapture(e.pointerId);haul={id,kind,y:e.clientY,y0:e.clientY,to:null,on:false}};
   g.onpointermove=e=>{if(!haul)return;haul.y=e.clientY;if(!haul.on&&Math.abs(e.clientY-haul.y0)<5)return;if(!haul.on){haul.on=true;block().classList.add('lift');document.body.classList.add('haul')}aim()};
@@ -537,7 +542,7 @@ function recList(force){if(haul)return;const box=$('recs'),busy=box.querySelecto
     g.append(h);if(o){const w=document.createElement('div');w.className='fin';w.append(...l.map(recRow));if(!l.length){const e=document.createElement('p');e.textContent='empty';w.append(e)}if(assets&&canWrite&&naming!==id){const t=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button');t.className='ftl';a.className=d.className='a';a.textContent='rename';d.textContent='delete folder';a.onclick=()=>{naming=id;recList(true);const n=box.querySelector('.fn');n?.focus();n?.select()};sure(d,()=>dropFolder(id));t.append(a,d);w.append(t)}g.append(w)}out.push(g)}
   out.push(...inF('').map(recRow));box.replaceChildren(...out);$('nf').hidden=!assets||!canWrite}
 
-/* ---------- clips: lift a piece of a practice out as a short recording of its own, ready to layer over ---------- */
+/* ---------- clips: lift a piece of a session out as a memo of its own, ready to layer over ---------- */
 const CLIPMAX=600;
 function wavOf(pcm,rate,ch){const n=pcm.length*2,b=new ArrayBuffer(44),d=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
   w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,ch,true);d.setUint32(24,rate,true);d.setUint32(28,rate*ch*2,true);d.setUint16(32,ch*2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n,true);return new Blob([b,pcm],{type:'audio/wav'})}
@@ -551,8 +556,9 @@ async function clipAudio(a,b,tell){const M=Mediabunny,r=rec(),L=partLen(),ids=r.
         for(let i=0;i<f;i++){const z=(off+i)*ch;if(z<0||z+ch>PCM.length)continue;for(let c=0;c<ch;c++){const v=buf[i*sc+Math.min(c,sc-1)]||0;PCM[z+c]=Math.max(-1,Math.min(1,v))*32767}}
         q.close();tell?.((k*L+q.timestamp-a)/(b-a))}}finally{input.dispose?.()}}
   if(!PCM)throw{say:'Nothing to clip.'};return wavOf(PCM,rate,ch)}
-async function clipFolder(){const f=[...folds].find(([,x])=>/^clips$/i.test((x.name||'').trim()));if(f)return f[0];
-  const id=uid(),doc={name:'Clips',at:Date.now(),by:me};folds.set(id,doc);fOpen.add(id);fKeep();try{await save('folders/'+id,d=>d.set(doc))}catch{}return id}
+async function clipFolder(){const f=[...folds].find(([,x])=>/^(memos|clips)$/i.test((x.name||'').trim()));
+  if(f){if(/^clips$/i.test((f[1].name||'').trim())){f[1].name='Memos';fKeep();save('folders/'+f[0],d=>d.update({name:'Memos'})).catch(()=>{})}return f[0]}
+  const id=uid(),doc={name:'Memos',at:Date.now(),by:me};folds.set(id,doc);fOpen.add(id);fKeep();try{await save('folders/'+id,d=>d.set(doc))}catch{}return id}
 let clipping=false;
 async function makeClip(a,b,name,btn){if(clipping)return toast('Already making a clip.');if(job)return toast('Upload already in progress.');const r=rec();if(!assets)return toast('No edit access.');if(!r||r.status!=='ready')return toast('Upload in progress.');
   a=clamp(a,0,dur());b=clamp(b,0,dur());if(b-a<1)return toast('Too short to clip.');if(b-a>CLIPMAX)return toast('Clips can be up to 10 minutes.');
@@ -562,19 +568,19 @@ async function makeClip(a,b,name,btn){if(clipping)return toast('Already making a
     await upload(f,null)}
   catch(e){console.error(e);toast(e?.say||'Clip failed. Try again.')}
   finally{clipping=false;if(btn){btn.textContent=was;btn.disabled=false}ui()}}
-$('scl').onclick=()=>{if(sel)makeClip(sel.start,sel.end,`${rec()?.title||'practice'} ${fmt(sel.start)}`,$('scl'))};
+$('scl').onclick=()=>{if(sel)makeClip(sel.start,sel.end,`${rec()?.title||kindCur()} ${fmt(sel.start)}`,$('scl'))};
 
-/* ---------- practices ---------- */
+/* ---------- memos and sessions ---------- */
 const rank=x=>Number.isFinite(x.pos)?x.pos:-num(x.at),order=()=>[...recs].sort((a,b)=>rank(a[1])-rank(b[1]));
 const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
-  $('wait').hidden=true;$('empty').hidden=recs.size>0;$('side').hidden=!recs.size;$('app').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='No practices.';$('drop').hidden=assets===null&&askedA;
+  $('wait').hidden=true;$('empty').hidden=recs.size>0;$('side').hidden=!recs.size;$('app').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='Nothing here yet.';$('drop').hidden=assets===null&&askedA;
   recList();
   learn();if(!cur)return;const r=rec();wave(cur);
   if(document.activeElement!==$('title'))$('title').value=r.title||'';$('title').readOnly=!canWrite;
-  {const m=$('meta');m.replaceChildren(document.createTextNode(`${day(r.at)} · ${fmt(r.dur)}${names[r.by]?' · by '+names[r.by]:''}`));const f=r.from;if(f&&recs.has(f.rec)){const b=document.createElement('button');b.className='a';b.textContent=`from ${recs.get(f.rec).title||'practice'} at ${fmt(f.start)}`;b.onclick=()=>{show(f.rec);seek(f.start,false)};m.append(document.createTextNode(' · '),b)}}$('tot').textContent='/ '+fmt(r.dur);wv.setAttribute('aria-valuemax',Math.round(dur()));
+  {const m=$('meta');m.replaceChildren(document.createTextNode(`${day(r.at)} · ${fmt(r.dur)}${names[r.by]?' · by '+names[r.by]:''}`));const f=r.from;if(f&&recs.has(f.rec)){const b=document.createElement('button');b.className='a';b.textContent=`from ${recs.get(f.rec).title||kindOf(recs.get(f.rec))} at ${fmt(f.start)}`;b.onclick=()=>{show(f.rec);seek(f.start,false)};m.append(document.createTextNode(' · '),b)}}$('tot').textContent='/ '+fmt(r.dur);wv.setAttribute('aria-valuemax',Math.round(dur()));
   for(const b of['mark','grab'])$(b).hidden=!canWrite;
   const busy=job?.id===cur,half=r.status!=='ready'&&!busy;$('prog').hidden=!busy&&!half;$('again').hidden=$('scrap').hidden=!half||!assets;$('pb').parentElement.hidden=half;
   if(half)$('pt').textContent=assets?`The upload stopped at ${fmt(Math.min(dur(),(r.parts||[]).length*num(r.partLen,PART)))}. Pick the same file to resume.`:'Uploading.';else if(busy){$('pt').textContent=job.text;$('pb').style.width=job.pc*100+'%'}
@@ -596,7 +602,7 @@ async function upload(file,resume){if(!file)return;if(job)return toast('Upload a
     if(dec&&await M.canEncodeAudio('aac',opt))mode='aac';else if(dec&&await M.canEncodeAudio('opus',opt))mode='opus';else if(tr.codec==='aac')mode='copy';
     if(!mode)throw{say:'This browser can’t prepare that file. Try Chrome on a computer.'};
     const old=resume&&recs.get(resume);if(old&&Math.abs(old.dur-d)>2)throw{say:'Different file. Pick the original.'};
-    if(!old)try{const{usage:u}=await assets.list(),need=d*KBPS/8*1.03,left=u.maxBytes-u.bytes;if(need>left)throw{say:`This needs about ${Math.ceil(need/1048576)} MB and there’s ${Math.floor(left/1048576)} MB left. Delete an old practice to make room.`}}catch(e){if(e?.say)throw e}
+    if(!old)try{const{usage:u}=await assets.list(),need=d*KBPS/8*1.03,left=u.maxBytes-u.bytes;if(need>left)throw{say:`This needs about ${Math.ceil(need/1048576)} MB and there’s ${Math.floor(left/1048576)} MB left. Delete an old recording to make room.`}}catch(e){if(e?.say)throw e}
     let gain=num(old?.gain,1),side=old?.side??null;const done=old?[...(old.parts||[])]:[];
     if(!old){const r={title:(file.ccTitle||file.name.replace(/\.[^.]+$/,'')).slice(0,120),at:Date.now(),dur:+d.toFixed(2),partLen:PART,parts:[],status:'uploading',by:me,...(file.ccFolder?{folder:file.ccFolder}:{}),...(file.ccFrom?{from:file.ccFrom}:{})};await save('recordings/'+id,x=>x.set(r));recs.set(id,r)}
     local.set(id,URL.createObjectURL(file));waves.set(id,waves.get(id)||null);show(id);ui();
@@ -615,7 +621,7 @@ async function upload(file,resume){if(!file)return;if(job)return toast('Upload a
       try{a=await assets.upload(blob)}catch(e){if(e?.code!=='store_unavailable')throw e;await new Promise(r=>setTimeout(r,1500));a=await assets.upload(blob)}
       done.push(a.id);const o={parts:[...done],status:i===N-1?'ready':'uploading'};await save('recordings/'+id,x=>x.update(o));recs.set(id,{...recs.get(id),...o})}
     toast('Uploaded');return true;
-  }catch(e){console.error(e);toast(e?.say||(e?.code==='quota_or_state'?'Storage is full. Delete an old practice to make room.':e?.code?e.message:'Upload stopped. Pick the same file to resume.'))}
+  }catch(e){console.error(e);toast(e?.say||(e?.code==='quota_or_state'?'Storage is full. Delete an old recording to make room.':e?.code?e.message:'Upload stopped. Pick the same file to resume.'))}
   finally{try{input?.dispose?.()}catch{}job=null;meter();ui()}}
 let resumeId=null;const pick=id=>{resumeId=id;$('file').value='';$('file').click()};
 $('file').onchange=e=>upload(e.target.files[0],resumeId);$('up').onclick=$('drop').onclick=()=>pick(null);$('again').onclick=async()=>{(await kept(cur))?sendKept(cur):pick(cur)};
@@ -898,7 +904,7 @@ $('back').onclick=()=>jump(T-10);$('fwd').onclick=()=>jump(T+10);
 $('all').onclick=()=>{const l=mine();if(l[0]){loop=false;$('loop').setAttribute('aria-pressed',false);clip=null;playClip(l[0][0])}};
 $('exp').onclick=()=>exportMp3(mine().map(x=>x[0]),$('exp'));
 $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)};
-$('title').onchange=()=>{const v=$('title').value.trim()||'Untitled practice',id=cur;recs.set(id,{...recs.get(id),title:v});save('recordings/'+id,d=>d.update({title:v})).catch(()=>{});ui()};
+$('title').onchange=()=>{const v=$('title').value.trim()||('Untitled '+kindCur()),id=cur;recs.set(id,{...recs.get(id),title:v});save('recordings/'+id,d=>d.update({title:v})).catch(()=>{});ui()};
 $('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 addEventListener('keydown',e=>{if(document.body.classList.contains('ink')||!cur||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea'))return;const k=e.key;if(k===' '){if(e.target.closest('button'))return;e.preventDefault();toggle()}else if(k==='m'||k==='M'){e.preventDefault();if(!e.repeat)mark()}else if(k==='+'||k==='=')zoom(.5);else if(k==='-'||k==='_')zoom(2);else if(k==='0')fit();else if(k==='Escape')clearSel();else if(k==='Enter'&&sel&&!e.target.closest('button')){e.preventDefault();saveSel()}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();jump(T+(k==='ArrowLeft'?-5:5))}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(recs.has(h))show(h);else if(!h&&cur)show(null)});addEventListener('popstate',()=>{if(!location.hash&&cur)show(null)});
@@ -949,8 +955,8 @@ async function startWall(W){const w=W.w,h=W.h,S=3,cv=$('wc'),x=cv.getContext('2d
   C.use('wall').then(w=>{if(w&&canWrite)startWall(w)});
   C.use('downloads').then(d=>{dl=d;ui()});
   C.use('user').then(async u=>{who=u;me=await u?.id?.()||null;boss=await u?.canEdit?.()??false;ui();const w=await u?.can?.('data.write');if(w===false){canWrite=false;ui()}}).catch(()=>{});
-  db=await C.use('db');if(!db){clearTimeout(slow);$('wait').textContent='Sign in to hear these practices.';return}
-  const bad=()=>{clearTimeout(slow);toast('Lost the connection to your practices. Reload to reconnect.');if(!gotR)$('wait').textContent='Your practices didn’t load. Reload to try again.'};
+  db=await C.use('db');if(!db){clearTimeout(slow);$('wait').textContent='Sign in to hear these recordings.';return}
+  const bad=()=>{clearTimeout(slow);toast('Lost the connection to your recordings. Reload to reconnect.');if(!gotR)$('wait').textContent='Your recordings didn’t load. Reload to try again.'};
   db.collection('recordings').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;clearTimeout(slow);gotR=true;const n=new Map(s.docs.map(d=>[d.id,d.data()]));if(job&&recs.has(job.id)&&!n.has(job.id))n.set(job.id,recs.get(job.id));recs=n;ui()},bad);
   db.collection('folders').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;folds.clear();for(const d of s.docs){const f=d.data();if(f&&typeof f.name==='string')folds.set(d.id,f)}if(gotR)recList()},bad);
   db.collection('layers').onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;const n=new Map(s.docs.map(d=>[d.id,d.data()]).filter(([,l])=>l&&l.asset&&Number.isFinite(l.start)&&Number.isFinite(l.dur)));for(const[id,l]of[...lays])if(!l.draft&&!n.has(id)){layOff(id);lays.delete(id)}for(const[id,l]of n){lays.set(id,{...l,url:lays.get(id)?.url});const e=lEl.get(id);if(e&&e.ready)level(e,layVol(id))}layReconcile();ui()},bad);

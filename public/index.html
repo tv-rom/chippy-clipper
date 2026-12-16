@@ -111,13 +111,14 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 @media(pointer:coarse){.pp.pp.pp{width:38px;height:38px}button.go.go.go{min-height:32px}#sb#sb button,#zo#zo,#zi#zi{width:38px}}
 #hs{position:relative;height:20px;margin-top:10px}
 #hook{position:absolute;left:0;top:0;width:0;height:20px;z-index:2}
-#ht{position:absolute;left:-14px;top:0;width:28px;height:26px;touch-action:none;cursor:ew-resize}
-#ht::before{content:"";position:absolute;left:50%;top:0;width:15px;height:20px;margin-left:-7.5px;background:#fffdf2}
-#ht:hover::before,#ht.on::before{background:var(--b)}
-@media(pointer:coarse){#hs,#hook{height:28px}#ht{left:-28px;width:56px;height:46px}#ht::before{width:21px;height:28px;margin-left:-10.5px}}
+#ht{position:absolute;left:-14px;top:0;width:28px;height:80px;touch-action:none;cursor:grab}
+#ht::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:17px;margin-left:-8.5px;border:1.5px solid #fffdf2}
+#ht:hover::before,#ht.on::before{border-color:var(--b)}#ht.on{cursor:grabbing}
+@media(pointer:coarse){#hs,#hook{height:28px}#ht{left:-28px;width:56px}#ht::before{width:25px;margin-left:-12.5px;border-width:2px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn{font-size:13px;color:var(--g);margin-top:8px}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
 #left .bd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}#lt{margin-right:auto;color:var(--w)}
 @media(max-width:600px){.pg>header{gap:8px}.pg>header .mk{font-size:20px}}
+#home#home{color:var(--y);text-decoration:none;text-align:left}:root:not(.night) #home#home{color:var(--k)}#all2{font-size:12.5px;margin-bottom:4px}
 </style>
 <script>try{const d=document.documentElement,z=0;for(const[k,v]of[['cc-1','--y'],['cc-2','--b']]){const c=localStorage.getItem(k);if(/^#[0-9a-f]{6}$/i.test(c||''))d.style.setProperty(v,c)}d.classList.toggle('night',localStorage.getItem('cc-day')!=='1')}catch{document.documentElement.classList.add('night')}</script>
 </head>
@@ -125,7 +126,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 
 <div id="top"><div><div class="cols" id="c1" role="radiogroup" aria-label="Color 1"></div><div class="cols" id="c2" role="radiogroup" aria-label="Color 2"></div><button id="night" class="a">day</button></div></div>
 <div class="pg">
-<header><span class="mk">chippy clipper</span>
+<header><button id="home" class="a mk">chippy clipper</button>
   <button id="rec" hidden>record</button>
   <button id="up" hidden>upload</button>
   <input id="file" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.flac,.ogg,.aac,.mp4,.mov" hidden></header>
@@ -134,7 +135,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 <p id="wait" role="status">loading</p>
 <main id="empty" class="box" hidden><div class="bd"><p id="emptytext" hidden style="margin:0 0 12px"></p><button id="drop">upload</button></div></main>
 <main id="app" hidden>
-<section class="box"><div class="bd"><input id="title" aria-label="Practice name" maxlength="120" autocomplete="off"><div id="meta"></div>
+<section class="box"><div class="bd"><button id="all2" class="a">&lt; all practices</button><input id="title" aria-label="Practice name" maxlength="120" autocomplete="off"><div id="meta"></div>
   <div id="prog" role="status" hidden><span id="pt"></span><i><b id="pb"></b></i><button id="again" hidden>pick the file again</button><button id="scrap" hidden>delete this upload</button></div></div>
 <div id="deck">
   <div id="hs"><div id="hook"><div id="ht" aria-hidden="true"></div></div></div>
@@ -152,8 +153,9 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
 <section class="box"><h2 class="fold"><button id="ch" aria-expanded="false" aria-controls="cbody"><span>comments</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="cbody" hidden><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
-</div><div id="side"><section class="box"><h2>all practices</h2><div class="bd"><div id="recs"></div><div id="foot"><span id="store"></span><button id="rm" class="a">delete this practice</button></div></div></section></div></div>
+</div></div>
 </main>
+<div id="side" hidden><section class="box"><h2>all practices</h2><div class="bd"><div id="recs"></div><div id="foot"><span id="store"></span><button id="rm" class="a">delete this practice</button></div></div></section></div>
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
 <div id="toast" role="status" hidden><span></span><button hidden>undo</button></div>
@@ -251,7 +253,7 @@ function paint(){const r=rec();if(!r||$('app').hidden)return;const g=ctx($('cv')
   if(sb){x.fillStyle='#8f8f8f8c';x.fillRect(X(sb[0]),24,Math.max(2,X(sb[1])-X(sb[0])),H-42);if(sel&&!drag?.sel&&pending==null)for(const p of[X(sb[0]),X(sb[1])]){x.fillStyle='#0d0c08';x.fillRect(p-3,24,6,H-42);const q=coarse.matches?[6,15]:[5,11];x.fillRect(p-q[0]-2,H/2-q[1]-3,q[0]*2+4,q[1]*2+4);x.fillStyle='#fffdf2';x.fillRect(p-1,24,2,H-42);x.fillRect(p-q[0],H/2-q[1]-1,q[0]*2,q[1]*2)}}
   const tx=sb?`<b>${fmt(sb[1]-sb[0])}</b> &nbsp;${fmt(sb[0])} to ${fmt(sb[1])}`:'no selection',on=clip==='sel'&&playing;if($('st').dataset.t!==tx){$('st').dataset.t=tx;$('st').innerHTML=tx}
   $('sp').disabled=$('ss').disabled=$('sx').disabled=!sel||pending!=null;if($('sp').textContent!==(on?'stop':'play'))$('sp').textContent=on?'stop':'play';
-  if(T>=va&&T<=vb){const px=clamp(X(T),1.5,W-1.5);x.fillStyle='#0d0c08';const k=coarse.matches?2.5:1.5,o=$('ht').classList.contains('on');x.fillRect(px-k-1,0,k*2+2,H-18);x.fillStyle=o?COL[1]:'#fffdf2';x.fillRect(px-k,0,k*2,H-18)}
+  if(T>=va&&T<=vb){const px=clamp(X(T),1.5,W-1.5);x.fillStyle='#0d0c08';const k=coarse.matches?1.5:1,o=$('ht').classList.contains('on');const y=24+Math.round((H-42)*.3),hh=$('hs').offsetHeight+y+'px';if($('ht').style.height!==hh)$('ht').style.height=hh;x.fillRect(px-k-1,y,k*2+2,H-18-y);x.fillStyle=o?COL[1]:'#fffdf2';x.fillRect(px-k,y,k*2,H-18-y)}
   $('zo').disabled=$('zf').disabled=!zoomed;$('sl').disabled=va<=0;$('sr').disabled=vb>=dur()-.01;$('zi').disabled=span()<=15.01||dur()<=15;
   $('now').textContent=fmt(T);{const h=$('hook');h.hidden=T<va||T>vb;h.style.transform=`translateX(${clamp(X(T),1.5,W-1.5)}px)`}mainForm.tick();$('wv').setAttribute('aria-valuenow',Math.round(T));$('wv').setAttribute('aria-valuetext',fmt(T));
   const pb=$('play');if(pb.dataset.s!==String(playing)){pb.dataset.s=playing;pb.innerHTML=playing?IC.pause:IC.play;pb.setAttribute('aria-label',playing?'Pause':'Play')}
@@ -262,21 +264,18 @@ const wv=$('wv'),fx=e=>{const r=wv.getBoundingClientRect();return clamp((e.clien
 function jump(t){unlock();selFresh=false;const c=clipOf();if(c&&(t<c.start||t>=c.end))clip=null;seek(t)}
 wv.onpointerdown=e=>{if(e.button)return;pts.set(e.pointerId,e);wv.setPointerCapture(e.pointerId);
   if(pts.size===2){drag=null;const[p,q]=[...pts.values()];pinch={d:Math.max(20,Math.abs(p.clientX-q.clientX)),w:span(),t:(at(p)+at(q))/2};return}
-  if(pts.size>2)return;const h=grip(e);if(h){drag={h,px:e.clientX};selFresh=true;return}drag={px:e.clientX,x:e.clientX,a:at(e),b:at(e),va,mouse:(e.pointerType==='mouse')&&canWrite}};
+  if(pts.size>2)return;const h=grip(e);if(h){drag={h,px:e.clientX};selFresh=true;return}drag={px:e.clientX,x:e.clientX,a:at(e),b:at(e),va,mouse:canWrite}};
 wv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const l=drag||pinch?null:labelAt(e);tip(e,l?.m,l?.no)}});wv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip()});wv.addEventListener('pointerdown',e=>{const l=e.pointerType==='mouse'?null:labelAt(e);tip(e,l?.m,l?.no)});
 wv.onpointermove=e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,e);
   if(pinch){if(pts.size<2)return;const[p,q]=[...pts.values()],w=clamp(pinch.w*pinch.d/Math.max(20,Math.abs(p.clientX-q.clientX)),Math.min(dur(),15),dur());return view(pinch.t-(fx(p)+fx(q))/2*w,w)}
   if(!drag){if(!pts.size)wv.style.cursor=grip(e)?'ew-resize':'';return}drag.px=e.clientX;if(drag.h){pull(at(e));return paint()}if(Math.abs(e.clientX-drag.x)>6)drag.moved=true;
   if(drag.moved){if(drag.mouse){drag.sel=true;drag.b=at(e)}else if(zoomed||drag.pan){drag.pan=true;return view(drag.va-(e.clientX-drag.x)/wv.clientWidth*span(),span())}else T=drag.b=at(e)}paint()};
-function pull(t){if(drag.hook){T=t;drag.b=t}else if(drag.h)sel={...sel,[drag.h]:drag.h==='start'?Math.min(t,sel.end-1):Math.max(t,sel.start+1)};else drag.b=t}
+function pull(t){if(drag.hook)T=t;else if(drag.h)sel={...sel,[drag.h]:drag.h==='start'?Math.min(t,sel.end-1):Math.max(t,sel.start+1)};else drag.b=t}
 /* hold a selection or a handle at the edge and a zoomed-in view keeps scrolling */
 function edgeScroll(){if(!zoomed||!drag||!(drag.h||drag.sel||drag.hook))return;const q=wv.getBoundingClientRect(),k=(drag.px-q.left)/q.width,d=k<.05?-1:k>.95?1:0;if(!d||(d<0&&va<=0)||(d>0&&vb>=dur()-.01))return;view(va+d*span()*.008,span());pull(d<0?va:vb);paint()}
-{const ht=$('ht');ht.onpointerdown=e=>{if(e.button)return;e.preventDefault();ht.setPointerCapture(e.pointerId);if(playing)stop();unlock();const q=wv.getBoundingClientRect(),near=t=>Math.abs(T-t)/span()*q.width<4;
-  /* grabbing it again at either end of the selection carries on adjusting that end */
-  const a=sel&&near(sel.end)?sel.start:sel&&near(sel.start)?sel.end:T;drag={hook:true,x:e.clientX,px:e.clientX,off:e.clientX-q.left-(T-va)/span()*q.width,a,b:T};ht.classList.add('on');paint()};
-ht.onpointermove=e=>{if(!drag?.hook)return;drag.px=e.clientX;if(!drag.sel&&Math.abs(e.clientX-drag.x)<5)return;drag.sel=canWrite;drag.moved=true;pull(at({clientX:e.clientX-drag.off}));paint()};
-const end=ok=>{if(!drag?.hook)return;const d=drag;drag=null;ht.classList.remove('on');if(d.moved){clip=null;pending=null;seek(T,false);if(d.sel)setSel(Math.min(d.a,d.b),Math.max(d.a,d.b))}else paint()};
-ht.onpointerup=()=>end();ht.onpointercancel=()=>end()}
+{const ht=$('ht');ht.onpointerdown=e=>{if(e.button)return;e.preventDefault();ht.setPointerCapture(e.pointerId);unlock();const q=wv.getBoundingClientRect();drag={hook:true,px:e.clientX,off:e.clientX-q.left-(T-va)/span()*q.width};ht.classList.add('on');tip();paint()};
+ht.onpointermove=e=>{if(!drag?.hook)return;drag.moved=true;drag.px=e.clientX;pull(at({clientX:e.clientX-drag.off}));paint()};
+ht.onpointerup=ht.onpointercancel=()=>{if(!drag?.hook)return;const d=drag;drag=null;ht.classList.remove('on');if(d.moved)jump(T);else paint()}}
 wv.addEventListener('touchstart',e=>{if(e.touches.length>1||grip({clientX:e.touches[0].clientX,pointerType:'touch'}))e.preventDefault()},{passive:false});
 wv.onpointerup=e=>{pts.delete(e.pointerId);if(pinch){if(!pts.size)pinch=null;return}const d=drag;drag=null;if(!d||d.pan)return;if(d.h)return paint();if(d.sel)setSel(Math.min(d.a,d.b),Math.max(d.a,d.b));else jump(d.b)};
 wv.onpointercancel=e=>{pts.delete(e.pointerId);if(!pts.size)pinch=null;drag=null;paint()};
@@ -376,21 +375,23 @@ async function exportMp3(ids,btn){if(making){if(making.btn!==btn)return toast('E
 /* ---------- practices ---------- */
 const order=()=>[...recs].sort((a,b)=>num(b[1].at)-num(a[1].at));
 const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
-function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;if(id)try{location.hash=id}catch{}ui()}
+function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
-  if(!cur&&recs.size){const h=location.hash.slice(1);cur=recs.has(h)?h:order()[0][0]}
-  $('wait').hidden=true;$('empty').hidden=!!cur;$('app').hidden=!cur;$('up').hidden=!cur||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='No practices.';$('drop').hidden=assets===null&&askedA;
-  if(!cur)return;const r=rec();wave(cur);
+  if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
+  $('wait').hidden=true;$('empty').hidden=recs.size>0;$('side').hidden=!recs.size;$('app').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='No practices.';$('drop').hidden=assets===null&&askedA;
+  const box=$('recs');box.replaceChildren(...order().map(([id,x])=>{const b=document.createElement('button'),s=document.createElement('strong'),t=document.createElement('span'),n=[...moms.values()].filter(m=>m.rec===id).length;s.textContent=x.title||'Untitled practice';t.textContent=`${day(x.at)} · ${fmt(x.dur)} · ${n} moment${n===1?'':'s'}${names[x.by]?' · by '+names[x.by]:''}`;b.append(s,t);b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};return b}));
+  learn();if(!cur)return;const r=rec();wave(cur);
   if(document.activeElement!==$('title'))$('title').value=r.title||'';$('title').readOnly=!canWrite;
   $('meta').textContent=`${day(r.at)} · ${fmt(r.dur)}${names[r.by]?' · by '+names[r.by]:''}`;$('tot').textContent='/ '+fmt(r.dur);wv.setAttribute('aria-valuemax',Math.round(dur()));
-  for(const b of['mark','grab'])$(b).hidden=!canWrite;$('rm').hidden=!assets;
+  for(const b of['mark','grab'])$(b).hidden=!canWrite;
   const busy=job?.id===cur,half=r.status!=='ready'&&!busy;$('prog').hidden=!busy&&!half;$('again').hidden=$('scrap').hidden=!half||!assets;$('pb').parentElement.hidden=half;
   if(half)$('pt').textContent=assets?`The upload stopped at ${fmt(Math.min(dur(),(r.parts||[]).length*num(r.partLen,PART)))}. Pick the same file to resume.`:'Uploading.';else if(busy){$('pt').textContent=job.text;$('pb').style.width=job.pc*100+'%'}
-  const box=$('recs');box.replaceChildren(...order().map(([id,x])=>{const b=document.createElement('button'),s=document.createElement('strong'),t=document.createElement('span'),n=[...moms.values()].filter(m=>m.rec===id).length;s.textContent=x.title||'Untitled practice';t.textContent=`${day(x.at)} · ${fmt(x.dur)} · ${n} moment${n===1?'':'s'}${names[x.by]?' · by '+names[x.by]:''}`;b.append(s,t);b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};return b}));
   list();chat();draw()}
 async function meter(){if(!assets)return;try{const{usage:u}=await assets.list();$('store').textContent=`${(u.bytes/1048576).toFixed(0)} MB of ${(u.maxBytes/1048576).toFixed(0)} MB used`}catch{}}
 
 /* ---------- upload ---------- */
+/* turn it up, and round off anything that would clip */
+const louder=g=>a=>{const n=a.numberOfFrames,c=a.numberOfChannels,d=new Float32Array(n*c);a.copyTo(d,{planeIndex:0,format:'f32'});for(let i=0;i<d.length;i++){const x=d[i]*g,m=Math.abs(x);d[i]=m<=.7?x:Math.sign(x)*(.7+.28*Math.tanh((m-.7)/.28))}return new Mediabunny.AudioSample({data:d,format:'f32',numberOfChannels:c,sampleRate:a.sampleRate,timestamp:a.timestamp})};
 async function upload(file,resume){if(!file)return;if(job)return toast('Upload already in progress.');if(!assets||!db)return toast('No edit access.');
   const M=Mediabunny;let id=resume||file.ccId||uid(),input;job={id,text:'Reading the file…',pc:0};unlock();if(resume)ui();
   try{
@@ -403,18 +404,18 @@ async function upload(file,resume){if(!file)return;if(job)return toast('Upload a
     if(!mode)throw{say:'This browser can’t prepare that file. Try Chrome on a computer.'};
     const old=resume&&recs.get(resume);if(old&&Math.abs(old.dur-d)>2)throw{say:'Different file. Pick the original.'};
     if(!old)try{const{usage:u}=await assets.list(),need=d*KBPS/8*1.03,left=u.maxBytes-u.bytes;if(need>left)throw{say:`This needs about ${Math.ceil(need/1048576)} MB and there’s ${Math.floor(left/1048576)} MB left. Delete an old practice to make room.`}}catch(e){if(e?.say)throw e}
-    const done=old?[...(old.parts||[])]:[];
+    let gain=num(old?.gain,1);const done=old?[...(old.parts||[])]:[];
     if(!old){const r={title:file.name.replace(/\.[^.]+$/,'').slice(0,120),at:Date.now(),dur:+d.toFixed(2),partLen:PART,parts:[],status:'uploading',by:me};await save('recordings/'+id,x=>x.set(r));recs.set(id,r)}
     local.set(id,URL.createObjectURL(file));waves.set(id,waves.get(id)||null);show(id);ui();
     const say=(t,p)=>{job.text=t+' Keep this page open.';job.pc=p;if(cur===id){$('pt').textContent=job.text;$('pb').style.width=p*100+'%'}};
     if(dec&&!waves.get(id)){const rate=Math.min(10,150000/d),n=Math.ceil(d*rate)+1,v=new Float32Array(n);let buf=new Float32Array(0),last=0;
       for await(const s of new M.AudioSampleSink(tr).samples()){const f=s.numberOfFrames;if(buf.length<f)buf=new Float32Array(f);s.copyTo(buf.subarray(0,f),{planeIndex:0,format:'f32-planar'});const t0=s.timestamp*rate,k=rate/s.sampleRate;for(let i=0;i<f;i+=3){const b=(t0+i*k)|0,a=Math.abs(buf[i]);if(b>=0&&b<n&&a>v[b])v[b]=a}s.close();
         const now=performance.now();if(now-last>400){last=now;say('Drawing the waveform.',.25*Math.min(1,s.timestamp/d));const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0));waves.set(id,{rate,v:Uint8Array.from(v,x=>x/mx*255)});draw()}}
-      const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0)),o=Uint8Array.from(v,x=>x/mx*255);waves.set(id,{rate,v:o});draw();let s='';for(let i=0;i<o.length;i+=8192)s+=String.fromCharCode(...o.subarray(i,i+8192));await save('waves/'+id,x=>x.set({rate,data:btoa(s)}))}
+      const mx=Math.max(.02,v.reduce((a,b)=>a>b?a:b,0)),o=Uint8Array.from(v,x=>x/mx*255);waves.set(id,{rate,v:o});draw();if(file.ccId&&!old){/* bring a phone recording up to a normal level: set by its loud parts, so one snare hit does not hold everything down */const q=[...v].sort((a,b)=>a-b),hi=q[Math.floor(q.length*.97)]||0;if(hi>.004){gain=+clamp(.75/hi,1,12).toFixed(2);if(gain>1){recs.set(id,{...recs.get(id),gain});await save('recordings/'+id,x=>x.update({gain}))}}}let s='';for(let i=0;i<o.length;i+=8192)s+=String.fromCharCode(...o.subarray(i,i+8192));await save('waves/'+id,x=>x.set({rate,data:btoa(s)}))}
     const N=Math.max(1,Math.ceil((d-.5)/PART));
     for(let i=done.length;i<N;i++){const p=x=>say(`Uploading, ${Math.round((i+x)/N*100)}% done.`,.25+.75*(i+x)/N);p(0);
       const webm=mode==='opus',target=new M.BufferTarget(),out=new M.Output({format:webm?new M.WebMOutputFormat():new M.Mp4OutputFormat({fastStart:'in-memory'}),target});
-      const c=await M.Conversion.init({input,output:out,trim:{start:i*PART,end:Math.min(d,(i+1)*PART+LAP)},video:{discard:true},audio:mode==='copy'?{}:{codec:mode,bitrate:KBPS,numberOfChannels:ch,forceTranscode:true},showWarnings:false});
+      const c=await M.Conversion.init({input,output:out,trim:{start:i*PART,end:Math.min(d,(i+1)*PART+LAP)},video:{discard:true},audio:mode==='copy'?{}:{codec:mode,bitrate:KBPS,numberOfChannels:ch,forceTranscode:true,...(gain>1?{process:louder(gain)}:{})},showWarnings:false});
       if(!c.isValid)throw{say:'This browser can’t prepare that file. Try Chrome on a computer.'};
       c.onProgress=x=>p(x*.6);await c.execute();
       const blob=new Blob([target.buffer],{type:webm?'video/webm':'video/mp4'});let a;
@@ -442,10 +443,11 @@ const wipe=async()=>{try{await store('bits','readwrite',o=>o.clear());await stor
 async function showKept(){const k=await kept(),busy=mic||(k&&job?.id===k.id);$('left').hidden=!k||!!busy||!assets;if(k)$('lt').textContent=`recording not uploaded · ${day(k.at)} · ${fmt(k.sec)}`}
 async function sendKept(){const k=await kept();if(!k)return;if(job)return toast('Upload already in progress.');const bits=await store('bits','readonly',o=>o.getAll());const f=new File(bits,k.title+(k.type.includes('mp4')?'.mp4':'.webm'),{type:k.type.split(';')[0]});f.ccId=k.id;$('left').hidden=true;
   const ok=await upload(f,recs.has(k.id)?k.id:null);if(ok)await wipe();else showKept()}
+async function recName(){const d=new Date(),n=me?(await who?.profiles([me]).catch(()=>null))?.[me]?.name:'',t=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')} live recording${n?' by '+n:''}`,have=new Set([...recs.values()].map(r=>r.title));let k=1;while(have.has(k>1?t+' '+k:t))k++;return k>1?t+' '+k:t}
 async function record(){if(mic)return;if(!assets)return toast('No edit access.');if(await kept())return toast('Upload or delete the last recording first.');if(playing)stop();unlock();
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000});
-  const meta={id:uid(),at:Date.now(),title:'Practice '+day(Date.now()).replace(/,/g,''),type:mr.mimeType||type||'audio/mp4',n:0,sec:0};let q=Promise.resolve(),bad=false;
+  const meta={id:uid(),at:Date.now(),title:await recName(),type:mr.mimeType||type||'audio/mp4',n:0,sec:0};let q=Promise.resolve(),bad=false;
   const m=mic={mr,st,meta,t0:performance.now(),drop:false,lv:[]};
   mr.ondataavailable=e=>{if(!e.data.size)return;const n=meta.n++,c=e.data;meta.sec=(performance.now()-m.t0)/1000;const snap={...meta};q=q.then(async()=>{await store('bits','readwrite',o=>o.put(c,n));await store('meta','readwrite',o=>o.put(snap,'now'))}).catch(()=>{if(!bad){bad=true;toast('This device is out of space. Stopping.');finish()}})};
   mr.onstop=async()=>{clearInterval(m.iv);st.getTracks().forEach(t=>t.stop());m.ac?.close().catch(()=>{});m.lock?.release?.().catch(()=>{});await q;mic=null;$('rp').hidden=true;ui();if(m.drop)await wipe();else await sendKept()};
@@ -468,7 +470,8 @@ $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)};
 $('title').onchange=()=>{const v=$('title').value.trim()||'Untitled practice',id=cur;recs.set(id,{...recs.get(id),title:v});save('recordings/'+id,d=>d.update({title:v})).catch(()=>{});ui()};
 $('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 addEventListener('keydown',e=>{if(!cur||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea'))return;const k=e.key;if(k===' '){if(e.target.closest('button'))return;e.preventDefault();toggle()}else if(k==='m'||k==='M'){e.preventDefault();if(!e.repeat)mark()}else if(k==='+'||k==='=')zoom(.5);else if(k==='-'||k==='_')zoom(2);else if(k==='0')fit();else if(k==='Escape')clearSel();else if(k==='Enter'&&sel&&!e.target.closest('button')){e.preventDefault();saveSel()}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();jump(T+(k==='ArrowLeft'?-5:5))}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(recs.has(h))show(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(recs.has(h))show(h);else if(!h&&cur)show(null)});addEventListener('popstate',()=>{if(!location.hash&&cur)show(null)});
+$('home').onclick=$('all2').onclick=()=>{show(null);scrollTo({top:0})};
 if('mediaSession'in navigator)for(const[a,f]of[['play',toggle],['pause',toggle],['seekbackward',()=>jump(T-10)],['seekforward',()=>jump(T+10)]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
 new ResizeObserver(draw).observe(wv);document.fonts?.ready.then(draw);
 

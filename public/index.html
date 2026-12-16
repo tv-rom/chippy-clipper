@@ -85,10 +85,10 @@ textarea{display:block;width:100%;min-height:60px;background:color-mix(in srgb,v
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* flat, thin-line controls; the second color marks what is live or primary */
 button:not(.a):not(.sw){background:none;color:var(--y);border:1.5px solid var(--lo);border-radius:2px;padding:2px 14px}
-button:not(.a):not(.sw):hover:not(:disabled){background:var(--y);border-color:var(--y);color:var(--k)}
+@media(hover:hover){button:not(.a):not(.sw):hover:not(:disabled){background:var(--y);border-color:var(--y);color:var(--k)}}
 button:not(.a):not(.sw):disabled{opacity:1;color:#5b5a54;border-color:var(--ln)}
 #up#up,#ss#ss:not(:disabled),#play#play,#drop#drop,button#loop[aria-pressed=true],.cf .cf button{background:var(--b);border-color:var(--b);color:var(--k)}
-#up#up:hover,#ss#ss:hover:not(:disabled),#play#play:hover,#drop#drop:hover{background:var(--w);border-color:var(--w);color:var(--k)}
+@media(hover:hover){#up#up:hover,#ss#ss:hover:not(:disabled),#play#play:hover,#drop#drop:hover{background:var(--w);border-color:var(--w);color:var(--k)}}
 button.a{color:var(--g);text-decoration-color:#5b5a54;border-radius:2px}button.a:hover{background:none;color:var(--y);text-decoration-color:currentColor}
 .box{border:1.5px solid var(--ln);border-radius:2px;overflow:hidden}.box>h2{background:var(--dim)}
 #play#play{width:52px;height:38px;border-radius:2px;padding:0 0 0 1px}#time{color:var(--b);font-size:26px}#time small,#st,#zoom,.len{color:var(--g)}#st b{color:var(--b);font-size:20px}
@@ -96,10 +96,10 @@ button.a{color:var(--g);text-decoration-color:#5b5a54;border-radius:2px}button.a
 #sb{gap:6px}#sb#sb button{padding:0;width:26px}#zo#zo,#zi#zi{padding:0;width:28px}
 #map{border-radius:2px;background:var(--dim)}#th{border:1.5px solid var(--b);border-radius:2px;background:color-mix(in srgb,var(--b) 20%,transparent)}#map:active #th{background:color-mix(in srgb,var(--b) 36%,transparent)}
 #zr{background:linear-gradient(var(--ln),var(--ln)) center/100% 2px no-repeat}#zr::-webkit-slider-thumb{width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}#zr::-moz-range-thumb{width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}
-.pp.pp.pp{width:34px;height:30px;min-height:0;border-radius:2px;padding:0 0 0 1px;color:var(--m);border-color:var(--m)}.pp.pp.pp:hover,.row.on .pp.pp{background:var(--m);border-color:var(--m);color:var(--k)}
+.pp.pp.pp{width:34px;height:30px;min-height:0;border-radius:2px;padding:0 0 0 1px;color:var(--m);border-color:var(--m)}.row.on .pp.pp.pp{background:var(--m);border-color:var(--m);color:var(--k)}@media(hover:hover){.pp.pp.pp:hover{background:var(--m);border-color:var(--m);color:var(--k)}}
 .no{color:var(--m)}.nm{color:var(--w)}.fill b{background:var(--m)}.row.on{background:#191917}
 textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}textarea:focus{border-color:var(--b);outline:0}textarea::placeholder{color:#77766f}.cf input{accent-color:var(--b)}
-.cs header b{margin-right:0;color:var(--w)}.cs time{margin-left:auto}button.go.go.go{min-height:22px;padding:1px 10px 1px 7px;font-size:12.5px;color:var(--b);border-color:var(--b);display:inline-flex;align-items:center;gap:5px;max-width:100%}button.go.go.go:hover{background:var(--b);border-color:var(--b);color:var(--k)}.go svg{width:10px;height:10px;flex:none}.go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs header b{margin-right:0;color:var(--w)}.cs time{margin-left:auto}button.go.go.go{min-height:22px;padding:1px 10px 1px 7px;font-size:12.5px;color:var(--b);border-color:var(--b);display:inline-flex;align-items:center;gap:5px;max-width:100%}@media(hover:hover){button.go.go.go:hover{background:var(--b);border-color:var(--b);color:var(--k)}}.go svg{width:10px;height:10px;flex:none}.go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #recs#recs button{border:0;border-top:1px solid var(--ln);border-radius:0;background:none;color:var(--g);padding:9px 0}#recs#recs button:first-child{border:0;padding-top:0}#recs strong{color:var(--w);text-decoration-color:#5b5a54}#recs button:hover strong{background:none;color:var(--y)}#recs [aria-current=true] strong{color:var(--y)}
 #ch#ch{border:0;border-radius:0;background:none;color:var(--y);padding:7px 16px 5px}#ch#ch:hover{background:none;color:var(--y)}
 #tip{border:1.5px solid var(--m);border-radius:2px;box-shadow:3px 3px 0 var(--m);color:var(--g)}#tip b{color:var(--w)}

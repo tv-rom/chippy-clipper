@@ -157,7 +157,7 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 <p id="wait" role="status">loading</p>
 <main id="empty" class="box" hidden><div class="bd"><p id="emptytext" hidden style="margin:0 0 12px"></p><button id="drop">upload</button></div></main>
 <main id="app" hidden>
-<section class="box"><div class="bd"><button id="all2" class="a">&lt; all practices</button><input id="title" aria-label="Practice name" maxlength="120" autocomplete="off"><div id="meta"></div>
+<section class="box"><div class="bd"><button id="all2" class="a">&lt; file cabinet</button><input id="title" aria-label="Practice name" maxlength="120" autocomplete="off"><div id="meta"></div>
   <div id="prog" role="status" hidden><span id="pt"></span><i><b id="pb"></b></i><button id="again" hidden>pick the file again</button><button id="scrap" hidden>delete this upload</button></div></div>
 <div id="deck">
   <div id="hs"><div id="hook"><div id="ht" aria-hidden="true"></div></div></div>
@@ -177,10 +177,10 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
   <ol id="list"></ol></div></section>
 <section class="box" id="lbox"><h2 class="fold"><button id="yh" aria-expanded="true" aria-controls="ybody"><span>layers</span><span aria-hidden="true">-</span></button></h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div><label id="sl" hidden>mic <select id="sd"></select></label></div><ul id="ll"></ul></div></section>
 <section class="box"><h2 class="fold"><button id="ch" aria-expanded="false" aria-controls="cbody"><span>comments</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="cbody" hidden><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
-<section class="box"><h2 class="fold"><button id="fh" aria-expanded="false" aria-controls="fbody"><span>filters</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="fbody" hidden><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section>
+<section class="box"><h2 class="fold"><button id="fh" aria-expanded="false" aria-controls="fbody"><span>audio zone</span><span aria-hidden="true">+</span></button></h2><div class="bd" id="fbody" hidden><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section>
 </div></div>
 </main>
-<div id="side" hidden><section class="box"><h2>all practices</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this practice</button></div></div></section></div>
+<div id="side" hidden><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this practice</button></div></div></section></div>
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
 <div id="toast" role="status" hidden><span></span><button hidden>undo</button></div>
@@ -415,7 +415,7 @@ async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.
     for(let i=0;i<n;i+=1152*8){const j=Math.min(n,i+1152*8),b=enc.encodeBuffer(pcm(o[0].subarray(i,j)),pcm(o[1].subarray(i,j)));if(b.length)out.push(new Uint8Array(b));if(performance.now()-pause>30){tell((p+i)/all);await new Promise(r=>setTimeout(r));pause=performance.now()}}}
   const f=enc.flush();if(f.length)out.push(new Uint8Array(f));return new Blob(out,{type:'audio/mpeg'})}
 /* filters */
-for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').firstElementChild.textContent='filters'+(on.length?` (${on.join(', ')})`:'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
+for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').firstElementChild.textContent='audio zone'+(on.length?` (${on.join(', ')})`:'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
 $('vol').oninput=()=>{let v=+$('vol').value;if(Math.abs(v-1)<.06)v=1;mainVol=v;mixed()};
 $('xm').onclick=()=>{const s=sel?{start:sel.start,end:sel.end}:{start:0,end:dur()};exportMp3(null,$('xm'),s)};
 async function exportMp3(ids,btn,whole){if(making){if(making.btn!==btn)return toast('Export in progress.');if(!making.saving){making.off=true;btn.textContent='canceling'}return}if(!dl)return;making={btn};const label=btn.textContent,r=rec(),l=mine(),files=[],say=p=>{halt();btn.textContent=`cancel ${p}%`};say(0);

@@ -496,11 +496,15 @@ const layIn=()=>[...lays].filter(([,l])=>l.rec===cur).sort((a,b)=>num(a[1].at)-n
 const layUrl=(id,l)=>{if(l.url)return Promise.resolve(l.url);if(!lUrl.has(id)){const p=fetch('/_blob/'+encodeURIComponent(l.asset)).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b));p.catch(()=>lUrl.delete(id));lUrl.set(id,p)}return lUrl.get(id)};
 const exact=()=>{const p=parts()[part];return p&&loaded[ei]===p.key&&!els[ei].seeking?p.start+els[ei].currentTime:null};
 function layOff(id){onL.delete(id);const e=lEl.get(id);if(e){e.pause();e.removeAttribute('src');lEl.delete(id)}}
-async function layOn(id){const l=lays.get(id);if(!l)return;unlock();const e=new Audio();e.preload='auto';e.preservesPitch=false;e.src=SILENT;e.play().catch(()=>{});onL.add(id);lEl.set(id,e);layList();try{const u=await layUrl(id,l);if(lEl.get(id)!==e)return;e.src=u;e.ready=true;e.volume=clamp(num(l.vol,1),0,1)}catch{layOff(id);layList();toast('Layer didn’t load. Try again.')}}
-/* keep each layer lined up with the practice: jump when far off, otherwise lean the speed a touch until it meets */
-function laySync(){const t=playing&&!drag?.hook?exact():null;for(const[id,e]of lEl){const l=lays.get(id);if(!l||!e.ready)continue;const w=t==null?-1:t-layAt(l);if(w<0||w>=num(l.dur)-.05){if(!e.paused)e.pause();continue}
-  if(e.seeking||e.readyState<2)continue;if(e.paused){if(e.busy)continue;e.currentTime=w;e.playbackRate=1;e.busy=true;e.play().catch(()=>{}).finally(()=>e.busy=false);continue}
-  const d=e.currentTime-w;if(Math.abs(d)>.2){if(performance.now()-(e.hop||0)>700){e.hop=performance.now();e.currentTime=w+num(e.lead,.04)}}else{const r=Math.abs(d)<.006?1:clamp(1-d*4,.88,1.12);if(Math.abs(e.playbackRate-r)>.002)e.playbackRate=r}e.off=d}}
+async function layOn(id){const l=lays.get(id);if(!l)return;unlock();const e=new Audio();e.preload='auto';e.src=SILENT;e.play().catch(()=>{});onL.add(id);lEl.set(id,e);layList();try{const u=await layUrl(id,l);if(lEl.get(id)!==e)return;e.src=u;e.ready=true;e.volume=clamp(num(l.vol,1),0,1)}catch{layOff(id);layList();toast('Layer didn’t load. Try again.')}}
+/* keep each layer lined up with the practice. Speed is never touched: when a layer is off, it hops to the right spot, and how long a start or a hop takes on this device is learned as it goes */
+const lead={start:0,hop:.04};
+function laySync(){const t=playing&&!drag?.hook?exact():null,now=performance.now();for(const[id,e]of lEl){const l=lays.get(id);if(!l||!e.ready)continue;const w=t==null?-1:t-layAt(l);if(w<0||w>=num(l.dur)-.05){if(!e.paused)e.pause();continue}
+  if(e.seeking||e.readyState<2)continue;if(e.paused){if(e.busy)continue;e.currentTime=Math.max(0,w+lead.start);e.busy=true;e.how='start';e.tries=0;e.hist=[];e.since=now;e.play().catch(()=>{}).finally(()=>{e.busy=false;e.since=performance.now()});continue}
+  if(now-e.since<(e.tries?250:200))continue;e.hist.push(e.currentTime-w);if(e.hist.length<12)continue;const d=e.hist.sort((a,b)=>a-b)[6];e.hist=[];e.off=d;
+  if(Math.abs(d)<.3&&e.how){lead[e.how]=clamp(lead[e.how]-d*.9,-.1,.5);e.how=''}
+  const tries=e.tries||0;if(Math.abs(d)<(tries<4?.012:.045)){e.good=now;continue}if(tries>=4&&now-e.since<5000&&Math.abs(d)<.3)continue;
+  e.currentTime=clamp(w+lead.hop,0,l.dur);e.how='hop';e.tries=tries+1;e.since=now}}
 (function beat(){laySync();requestAnimationFrame(beat)})();setInterval(()=>{if(document.hidden)laySync()},120);
 async function cook(file){const M=Mediabunny,input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});try{const tr=await input.getPrimaryAudioTrack(),d=tr&&await input.computeDuration();if(!d)throw Error('empty');const ch=Math.min(2,tr.numberOfChannels||1),o={numberOfChannels:ch,bitrate:128000},dec=await tr.canDecode();
   const mode=dec&&await M.canEncodeAudio('aac',o)?'aac':dec&&await M.canEncodeAudio('opus',o)?'opus':tr.codec==='aac'?'copy':null;if(!mode)throw Error('format');let gain=1,side=null,pk=[];

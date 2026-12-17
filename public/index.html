@@ -166,10 +166,14 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 #tabs button svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
 #tabs button span{font-size:11px;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tabs button.on{height:46px;color:var(--b);border-color:var(--ln);border-bottom:1.5px solid var(--k);margin-bottom:-1.5px;position:relative;z-index:2}
+h3.grp{display:flex;align-items:center;gap:12px;color:var(--g);font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+#amb{margin-top:18px}
 /* canvas is absolutely positioned app-wide, so the module carries the height */
 #amb{padding:0;overflow:hidden;position:relative;height:104px}
 #ac{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:640px){#tabs button span{display:none}#tabs button{gap:0}}
+@media(max-width:700px){#tabs button{gap:5px}#tabs button span{font-size:10px;letter-spacing:.02em}}
+@media(max-width:520px){#tabs button svg{display:none}#tabs button{gap:0;padding:0 2px}#tabs button span{font-size:9.5px}}
 #tabs button:disabled{opacity:.3;cursor:default}
 @media(hover:hover){#tabs button:not(.on):not(:disabled):hover{border-color:var(--y)}}
 @media(pointer:coarse){#tabs button{height:40px}#tabs button.on{height:52px}}
@@ -204,15 +208,15 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
     <button id="back" class="a" aria-label="Back 10 seconds">-10</button><button id="fwd" class="a" aria-label="Forward 10 seconds">+10</button><button id="grab" class="a">last 30 sec</button><button id="mark" class="a">start moment</button></div>
 </div></section>
 <nav id="tabs" hidden aria-label="Sections"><button data-p="left" aria-label="takes on this device" title="takes on this device"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><circle cx="9" cy="9" r="1.5"/></svg><span>takes</span></button><button data-p="side" aria-label="file cabinet" title="file cabinet"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13"/><path d="M2.5 7h13M2.5 11.5h13M7 4.5h4M7 9h4M7 13.5h4"/></svg><span>file</span></button><button data-p="talk" aria-label="comments" title="comments"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 3.5h13v9h-7l-4 3v-3h-2z"/><path d="M5.5 7h7M5.5 9.5h4"/></svg><span>comments</span></button><button data-p="audio" aria-label="audio zone" title="audio zone"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/><rect x="5" y="3" width="3" height="4"/><rect x="10" y="7" width="3" height="4"/><rect x="6.5" y="11" width="3" height="4"/></svg><span>audio</span></button><button data-p="lbox" aria-label="layers" title="layers"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="10.5" width="13" height="4"/><rect x="2.5" y="6" width="13" height="4"/><path d="M2.5 3.5h13"/></svg><span>layers</span></button><button data-p="mom" aria-label="moments" title="moments"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 13.5h13"/><rect x="3.5" y="8" width="2.5" height="5"/><rect x="8" y="4" width="2.5" height="9"/><rect x="12" y="6.5" width="2.5" height="6.5"/></svg><span>moments</span></button></nav><div id="cols2"><div>
-<section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section><section class="pane box" id="mom" hidden><h2 id="mh">moments</h2><div class="bd" id="mbody">
+<section class="pane box" id="mom" hidden><h2 id="mh">moments</h2><div class="bd" id="mbody">
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
 <section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div><label id="sl" hidden>mic <select id="sd"></select></label></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
-<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mrow"><button id="mav" aria-expanded="false">advanced</button></div><div id="m3" hidden><span>pan <input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"></span><span>low cut <input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"></span><span>high cut <input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"></span><span>chorus <input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"></span><span>doubler <input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"></span><span>wobble <input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"></span><span>echo <input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"></span><span>drive <input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"></span><span>crush <input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"></span><button id="mrs" class="a">reset</button></div><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><div id="side" class="pane" hidden><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
+<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><div id="m3"><span>pan <input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"></span><span>low cut <input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"></span><span>high cut <input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"></span><span>chorus <input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"></span><span>doubler <input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"></span><span>wobble <input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"></span><span>echo <input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"></span><span>drive <input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"></span><span>crush <input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"></span></div><h3 class="grp">master effects</h3><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><div id="side" class="pane" hidden><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
-</main>
+<section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section></main>
 
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
@@ -581,7 +585,7 @@ function paintTabs(){
   if(tab==='left'&&!hasTakes)tab=null;
   if(tab==='lbox'&&!canLay)tab=null;
   for(const t of TAB){const e=$(t);if(e)e.hidden=tab!==t}
-  $('amb').hidden=tab!==null||!cur;
+  $('amb').hidden=!cur;
   $('tabs').hidden=!recs.size;
   for(const b of $('tabs').children){const p=b.dataset.p,on=tab===p;
     b.hidden=(p==='left'&&!hasTakes)||(p==='lbox'&&!canLay);
@@ -650,15 +654,11 @@ async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.
 /* filters */
 for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').textContent='audio zone'+(on.length?` (${on.join(', ')})`:'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
 /* main-track advanced: same graph the layers use, pointed at the practice */
-function mUi(){const r=recs.get(cur)||{},has=layHasFx(r);
-  $('mav').hidden=!cur;$('m3').hidden=!mOpen||!cur;
-  $('mav').setAttribute('aria-expanded',!!mOpen);
-  $('mav').textContent=(mOpen?'hide':'advanced')+(has?' *':'');
+function mUi(){const r=recs.get(cur)||{};
   for(const k of FXK){const q=$m(k);if(q&&document.activeElement!==q)q.value=num(r[k],0)}}
-let mOpen=false;const $m=k=>document.querySelector('.m-'+k);
+const $m=k=>document.querySelector('.m-'+k);
 const mSet=(o,save_)=>{const id=cur;if(!id)return;recs.set(id,{...recs.get(id),...o});
   if(save_&&canWrite)save('recordings/'+id,d=>d.update(o)).catch(()=>{});mixed();mUi()};
-$('mav').onclick=()=>{mOpen=!mOpen;mUi()};
 $('mrs').onclick=()=>mSet(Object.fromEntries(FXK.map(k=>[k,0])),true);
 for(const k of FXK){const q=$m(k);if(!q)continue;
   q.oninput=()=>mSet({[k]:+q.value},false);q.onchange=()=>mSet({[k]:+q.value},true)}

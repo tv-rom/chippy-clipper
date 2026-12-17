@@ -385,9 +385,16 @@ function chain(c){const g=v=>{const n=c.createGain();n.gain.value=v;return n},bq
    sp.connect(dL,0);sp.connect(dR,1);dL.connect(mg,0,0);dR.connect(mg,0,1);mg.connect(d);const hl=bq('highpass',1800),hg=g(0);line(pre,s,post,lo,l,sp);line(live,hl,hg,l);
     add('tape',pre,d,(a,to)=>{to(pre.gain,1+2.2*a);to(post.gain,(1+.25*a)/(1+2.2*a));to(lo.gain,1+4*a);to(l.frequency,14000-9800*a);to(m1.gain,.0016*a);to(m2.gain,.00011*a);to(m3.gain,.0015*a);to(m4.gain,.00012*a);to(hg.gain,.0015+.006*a)})}
   {const n=Math.round(R*2.6),ir=c.createBuffer(2,n,R);for(let k=0;k<2;k++){const d=ir.getChannelData(k);let lp=0;for(let i=0;i<n;i++){const t=i/R,e=t<.018?0:Math.pow(10,-3*t/2.3),a=.75-.6*t/2.6;lp+=a*(rnd()-lp);d[i]=lp*e}}const cv=c.createConvolver();cv.buffer=ir;const h=bq('highpass',180);line(h,cv);add('reverb',h,cv,()=>{},true)}
-  const q=g(.25),top=c.createWaveShaper();top.curve=curve(soft,4);last.connect(q);q.connect(top);
+  /* The soft clipper below never let anything past 0.99, so nothing ever
+     "clipped" -- but a dense mix hit it hard and came out distorted rather
+     than quieter. The limiter takes the level off first, so the clipper is
+     only ever a last resort. It costs about 6 ms of latency, which lands on
+     the practice and every layer alike, so nothing drifts apart. */
+  const q=g(.25),lim=c.createDynamicsCompressor(),top=c.createWaveShaper();
+  lim.threshold.value=-8;lim.knee.value=6;lim.ratio.value=8;lim.attack.value=.005;lim.release.value=.2;
+  top.curve=curve(soft,4);last.connect(q);q.connect(lim);lim.connect(top);
   const an=c.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.55;top.connect(an);an.connect(c.destination);
-  const apply=()=>{for(const k in FX)mods[k](FX[k])};apply();return{input,apply,live,an}}
+  const apply=()=>{for(const k in FX)mods[k](FX[k])};apply();return{input,apply,live,an,lim}}
 function wire(e,v){if(!G||e.gn)return;const s=G.c.createMediaElementSource(e);e.gn=G.c.createGain();e.gn.gain.value=v;e.volume=1;s.connect(e.gn);e.gn.connect(mIn())}
 const level=(e,v)=>{if(e.gn)e.gn.gain.setTargetAtTime(v,G.c.currentTime,.02);else try{e.volume=clamp(v,0,1)}catch{}};
 function levels(){const t=G?.c.currentTime;if(bGain)bGain.gain.setTargetAtTime(clamp(mainVol,0,2),t,.02);for(const[i,g]of lGain)g.gain.setTargetAtTime(layVol(i),t,.02);for(const e of els)level(e,mainVol);for(const[i,e]of lEl)level(e,layVol(i));for(const[i,f]of lFx){const y=lays.get(i);if(y)f.set(y)}if(mF)mF.set(recFx())}
@@ -398,6 +405,26 @@ function mixed(){if(G)G.apply();levels();const p=wake();p?.then(ok=>{if(ok)G.app
 const dur=()=>num(rec()?.dur);
 
 /* ---------- exact transport: a memo is decoded whole and played straight off the audio clock, the way a DAW does it, so layers are scheduled onto the sample instead of chasing a media element ---------- */
+/* ---------- how loud something actually sounds ----------
+   Peak says nothing about loudness: one stray transient makes a quiet take
+   look hot. This is gated RMS -- the signal in 100 ms blocks, with everything
+   more than 20 dB below the loudest block thrown away, so silence and room
+   tone don't drag the number down. Not true LUFS (no K-weighting), but it
+   ranks takes the way ears do, which is all that is needed to pick a level. */
+function gatedRms(blocks){
+  if(!blocks.length)return 0;
+  const mx=Math.max(...blocks),gate=Math.max(mx*.1,.0015),keep=blocks.filter(v=>v>=gate);
+  if(!keep.length)return 0;
+  return Math.sqrt(keep.reduce((s,v)=>s+v*v,0)/keep.length)}
+function bufLoud(b){
+  const n=b.length,B=Math.max(1,Math.round(b.sampleRate*.1)),S=4,
+        L=b.getChannelData(0),Rr=b.numberOfChannels>1?b.getChannelData(1):null,blocks=[];
+  for(let s=0;s<n;s+=B){const e=Math.min(n,s+B);let q=0,c=0;
+    for(let i=s;i<e;i+=S){const v=Rr?(L[i]+Rr[i])/2:L[i];q+=v*v;c++}
+    if(c)blocks.push(Math.sqrt(q/c))}
+  return gatedRms(blocks)}
+const LAYREF=.09;      /* where a layer lands when there is nothing to match against */
+const LAYDUCK=.8;      /* and a couple of dB under the practice when there is */
 const BUFMAX=420;
 /* A memo is short enough to be held whole and played off one clock, which is
    what makes layering exact; a session is the long one you listen to and clip
@@ -1222,11 +1249,12 @@ function laySync(){if(onBuf())return;const t=playing&&!drag?.hook?exact():null,n
   e.currentTime=clamp(w+lead.hop,0,l.dur);e.how='hop';e.tries=tries+1;e.since=now}}
 let hissOn=null;(function beat(){laySync();if(G&&hissOn!==playing){hissOn=playing;G.live.gain.setTargetAtTime(playing?1:0,G.c.currentTime,.03)}requestAnimationFrame(beat)})();setInterval(()=>{if(document.hidden)laySync()},120);
 async function cook(file){const M=Mediabunny,input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});try{const tr=await input.getPrimaryAudioTrack(),d=tr&&await input.computeDuration();if(!d)throw Error('empty');const ch=Math.min(2,tr.numberOfChannels||1),o={numberOfChannels:ch,bitrate:128000},dec=await tr.canDecode();
-  const mode=dec&&await M.canEncodeAudio('aac',o)?'aac':dec&&await M.canEncodeAudio('opus',o)?'opus':tr.codec==='aac'?'copy':null;if(!mode)throw Error('format');let gain=1,side=null,pk=[];
-  if(dec){const n=Math.ceil(d*10)+1,v=new Float32Array(n),en=[0,0];for await(const s of new M.AudioSampleSink(tr).samples()){const f=s.numberOfFrames,b=new Float32Array(f);for(let c=0;c<ch;c++){s.copyTo(b,{planeIndex:c,format:'f32-planar'});for(let i=0;i<f;i+=3){const k=((s.timestamp+i/s.sampleRate)*10)|0,a=Math.abs(b[i]);en[c]+=a*a;if(k>=0&&k<n&&a>v[k])v[k]=a}}s.close()}
-    const hi=[...v].sort((a,b)=>a-b)[Math.floor(n*.97)]||0;if(hi>.004)gain=clamp(.6/hi,1,12);if(ch===2&&Math.max(...en)>0&&Math.min(...en)<Math.max(...en)*.02)side=en[0]>en[1]?0:1;const N=Math.min(400,n),mx=Math.max(.02,...v);pk=Array.from({length:N},(_,i)=>{let m=0;for(let j=Math.floor(i*n/N);j<Math.max(Math.floor(i*n/N)+1,Math.floor((i+1)*n/N));j++)m=Math.max(m,v[j]||0);return Math.round(m/mx*99)})}
+  const mode=dec&&await M.canEncodeAudio('aac',o)?'aac':dec&&await M.canEncodeAudio('opus',o)?'opus':tr.codec==='aac'?'copy':null;if(!mode)throw Error('format');let gain=1,side=null,pk=[],loud=0;
+  if(dec){const n=Math.ceil(d*10)+1,v=new Float32Array(n),ms=new Float64Array(n),ct=new Uint32Array(n),en=[0,0];for await(const s of new M.AudioSampleSink(tr).samples()){const f=s.numberOfFrames,b=new Float32Array(f);for(let c=0;c<ch;c++){s.copyTo(b,{planeIndex:c,format:'f32-planar'});for(let i=0;i<f;i+=3){const k=((s.timestamp+i/s.sampleRate)*10)|0,a=Math.abs(b[i]);en[c]+=a*a;if(k>=0&&k<n){ms[k]+=a*a;ct[k]++;if(a>v[k])v[k]=a}}}s.close()}
+    const hi=[...v].sort((a,b)=>a-b)[Math.floor(n*.97)]||0;if(hi>.004)gain=clamp(.6/hi,1,12);if(ch===2&&Math.max(...en)>0&&Math.min(...en)<Math.max(...en)*.02)side=en[0]>en[1]?0:1;const N=Math.min(400,n),mx=Math.max(.02,...v);pk=Array.from({length:N},(_,i)=>{let m=0;for(let j=Math.floor(i*n/N);j<Math.max(Math.floor(i*n/N)+1,Math.floor((i+1)*n/N));j++)m=Math.max(m,v[j]||0);return Math.round(m/mx*99)});
+    const bl=[];for(let k=0;k<n;k++)if(ct[k])bl.push(Math.sqrt(ms[k]/ct[k]));loud=gatedRms(bl)*gain}
   const webm=mode==='opus',target=new M.BufferTarget(),c=await M.Conversion.init({input,output:new M.Output({format:webm?new M.WebMOutputFormat():new M.Mp4OutputFormat({fastStart:'in-memory'}),target}),video:{discard:true},audio:mode==='copy'?{}:{codec:mode,bitrate:128000,numberOfChannels:ch,forceTranscode:true,process:louder(gain,side)},showWarnings:false});if(!c.isValid)throw Error('format');await c.execute();
-  return{blob:new Blob([target.buffer],{type:webm?'video/webm':'video/mp4'}),dur:+d.toFixed(3),pk}}finally{input.dispose?.()}}
+  return{blob:new Blob([target.buffer],{type:webm?'video/webm':'video/mp4'}),dur:+d.toFixed(3),pk,loud}}finally{input.dispose?.()}}
 /* what the system admits to in delay; the sync pops measure the rest */
 function sysLat(st){const lat=num(st.getAudioTracks()[0].getSettings?.().latency,.02);let out=.03;try{const A=window.AudioContext||window.webkitAudioContext,a=new A();out=num(a.outputLatency||a.baseLatency,.03);a.close()}catch{}return lat+out}
 const recType=()=>['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
@@ -1296,7 +1324,9 @@ async function layRecord(){if(syncing)return;$('sy').hidden=true;if(lrec||mic)re
   mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
   mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();st.getTracks().forEach(t=>t.stop());micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
     const m=R.marks.sort((a,b)=>a-b)[R.marks.length>>1],id=uid();$('lc').textContent='...';
-    try{const k=await cook(new File(bits,'layer',{type:mr.mimeType.split(';')[0]}));lays.set(id,{rec:R.rec,start:+(m-sys).toFixed(3),shift:lag(),vol:1,dur:k.dur,pk:k.pk,name:'Layer '+(layIn().length+1),by:me,at:Date.now(),blob:k.blob,url:URL.createObjectURL(k.blob),draft:true});here.add(id);await layKeep(id,lays.get(id));laySave(id);if(cur===R.rec){layOn(id).then(()=>snapLay(id,null,true));clip=null;seek(R.from,false)}}catch(e){console.error(e);toast('Layer didn’t record. Try again.')}lrec=null;layUi();layList()};
+    try{const k=await cook(new File(bits,'layer',{type:mr.mimeType.split(';')[0]}));const ref=(AB&&abFor===R.rec?bufLoud(AB)*LAYDUCK:0)||LAYREF;
+      const vol=k.loud>0?clamp(+(ref/k.loud).toFixed(2),.2,2):1;
+      lays.set(id,{rec:R.rec,start:+(m-sys).toFixed(3),shift:lag(),vol,dur:k.dur,pk:k.pk,name:'Layer '+(layIn().length+1),by:me,at:Date.now(),blob:k.blob,url:URL.createObjectURL(k.blob),draft:true});here.add(id);await layKeep(id,lays.get(id));laySave(id);if(cur===R.rec){layOn(id).then(()=>snapLay(id,null,true));clip=null;seek(R.from,false)}}catch(e){console.error(e);toast('Layer didn’t record. Try again.')}lrec=null;layUi();layList()};
   st.getAudioTracks()[0].onended=()=>layStop();clip=null;pending=null;await new Promise(ok=>{mr.onstart=()=>{R.t0=performance.now();ok()};mr.start(1000)});layUi();await seek(from,true);
   /* where the recording's first sample falls in the practice, measured over and over while both run */
   R.iv=setInterval(()=>{const n=performance.now(),t=exact();if(playing&&t!=null&&t>from+.15&&R.marks.length<200)R.marks.push(t-(n-R.t0)/1000);$('lc').textContent=fmt((n-R.t0)/1000);if(cur!==R.rec||T>=R.to||n-R.t0>LMAX*1000||(!playing&&n-R.t0>3000))layStop()},50)}

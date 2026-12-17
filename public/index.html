@@ -1009,7 +1009,6 @@ function finish(){if(mic&&mic.mr.state!=='inactive')mic.mr.stop()}
 async function awake(){try{if(mic&&document.visibilityState==='visible')mic.lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',awake);
 $('vuk').onclick=levelCheck;
-$('mon').onclick=()=>setMon(!monOn);setMon(monOn);
 $('rec').onclick=record;$('rs').onclick=finish;
 sure($('rx'),()=>{if(mic){mic.drop=true;finish()}});
 
@@ -1213,6 +1212,7 @@ function setMon(v){monOn=v;try{localStorage.setItem('cc-mon',v?'1':'0')}catch{}
   for(const g of monGains)try{g.gain.setTargetAtTime(v?1:0,g.context.currentTime,.02)}catch{}
   const b=$('mon');if(b){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
   if(v&&!monSaid){monSaid=true;toast('Monitoring on. Headphones only, or it will feed back.')}}
+$('mon').onclick=()=>setMon(!monOn);setMon(monOn);
 function vuRun(st,cv,until){
   let ac,an,buf,iv,hist=[],mg;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;

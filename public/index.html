@@ -243,6 +243,9 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 #vuw{display:inline-flex;align-items:center}
 #vu{width:90px;height:18px}
 #vuk{margin-left:4px}
+#mon{display:inline-grid;place-items:center;padding:2px 5px;margin-left:2px}
+#mon svg{width:15px;height:15px;fill:currentColor;display:block}
+#mon.on{background:var(--y);color:var(--k);text-decoration:none}
 #mp,#mp2{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g)}
 #mp2{margin-left:4px}
 #mp select,#mp2 select{font:inherit;color:var(--t);background:var(--k);border:1.5px solid var(--ln);border-radius:2px;padding:2px 4px;max-width:160px}
@@ -298,7 +301,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><div id="m3"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div><h3 class="grp">master effects</h3><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -1006,6 +1009,7 @@ function finish(){if(mic&&mic.mr.state!=='inactive')mic.mr.stop()}
 async function awake(){try{if(mic&&document.visibilityState==='visible')mic.lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',awake);
 $('vuk').onclick=levelCheck;
+$('mon').onclick=()=>setMon(!monOn);setMon(monOn);
 $('rec').onclick=record;$('rs').onclick=finish;
 sure($('rx'),()=>{if(mic){mic.drop=true;finish()}});
 
@@ -1198,17 +1202,29 @@ $('ly').onclick=()=>{$('sy').hidden=!$('sy').hidden;$('sm').textContent='hold on
 /* One meter, two users: the layer recorder while it runs, and a level check
    that opens the mic on purpose for a few seconds and then lets it go again --
    leaving it open is what puts earbuds into call mode. */
-let vuStop=null;
+let vuStop=null,monSaid=false;
+/* Monitoring: the input routed back to the output so you can hear yourself.
+   Software monitoring is never free -- there is real latency, and on Bluetooth
+   it is far too much to play against -- so it is off until asked for, and the
+   warning about speakers is not decoration. */
+const monGains=new Set();
+let monOn=false;try{monOn=localStorage.getItem('cc-mon')==='1'}catch{}
+function setMon(v){monOn=v;try{localStorage.setItem('cc-mon',v?'1':'0')}catch{}
+  for(const g of monGains)try{g.gain.setTargetAtTime(v?1:0,g.context.currentTime,.02)}catch{}
+  const b=$('mon');if(b){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
+  if(v&&!monSaid){monSaid=true;toast('Monitoring on. Headphones only, or it will feed back.')}}
 function vuRun(st,cv,until){
-  let ac,an,buf,iv,hist=[];
+  let ac,an,buf,iv,hist=[],mg;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;
-    ac.createMediaStreamSource(st).connect(an);buf=new Uint8Array(an.fftSize)}catch{return()=>{}}
+    const src=ac.createMediaStreamSource(st);src.connect(an);
+    mg=ac.createGain();mg.gain.value=monOn?1:0;src.connect(mg);mg.connect(ac.destination);monGains.add(mg);
+    buf=new Uint8Array(an.fftSize)}catch{return()=>{}}
   iv=setInterval(()=>{const g=ctx(cv);if(!g)return;const[x,W,H]=g;
     an.getByteTimeDomainData(buf);let v=0;for(const b of buf)v=Math.max(v,Math.abs(b-128));
     hist.push(v/128);const n=Math.floor(W/4);if(hist.length>n)hist.splice(0,hist.length-n);
     x.clearRect(0,0,W,H);
     hist.forEach((l,i)=>{const h=Math.max(2,l*H);x.fillStyle=l>.97?'#ff5a5a':COL[0];x.fillRect(i*4,(H-h)/2,2.6,h)})},100);
-  const end=()=>{clearInterval(iv);try{ac.close()}catch{}};
+  const end=()=>{clearInterval(iv);monGains.delete(mg);try{ac.close()}catch{}};
   if(until)setTimeout(end,until);
   return end}
 async function levelCheck(){

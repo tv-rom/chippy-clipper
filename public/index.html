@@ -133,12 +133,20 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #mx .vo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g)}
 #mx .vo input{flex:1;min-width:0}
 #mx .mst ul{margin:10px 0 0}
+#mx .fxb{align-self:center;letter-spacing:.14em;font-size:11px;padding:5px 12px!important;min-width:0!important}
+/* a lane is narrow: nothing in it may claim a minimum width */
+#mx .mtop{flex-wrap:wrap}
+#mx .mtop button{font-size:11px;padding:4px 8px!important;min-width:0!important}
+#mx .grp{font-size:11px;letter-spacing:.06em}
+#mx .fxb.on{background:var(--b);border-color:var(--b);color:var(--k)}
 @media(min-width:760px){
  #mx{flex-direction:row;gap:0;overflow-x:auto;align-items:stretch;padding-bottom:4px}
- #mx .mxl{flex:0 0 190px;align-self:stretch;display:flex;flex-direction:column;gap:8px;
-   padding:0 12px;border-top:0;border-left:1px solid var(--ln)}
+ #mx .mxl{flex:0 0 124px;align-self:stretch;display:flex;flex-direction:column;gap:8px;
+   padding:0 10px;border-top:0;border-left:1px solid var(--ln)}
+ #mx .mxl.fxon{flex-basis:330px}
  #mx .mxl:first-child{padding-left:0;border-left:0}
- #mx .mxl.mst{flex-basis:230px}
+ #mx .mxl.mst{flex-basis:140px}
+ #mx .mxl.mst.fxon{flex-basis:310px}
  #mx .grp{margin:0 0 2px}
  #mx .vo{flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.04em;flex:none}
  #mx .vo input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;
@@ -337,7 +345,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <ol id="list"></ol></div></section>
 <section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
-<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><div id="m3"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><ul id="fl"></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
+<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
 <section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section></main>
 
@@ -855,10 +863,11 @@ async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.
     for(let i=0;i<n;i+=1152*8){const j=Math.min(n,i+1152*8),b=enc.encodeBuffer(pcm(o[0].subarray(i,j)),pcm(o[1].subarray(i,j)));if(b.length)out.push(new Uint8Array(b));if(performance.now()-pause>30){tell((p+i)/all);await new Promise(r=>setTimeout(r));pause=performance.now()}}}
   const f=enc.flush();if(f.length)out.push(new Uint8Array(f));return new Blob(out,{type:'audio/mpeg'})}
 /* filters */
-for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').textContent='audio zone'+(on.length?` (${on.join(', ')})`:'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
+for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').textContent='audio zone'+(on.length?` (${on.join(', ')})`:'');$('mstfx').textContent='FX'+(on.length?' *':'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
 /* main-track advanced: same graph the layers use, pointed at the practice */
 function mUi(){const r=recs.get(cur)||{};
-  for(const k of FXK){const q=$m(k);if(q&&document.activeElement!==q)q.value=num(r[k],0)}}
+  for(const k of FXK){const q=$m(k);if(q&&document.activeElement!==q)q.value=num(r[k],0)}
+  $('ogfx').textContent='FX'+(layHasFx(r)?' *':'')}
 const $m=k=>document.querySelector('.m-'+k);
 const mSet=(o,save_)=>{const id=cur;if(!id)return;recs.set(id,{...recs.get(id),...o});
   if(save_&&canWrite)save('recordings/'+id,d=>d.update(o)).catch(()=>{});mixed();mUi()};
@@ -1399,12 +1408,13 @@ function mixList(){
       el.innerHTML=`<h3 class="grp"><span class="mname"></span><button class="a mrst">reset</button></h3>`
         +`<div class="mtop"><button class="tg" aria-pressed="false">off</button><button class="so">solo</button></div>`
         +`<span class="vo">volume <input class="mvo" type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span>`
+        +`<button class="fxb" aria-expanded="false">FX</button><div class="mfx" hidden>`
         +`<div class="panrow"><b>pan</b><span class="lr">L</span><input class="k-pan" type="range" min="-1" max="1" step=".02" aria-label="pan"><span class="lr">R</span></div>`
         +`<div class="fdrow">`+FXK.filter(k=>k!=='pan').map(k=>
           `<span class="fd"><input class="k-${k}" type="range" min="0" max="1" step=".02" aria-label="${k}"><b>${{loc:'low cut',hic:'high cut',cho:'chorus',dbl:'doubler',wob:'wobble',echo:'echo',drive:'drive',crush:'crush'}[k]}</b></span>`).join('')
-        +`</div>`;
+        +`</div></div>`;
       const q=x=>el.querySelector(x);
-      M={el,nm:q('.mname'),tg:q('.tg'),so:q('.so'),vo:q('.mvo'),rs:q('.mrst'),fx:q('.fdrow'),pan:q('.panrow'),
+      M={el,nm:q('.mname'),tg:q('.tg'),so:q('.so'),vo:q('.mvo'),rs:q('.mrst'),fx:q('.mfx'),fxb:q('.fxb'),
          k:Object.fromEntries(FXK.map(n=>[n,q('.k-'+n)]))};
       lMix.set(id,M);
       M.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};
@@ -1424,9 +1434,14 @@ function mixList(){
     M.so.classList.toggle('on',soloL.has(id));M.so.setAttribute('aria-pressed',soloL.has(id));
     M.so.hidden=!on;M.rs.hidden=!canWrite||!memo;
     M.vo.disabled=!canWrite;
-    M.fx.hidden=M.pan.hidden=!memo||!canWrite;
+    M.fxb.hidden=!memo||!canWrite;if(M.fxb.hidden)M.fx.hidden=true;
+    M.fxb.textContent='FX'+(layHasFx(y)?' *':'');
     if(document.activeElement!==M.vo)M.vo.value=volPos(num(y.vol,1));
     for(const n in M.k)if(document.activeElement!==M.k[n])M.k[n].value=num(y[n],0)})}
+$('mx').onclick=e=>{const b=e.target.closest('.fxb');if(!b)return;
+  const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;
+  b.setAttribute('aria-expanded',open);b.classList.toggle('on',open);
+  b.closest('.mxl').classList.toggle('fxon',open)};
 /* the same layer volume shows in the list and in the mixer */
 function syncVol(id){const y=lays.get(id);if(!y)return;const p=volPos(num(y.vol,1));
   for(const el of [lRow.get(id)?.vo,lMix.get(id)?.vo])if(el&&document.activeElement!==el)el.value=p}

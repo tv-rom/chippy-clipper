@@ -1,4 +1,4 @@
-# Chippy Clipper
+# ChipClip
 
 Your own copy. One small server, no database and nothing to install besides Node.
 

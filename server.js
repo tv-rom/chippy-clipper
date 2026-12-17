@@ -1,4 +1,4 @@
-// Chippy Clipper server. No dependencies, needs Node 18.15 or newer.
+// ChipClip server. No dependencies, needs Node 18.15 or newer.
 // Settings (environment variables):
 //   BAND_KEY   the secret word at the end of your band link, 8+ letters, numbers or dashes.
 //              Leave it out and one is made for you and shown when the server starts.
@@ -140,5 +140,5 @@ async function handle(req, res) {
 }
 const server = http.createServer((q, s) => handle(q, s).catch(e => { if (!e.code) console.error(e); if (!s.headersSent) send(s, Number.isInteger(e.code) ? e.code : 500, { code: 'upstream_error', message: 'Something went wrong.' }); }));
 server.requestTimeout = 30 * 60 * 1000;
-server.listen(PORT, () => console.log(`Chippy Clipper is running on port ${PORT}. Data is in ${DATA}\nYour band link is your site address followed by /#${BAND}`));
+server.listen(PORT, () => console.log(`ChipClip is running on port ${PORT}. Data is in ${DATA}\nYour band link is your site address followed by /#${BAND}`));
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (wallTimer) saveWall(); process.exit(0); });

@@ -497,7 +497,9 @@ async function seek(t,go=playing){const my=++tok;
   catch(e){if(my===tok&&e?.name!=='AbortError'){playing=false;paint();toast(e?.name==='NotAllowedError'?'Press play again.':'Audio didn’t load. Try again.')}}}
 function stop(){tok++;playing=false;els.forEach(e=>e.pause());bKill();paint()}
 function reset(){stop();for(const id of[...onL])layOff(id);AB=null;abFor='';lAB.clear();for(const[,f]of lFx)f.kill();lFx.clear();for(const[,g]of lGain)try{g.disconnect()}catch{}lGain.clear();T=0;part=-1;clip=null;zoomed=false;va=vb=0;loaded[0]=loaded[1]='';els.forEach(e=>e.removeAttribute('src'));}
-function toggle(){unlock();if(playing)stop();else if(sel&&selFresh&&pending==null){clip='sel';seek(sel.start,true)}else{if(T>=dur()-.2)T=0;seek(T,true)}}
+function toggle(){unlock();
+  if(!mic&&!lrec&&!syncing&&micOff())toast('Microphone released.');
+  if(playing)stop();else if(sel&&selFresh&&pending==null){clip='sel';seek(sel.start,true)}else{if(T>=dur()-.2)T=0;seek(T,true)}}
 function playClip(id){unlock();const m=moms.get(id);if(!m)return;if(clip===id&&playing)return stop();if(clip===id&&T>m.start&&T<m.end-.1)return seek(T,true);clip=id;seek(m.start,true)}
 function step(){if(!playing||drag?.hook)return;const was=T>=va&&T<=vb;let P,p;
   if(onBuf())T=exact();   /* one clock, worked out in one place */
@@ -875,6 +877,14 @@ const BT=/airpod|bluetooth|buds|beats|headset|hands-?free|wh-|wf-|bose|jabra/i,O
 const micCh=()=>{try{return localStorage.getItem('cc-mic')||''}catch{return''}},mics=async()=>{try{return(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&!/^(default|communications)$/.test(d.deviceId))}catch{return[]}};
 /* the chosen mic, or the usual one; a Bluetooth headset's mic is poor and slow, so the device's own is used in its place */
 const micDone=()=>{sess(G?'playback':'auto');if(G)setTimeout(()=>stereoOut(G.c),120)};
+/* Every stream openMic hands out is remembered, because the ones that leak are
+   the ones nobody kept a reference to -- a recorder that threw while starting,
+   an onstop that never ran. iOS keeps the earbuds in the hands-free profile for
+   as long as any input is live, so pressing play drops anything still open. */
+const micLive=new Set(),keepMic=st=>{micLive.add(st);return st};
+function micOff(){let had=false;
+  for(const st of micLive){try{st.getTracks().forEach(t=>{if(t.readyState==='live'){t.stop();had=true}})}catch{}}
+  micLive.clear();if(had)micDone();return had}
 /* Opening a Bluetooth mic at all is what drops the earbuds into the hands-free
    profile -- mono, telephone bandwidth -- and switching away afterwards does
    not bring the link back for the rest of the session. So choose the input
@@ -883,12 +893,12 @@ const micDone=()=>{sess(G?'playback':'auto');if(G)setTimeout(()=>stereoOut(G.c),
    have to probe, and the old swap stays behind that as a fallback. */
 async function openMic(){
   const ask=id=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(id?{deviceId:{exact:id}}:{})}}),want=micCh();
-  if(want){sess('play-and-record');try{return await ask(want)}catch(e){if(e?.name==='NotAllowedError')throw e}}
+  if(want){sess('play-and-record');try{return keepMic(await ask(want))}catch(e){if(e?.name==='NotAllowedError')throw e}}
   const list=await mics(),named=list.filter(d=>d.label),
         own=named.find(d=>OWN.test(d.label)&&!BT.test(d.label))||named.find(d=>!BT.test(d.label));
   sess('play-and-record');
-  if(own)try{return await ask(own.deviceId)}catch{}
-  const st=await ask();if(BT.test(st.getAudioTracks()[0].label)){const o2=(await mics()).find(d=>OWN.test(d.label)&&!BT.test(d.label));if(o2){st.getTracks().forEach(t=>t.stop());try{return await ask(o2.deviceId)}catch{return ask()}}}return st}
+  if(own)try{return keepMic(await ask(own.deviceId))}catch{}
+  const st=keepMic(await ask());if(BT.test(st.getAudioTracks()[0].label)){const o2=(await mics()).find(d=>OWN.test(d.label)&&!BT.test(d.label));if(o2){st.getTracks().forEach(t=>t.stop());try{return keepMic(await ask(o2.deviceId))}catch{return keepMic(await ask())}}}return st}
 let mic=null;const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.indexedDB);
 const store=(()=>{let d;const open=()=>d||=new Promise((ok,no)=>{const q=indexedDB.open('chippy-rec',2);q.onupgradeneeded=e=>{if(!e.oldVersion){q.result.createObjectStore('meta');q.result.createObjectStore('bits');return}
     /* earlier version kept a single recording: keep it, filed under its id */

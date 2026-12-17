@@ -242,7 +242,7 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 #lvm{width:70px;height:18px;vertical-align:middle;margin:0 2px}
 #vuw{display:inline-flex;align-items:center}
 #vu{width:90px;height:18px}
-#vuk{margin-left:4px}
+
 .monb{display:inline-grid;place-items:center;padding:2px 5px;margin-left:2px}
 .monb svg{width:15px;height:15px;fill:currentColor;display:block}
 #mp,#mp2{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g)}
@@ -301,7 +301,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><div id="m3"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div><h3 class="grp">master effects</h3><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -1008,7 +1008,6 @@ async function record(ready){if(mic||lrec)return;if(!assets)return toast('No edi
 function finish(){if(mic&&mic.mr.state!=='inactive')mic.mr.stop()}
 async function awake(){try{if(mic&&document.visibilityState==='visible')mic.lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',awake);
-$('vuk').onclick=levelCheck;
 $('rec').onclick=armOpen;$('rs').onclick=finish;
 /* ---------- metronome ----------
    Its own little clock, scheduled ahead of time rather than fired by a timer:
@@ -1052,15 +1051,23 @@ setBpm(bpm);setMet(metOn);
    Record used to open the mic and start the tape in the same breath. Now it
    opens the mic and stops there, so you can pick an input, watch the meter and
    set a tempo before anything is being kept. */
-async function armOpen(){if(mic||lrec||arming)return;if(!assets)return toast('No edit access.');
+async function armOpen(mode){if(mic||lrec||arming)return;if(!assets)return toast('No edit access.');
+  if(mode==='layer'){if(syncing)return;$('sy').hidden=true;if(rec()?.status!=='ready')return toast('Upload in progress.')}
   if(playing)stop();hush();unlock();
   let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
-  arming={st,vu:vuRun(st,$('al'),0)};$('ap').hidden=false;ui();micList();
+  arming={st,mode:mode==='layer'?'layer':'take',vu:vuRun(st,$('al'),0)};
+  const lay=arming.mode==='layer';
+  $('ah').textContent=lay?'ready to play one over the top':'ready when you are';
+  $('ago').textContent=lay?'start layer':'start recording';
+  $('an2').textContent=lay
+    ?'Headphones \u2014 otherwise the mic picks up the track you are playing along to, and the clicks with it.'
+    :'The room mic hears the clicks too \u2014 wear headphones to keep them out of the take.';
+  $('ap').hidden=false;ui();layUi();micList();
   if(metOn)metRun();$('ago').focus()}
 function armEnd(){if(!arming)return null;const st=arming.st;arming.vu?.();arming=null;$('ap').hidden=true;return st}
-function armGo(){const st=armEnd();if(st)record(st)}
-function armCancel(){const st=armEnd();if(st){micOff();metStop();ui()}}
-async function armSwap(){if(!arming)return;const st=armEnd();micOff();await armOpen()}
+function armGo(){const m=arming?.mode,st=armEnd();if(!st)return;m==='layer'?layRecord(st):record(st)}
+function armCancel(){const st=armEnd();if(st){micOff();metStop();ui();layUi()}}
+async function armSwap(){if(!arming)return;const m=arming.mode;armEnd();micOff();await armOpen(m)}
 $('ago').onclick=armGo;$('acx').onclick=armCancel;
 
 sure($('rx'),()=>{if(mic){mic.drop=true;finish()}});
@@ -1240,11 +1247,11 @@ function findDelay(E,start){const at=(k,l)=>{const i=Math.round((POPS[k]-start)*
    record button and in the layers panel. Automatic still avoids Bluetooth,
    which is what keeps the earbuds out of call mode. */
 async function micList(){const l=await mics(),named=l.filter(d=>d.label),few=named.length<2;
-  for(const[lab,sel]of[['mp','md'],['mp2','md2']]){const L=$(lab),S=$(sel);if(!L||!S)continue;
+  for(const[lab,sel]of[['mp2','md2']]){const L=$(lab),S=$(sel);if(!L||!S)continue;
     L.hidden=few;
     S.replaceChildren(...[{deviceId:'',label:'automatic'},...named].map(d=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label;return o}));
     S.value=micCh();if(S.selectedIndex<0)S.value=''}}
-for(const id of['md','md2'])$(id).onchange=e=>{try{localStorage.setItem('cc-mic',e.target.value)}catch{}micList();if(arming&&id==='md2')armSwap()};;
+$('md2').onchange=e=>{try{localStorage.setItem('cc-mic',e.target.value)}catch{}micList();if(arming)armSwap()};;
 let syncing=false;async function popSync(){if(syncing||lrec||mic)return;if(playing)stop();hush();const say=t=>$('sm').textContent=t,el=new Audio(),url=URL.createObjectURL(popTrack(POPS));el.src=url;if(G)wire(el,1);let st;syncing=true;$('sg').disabled=true;
   try{st=await openMic();const type=recType(),mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000}),bits=[],sys=sysLat(st);mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};let t0=0;await new Promise(ok=>{mr.onstart=()=>{t0=performance.now();ok()};mr.start(1000)});micList();await el.play();say('listening');const marks=[];
     await new Promise(ok=>{const iv=setInterval(()=>{if(el.currentTime>.15&&!el.ended)marks.push(el.currentTime-(performance.now()-t0)/1000);if(el.ended||performance.now()-t0>20000){clearInterval(iv);ok()}},50)});await new Promise(ok=>setTimeout(ok,900));await new Promise(ok=>{mr.onstop=ok;mr.stop()});
@@ -1254,7 +1261,7 @@ $('ly').onclick=()=>{$('sy').hidden=!$('sy').hidden;$('sm').textContent='hold on
 /* One meter, two users: the layer recorder while it runs, and a level check
    that opens the mic on purpose for a few seconds and then lets it go again --
    leaving it open is what puts earbuds into call mode. */
-let vuStop=null,monSaid=false;
+let monSaid=false;
 /* Monitoring: the input routed back to the output so you can hear yourself.
    Software monitoring is never free -- there is real latency, and on Bluetooth
    it is far too much to play against -- so it is off until asked for, and the
@@ -1281,27 +1288,20 @@ function vuRun(st,cv,until){
   const end=()=>{clearInterval(iv);monGains.delete(mg);try{ac.close()}catch{}};
   if(until)setTimeout(end,until);
   return end}
-async function levelCheck(){
-  if(mic||lrec||syncing)return;
-  if(vuStop){vuStop();vuStop=null;micOff();$('vuw').hidden=true;$('vuk').textContent='check';return}
-  let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
-  $('vuw').hidden=false;$('vuk').textContent='stop';
-  const off=vuRun(st,$('vu'),0);
-  const done=()=>{off();st.getTracks().forEach(t=>t.stop());micOff();vuStop=null;$('vuw').hidden=true;$('vuk').textContent='check'};
-  vuStop=done;setTimeout(()=>{if(vuStop===done)done()},15000)}
-async function layRecord(){if(syncing)return;$('sy').hidden=true;if(lrec||mic)return;if(!assets)return toast('No edit access.');if(rec()?.status!=='ready')return toast('Upload in progress.');unlock();hush();if(playing)stop();let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
+async function layRecord(ready){if(syncing)return;$('sy').hidden=true;if(lrec||mic)return;if(!assets)return toast('No edit access.');if(rec()?.status!=='ready')return toast('Upload in progress.');unlock();hush();if(playing)stop();
+  let st=ready;if(!st){try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}}
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000}),bits=[],s=sel&&selFresh?sel:null,from=Math.max(0,(s?s.start:T>=dur()-1?0:T)-2),R=lrec={mr,st,rec:cur,from,to:s?s.end+.5:dur(),t0:0,marks:[],drop:false};
   const sys=sysLat(st);
   R.vu=vuRun(st,$('lvm'),0);
   mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
-  mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();st.getTracks().forEach(t=>t.stop());micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
+  mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();metStop();st.getTracks().forEach(t=>t.stop());micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
     const m=R.marks.sort((a,b)=>a-b)[R.marks.length>>1],id=uid();$('lc').textContent='...';
     try{const k=await cook(new File(bits,'layer',{type:mr.mimeType.split(';')[0]}));lays.set(id,{rec:R.rec,start:+(m-sys).toFixed(3),shift:lag(),vol:1,dur:k.dur,pk:k.pk,name:'Layer '+(layIn().length+1),by:me,at:Date.now(),blob:k.blob,url:URL.createObjectURL(k.blob),draft:true});here.add(id);await layKeep(id,lays.get(id));laySave(id);if(cur===R.rec){layOn(id).then(()=>snapLay(id,null,true));clip=null;seek(R.from,false)}}catch(e){console.error(e);toast('Layer didn’t record. Try again.')}lrec=null;layUi();layList()};
   st.getAudioTracks()[0].onended=()=>layStop();clip=null;pending=null;await new Promise(ok=>{mr.onstart=()=>{R.t0=performance.now();ok()};mr.start(1000)});layUi();await seek(from,true);
   /* where the recording's first sample falls in the practice, measured over and over while both run */
   R.iv=setInterval(()=>{const n=performance.now(),t=exact();if(playing&&t!=null&&t>from+.15&&R.marks.length<200)R.marks.push(t-(n-R.t0)/1000);$('lc').textContent=fmt((n-R.t0)/1000);if(cur!==R.rec||T>=R.to||n-R.t0>LMAX*1000||(!playing&&n-R.t0>3000))layStop()},50)}
 function layStop(drop){if(!lrec)return;lrec.drop=!!drop;if(lrec.mr.state!=='inactive')lrec.mr.stop()}
-function layUi(){$('ly').textContent=`sync (${lag()} ms)`;$('lr').hidden=$('ly').hidden=$('lh').hidden=!!lrec||!assets||!canRec;$('lg').hidden=!lrec}
+function layUi(){$('ly').textContent=`sync (${lag()} ms)`;$('lr').hidden=$('ly').hidden=$('lh').hidden=!!lrec||!assets||!canRec||!!arming;$('lg').hidden=!lrec}
 /* a new layer sits in this device's storage until the server has it, so a refresh or a lost connection can't take it */
 const layKeep=(id,l)=>{const{blob,url,draft,busy,...d}=l;return store('bits','readwrite',o=>o.put({id,d,blob},['layer',id])).catch(()=>{})},layForget=id=>store('bits','readwrite',o=>o.delete(['layer',id])).catch(()=>{});
 async function layBack(){if(!canRec||!assets)return;let a=[];try{a=await store('bits','readonly',o=>o.getAll(IDBKeyRange.bound(['layer',''],['layer','\uffff'])))}catch{}for(const k of a){if(!k?.blob||lays.has(k.id))continue;lays.set(k.id,{...k.d,blob:k.blob,url:URL.createObjectURL(k.blob),draft:true})}if(a.length){layList();for(const k of a)await laySave(k.id)}}
@@ -1330,7 +1330,7 @@ function layList(){const l=layIn(),ul=$('ll'),ids=new Set(l.map(x=>x[0]));for(co
     for(const n in R.k)if(document.activeElement!==R.k[n])R.k[n].value=num(y[n],0)});
   $('yh').textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';canLay=!!l.length||!!(assets&&canRec);paintTabs();dirty=true;layPaint()}
 let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
-$('lr').onclick=layRecord;$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
+$('lr').onclick=()=>armOpen('layer');$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */
 function mark(){if(!canWrite)return;if(pending==null){pending=T;unlock();if(!playing)seek(T,true);paint()}else{const a=Math.min(pending,T),b=Math.max(pending,T);pending=null;setSel(a,b)}}

@@ -610,7 +610,7 @@ function paint(){const r=rec();if(!r||$('app').hidden)return;const rows=layRows(
         const a=X(it.a),w=Math.max(3,X(it.b)-a),on=onL.has(it.id);
         x.fillStyle=on?hot:cold;x.fillRect(a,y,w,LANEH);
         if(w>36){x.save();x.beginPath();x.rect(a,y,w,LANEH);x.clip();
-          x.fillStyle=on?ink:'#9b9a93';x.fillText(it.y.name||'layer',a+4,y+LANEH/2+1);x.restore()}
+          x.fillStyle=on?ink:'#9b9a93';x.fillText(it.y.name||'layer',Math.max(a,0)+4,y+LANEH/2+1);x.restore()}
       }})}
   const sb=drag?.sel?[Math.min(drag.a,drag.b),Math.max(drag.a,drag.b)]:pending!=null?[Math.min(pending,T),Math.max(pending,T)]:sel?[sel.start,sel.end]:null;
   if(sb){x.fillStyle='#8f8f8f8c';x.fillRect(X(sb[0]),24,Math.max(2,X(sb[1])-X(sb[0])),H-42);if(sel&&!drag?.sel&&pending==null)for(const p of[X(sb[0]),X(sb[1])]){x.fillStyle='#0d0c08';x.fillRect(p-3,24,6,H-42);const q=coarse.matches?[6,15]:[5,11];x.fillRect(p-q[0]-2,H/2-q[1]-3,q[0]*2+4,q[1]*2+4);x.fillStyle='#fffdf2';x.fillRect(p-1,24,2,H-42);x.fillRect(p-q[0],H/2-q[1]-1,q[0]*2,q[1]*2)}}

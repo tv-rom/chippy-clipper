@@ -117,7 +117,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ht::before{content:"";position:absolute;left:50%;top:4px;width:12px;height:15px;margin-left:-6px;background:#fffdf2}
 #ht:hover::before,#ht.on::before{background:var(--b)}#ht.on{cursor:grabbing}
 @media(pointer:coarse){#hs,#hook{height:20px}#ht{left:-28px;top:-8px;width:56px;height:50px}#ht::before{top:8px;width:16px;height:20px;margin-left:-8px}}
-#rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn{font-size:13px;color:var(--g);margin-top:8px}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
+#rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn,#an2{font-size:13px;color:var(--g);margin-top:8px}#ap{border-color:var(--b)}#ar,#mt,#ag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#ar{margin-bottom:10px}#mt{margin-bottom:12px}#ah{color:var(--b)}#al{position:static;flex:1;min-width:120px;width:auto;height:28px}#bpm{flex:1;min-width:140px;max-width:320px}#bpv{font-size:20px;color:var(--b);min-width:3ch;text-align:right}.dim{color:var(--g);font-size:13px}#ago{background:var(--b);border-color:var(--b);color:var(--k)}.metb.on,#mon.on,#mon2.on{background:var(--y);border-color:var(--y);color:var(--k);text-decoration:none}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
 #ll{list-style:none;margin:0;padding:0}#ll li{border-top:1px solid var(--ln);padding:10px 0}#ll .l1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}#ll .tg{min-width:52px;padding-inline:6px!important}#ll li.on .tg{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
 #ll .lane{position:relative;height:30px;margin-top:8px;background:#151514}#ll .l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--g)}
 #mrow{margin-bottom:8px}
@@ -243,9 +243,8 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 #vuw{display:inline-flex;align-items:center}
 #vu{width:90px;height:18px}
 #vuk{margin-left:4px}
-#mon{display:inline-grid;place-items:center;padding:2px 5px;margin-left:2px}
-#mon svg{width:15px;height:15px;fill:currentColor;display:block}
-#mon.on{background:var(--y);color:var(--k);text-decoration:none}
+.monb{display:inline-grid;place-items:center;padding:2px 5px;margin-left:2px}
+.monb svg{width:15px;height:15px;fill:currentColor;display:block}
 #mp,#mp2{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g)}
 #mp2{margin-left:4px}
 #mp select,#mp2 select{font:inherit;color:var(--t);background:var(--k);border:1.5px solid var(--ln);border-radius:2px;padding:2px 4px;max-width:160px}
@@ -275,10 +274,11 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
 <div id="wall" aria-hidden="true"><canvas id="wc"></canvas></div>
 <div class="pg">
 <header><button id="home" class="a mk" aria-label="ChipClip, all recordings"><svg class="bl2" viewBox="0 0 227 37" role="img" aria-label="ChipClip"><path d="M35 9h3v23h-3zM2 5h21v3h-21zM6 29h21v3h-21zM0 8h3v19h-3zM173 10h3v17h-3zM143 16h3v16h-3zM113 31h16v3h-16zM113 12h13v3h-13zM206 7h2v19h-2zM64 21h3v12h-3zM217 19h7v5h-7zM89 8h3v11h-3zM176 15h10v3h-10zM106 17h3v10h-3zM201 22h5v6h-5zM38 18h9v3h-9zM83 23h3v9h-3zM176 7h13v2h-13zM80 4h8v3h-8zM160 24h3v8h-3zM209 6h11v2h-11zM77 6h3v7h-3zM81 19h7v3h-7zM188 9h3v6h-3zM50 24h2v8h-2zM218 8h3v4h-3zM220 12h3v4h-3zM79 13h3v4h-3zM205 8h1v11h-1zM108 15h5v2h-5zM48 21h2v5h-2zM2 27h5v2h-5zM199 24h2v5h-2zM61 3h3v3h-3zM160 8h3v3h-3zM126 15h3v3h-3zM222 16h3v3h-3zM108 27h3v3h-3zM129 30h3v3h-3zM179 6h8v1h-8zM208 8h8v1h-8zM80 17h4v2h-4zM208 17h1v8h-1zM217 24h4v2h-4zM111 29h2v4h-2zM174 9h7v1h-7zM186 14h2v3h-2zM224 19h2v3h-2zM215 21h2v3h-2zM26 27h3v2h-3zM214 5h5v1h-5zM86 7h5v1h-5zM47 19h1v5h-1zM52 27h1v5h-1zM111 13h2v2h-2zM88 17h1v4h-1zM201 28h4v1h-4zM185 9h3v1h-3zM208 9h3v1h-3zM142 15h3v1h-3zM109 17h3v1h-3zM34 19h1v3h-1zM82 22h3v1h-3zM198 25h1v3h-1zM49 26h1v3h-1zM3 29h3v1h-3zM78 5h2v1h-2zM88 5h1v2h-1zM1 6h1v2h-1zM80 7h2v1h-2zM87 8h2v1h-2zM176 10h2v1h-2zM221 10h1v2h-1zM80 11h1v2h-1zM219 12h1v2h-1zM78 13h1v2h-1zM126 13h1v2h-1zM184 14h2v1h-2zM113 15h2v1h-2zM124 15h2v1h-2zM188 15h2v1h-2zM223 14h1v2h-1zM82 15h1v2h-1zM142 16h1v2h-1zM221 16h1v2h-1zM86 18h2v1h-2zM89 19h2v1h-2zM45 21h2v1h-2zM50 22h1v2h-1zM82 23h1v2h-1zM3 25h1v2h-1zM109 25h1v2h-1zM107 27h1v2h-1zM27 29h2v1h-2zM109 30h2v1h-2zM113 30h2v1h-2zM127 30h2v1h-2zM89 6h1v1h-1zM0 7h1v1h-1zM208 7h1v1h-1zM220 7h1v1h-1zM3 8h1v1h-1zM175 8h1v1h-1zM189 8h1v1h-1zM217 8h1v1h-1zM88 9h1v1h-1zM187 10h1v1h-1zM176 11h1v1h-1zM187 13h1v1h-1zM110 14h1v1h-1zM127 14h1v1h-1zM107 16h1v1h-1zM125 16h1v1h-1zM188 16h1v1h-1zM109 18h1v1h-1zM225 18h1v1h-1zM48 20h1v1h-1zM89 20h1v1h-1zM216 20h1v1h-1zM46 22h1v1h-1zM224 22h1v1h-1zM200 23h1v1h-1zM216 24h1v1h-1zM221 24h1v1h-1zM4 26h1v1h-1zM206 26h1v1h-1zM1 27h1v1h-1zM7 28h1v1h-1zM25 28h1v1h-1zM111 28h1v1h-1zM5 30h1v1h-1zM27 30h1v1h-1zM110 31h1v1h-1z"/><path d="M35 10h3v23h-3zM173 8h3v20h-3zM217 18h7v7h-7zM142 17h3v16h-3zM113 31h16v3h-16zM161 18h3v15h-3zM201 23h8v5h-8zM7 30h20v2h-20zM10 4h13v3h-13zM1 7h2v19h-2zM64 21h3v12h-3zM38 19h11v3h-11zM83 20h3v11h-3zM209 5h10v3h-10zM176 14h10v3h-10zM78 3h9v3h-9zM113 12h9v3h-9zM89 8h3v9h-3zM205 7h2v13h-2zM175 6h11v2h-11zM105 19h3v7h-3zM50 25h3v7h-3zM77 6h3v6h-3zM186 9h3v6h-3zM79 13h3v6h-3zM221 10h2v8h-2zM3 6h5v3h-5zM122 14h4v3h-4zM3 16h1v12h-1zM8 32h12v1h-12zM18 29h11v1h-11zM219 7h2v5h-2zM0 8h1v10h-1zM207 18h2v5h-2zM215 20h2v5h-2zM61 3h3v3h-3zM159 8h3v3h-3zM110 14h3v3h-3zM126 16h3v3h-3zM87 17h3v3h-3zM32 20h3v3h-3zM49 22h3v3h-3zM4 26h3v3h-3zM107 26h3v3h-3zM110 29h3v3h-3zM129 29h3v3h-3zM86 6h4v2h-4zM207 6h2v4h-2zM204 8h1v8h-1zM107 17h4v2h-4zM224 16h1v8h-1zM82 17h1v8h-1zM217 25h4v2h-4zM179 5h6v1h-6zM8 5h2v3h-2zM34 8h3v2h-3zM141 15h3v2h-3zM63 19h3v2h-3zM199 25h2v3h-2zM26 27h3v2h-3zM176 8h5v1h-5zM183 8h5v1h-5zM223 13h1v5h-1zM86 18h1v5h-1zM200 28h5v1h-5zM5 29h5v1h-5zM214 4h4v1h-4zM189 10h1v4h-1zM207 14h1v4h-1zM80 19h2v2h-2zM203 22h4v1h-4zM209 21h1v4h-1zM218 8h1v3h-1zM80 10h1v3h-1zM78 12h1v3h-1zM220 12h1v3h-1zM225 19h1v3h-1zM6 5h2v1h-2zM77 4h1v2h-1zM87 4h1v2h-1zM10 7h2v1h-2zM87 8h2v1h-2zM209 8h2v1h-2zM184 9h2v1h-2zM34 10h1v2h-1zM111 13h2v1h-2zM122 13h2v1h-2zM184 13h2v1h-2zM113 15h2v1h-2zM120 15h2v1h-2zM126 15h2v1h-2zM186 15h2v1h-2zM88 15h1v2h-1zM109 15h1v2h-1zM124 17h2v1h-2zM90 17h1v2h-1zM141 17h1v2h-1zM108 19h2v1h-2zM87 20h2v1h-2zM49 20h1v2h-1zM206 20h1v2h-1zM47 22h2v1h-2zM63 21h1v2h-1zM4 24h1v2h-1zM108 24h1v2h-1zM221 25h2v1h-2zM49 25h1v2h-1zM106 26h1v2h-1zM7 27h1v2h-1zM110 27h1v2h-1zM108 29h2v1h-2zM113 30h2v1h-2zM127 30h2v1h-2zM111 32h2v1h-2zM129 32h2v1h-2zM88 5h1v1h-1zM2 6h1v1h-1zM85 6h1v1h-1zM219 6h1v1h-1zM90 7h1v1h-1zM174 7h1v1h-1zM186 7h1v1h-1zM217 8h1v1h-1zM3 9h1v1h-1zM88 9h1v1h-1zM176 9h1v1h-1zM221 9h1v1h-1zM185 10h1v1h-1zM79 12h1v1h-1zM108 16h1v1h-1zM111 17h1v1h-1zM106 18h1v1h-1zM83 19h1v1h-1zM85 19h1v1h-1zM216 19h1v1h-1zM108 20h1v1h-1zM50 21h1v1h-1zM81 21h1v1h-1zM87 21h1v1h-1zM48 23h1v1h-1zM200 24h1v1h-1zM5 25h1v1h-1zM216 25h1v1h-1zM2 26h1v1h-1zM8 28h1v1h-1zM25 28h1v1h-1zM111 28h1v1h-1zM6 30h1v1h-1zM27 30h1v1h-1zM109 30h1v1h-1z"/></svg></button>
-  <button id="rec" hidden>record</button><label id="mp2" hidden>mic <select id="md2"></select></label>
+  <button id="rec" hidden>record</button>
   <button id="up" hidden>upload</button>
   <input id="file" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.flac,.ogg,.aac,.mp4,.mov" hidden></header>
-<section id="rp" class="box" hidden><div class="bd"><div id="rr"><i id="rd"></i><span id="rt" role="timer">0:00</span><canvas id="rl" aria-hidden="true"></canvas><button id="rs">stop</button><button id="rx" class="a">discard</button></div><div id="rn">keep this screen open</div></div></section>
+<section id="ap" class="box" hidden><div class="bd"><div id="ar"><strong id="ah">ready when you are</strong><label id="mp2" hidden>mic <select id="md2"></select></label><button id="mon2" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><canvas id="al" aria-hidden="true"></canvas></div><div id="mt"><button id="mk" class="a metb" aria-pressed="false">metronome</button><input id="bpm" type="range" min="30" max="300" step="1" value="100" aria-label="Tempo in beats per minute"><span id="bpv">100</span><span class="dim">bpm</span><button id="btap" class="a">tap</button></div><div id="ag"><button id="ago">start recording</button><button id="acx" class="a">cancel</button></div><div id="an2">The room mic hears the clicks too — wear headphones to keep them out of the take.</div></div></section>
+<section id="rp" class="box" hidden><div class="bd"><div id="rr"><i id="rd"></i><span id="rt" role="timer">0:00</span><canvas id="rl" aria-hidden="true"></canvas><button id="mk2" class="a metb" aria-pressed="false">metronome</button><button id="rs">stop</button><button id="rx" class="a">discard</button></div><div id="rn">keep this screen open</div></div></section>
 
 <p id="wait" role="status">loading</p>
 <main id="empty" class="box" hidden><div class="bd"><p id="emptytext" hidden style="margin:0 0 12px"></p><button id="drop">upload</button></div></main>
@@ -888,7 +888,7 @@ const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'sh
 function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
-  $('wait').hidden=true;$('empty').hidden=recs.size>0;$('app').hidden=!recs.size;$('tp').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='Nothing here yet.';mUi();$('drop').hidden=assets===null&&askedA;
+  $('wait').hidden=true;$('empty').hidden=recs.size>0;$('app').hidden=!recs.size;$('tp').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic||!!arming;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='Nothing here yet.';mUi();$('drop').hidden=assets===null&&askedA;
   recList();paintTabs();
   learn();if(!cur)return;const r=rec();wave(cur);
   if(document.activeElement!==$('title'))$('title').value=r.title||'';$('title').readOnly=!canWrite;
@@ -973,7 +973,7 @@ async function openMic(){
   sess('play-and-record');
   if(own)try{return keepMic(await ask(own.deviceId))}catch{}
   const st=keepMic(await ask());if(BT.test(st.getAudioTracks()[0].label)){const o2=(await mics()).find(d=>OWN.test(d.label)&&!BT.test(d.label));if(o2){st.getTracks().forEach(t=>t.stop());try{return keepMic(await ask(o2.deviceId))}catch{return keepMic(await ask())}}}return st}
-let mic=null;const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.indexedDB);
+let mic=null,arming=null,metOn=false;const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.indexedDB);
 const store=(()=>{let d;const open=()=>d||=new Promise((ok,no)=>{const q=indexedDB.open('chippy-rec',2);q.onupgradeneeded=e=>{if(!e.oldVersion){q.result.createObjectStore('meta');q.result.createObjectStore('bits');return}
     /* earlier version kept a single recording: keep it, filed under its id */
     const M=q.transaction.objectStore('meta'),B=q.transaction.objectStore('bits');M.get('now').onsuccess=v=>{const m=v.target.result;if(!m)return;M.delete('now');M.put(m,m.id);B.openCursor().onsuccess=c=>{const u=c.target.result;if(!u)return;if(typeof u.key==='number'){B.put(u.value,[m.id,u.key]);u.delete()}u.continue()}}};q.onsuccess=()=>ok(q.result);q.onerror=()=>{d=null;no(q.error)}});
@@ -995,13 +995,13 @@ async function showKept(){const l=(await takes()).filter(k=>k.id!==mic?.meta.id&
     a.onclick=()=>hear(k.id,a);b.onclick=()=>sendKept(k.id);sure(c,()=>wipe(k.id));return li}))}
 async function sendKept(id){if(job)return toast('Upload already in progress.');const k=await kept(id);if(!k)return;hush();const f=await takeFile(k),go=upload(f,recs.has(id)?id:null);showKept();if(await go)await wipe(id);else showKept()}
 async function recName(){const d=new Date(),n=me?(await who?.profiles([me]).catch(()=>null))?.[me]?.name:'',t=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')} live recording${n?' by '+n:''}`,have=new Set([...recs.values(),...await takes()].map(r=>r.title));let k=1;while(have.has(k>1?t+' '+k:t))k++;return k>1?t+' '+k:t}
-async function record(){if(mic||lrec)return;if(!assets)return toast('No edit access.');if(playing)stop();hush();unlock();
-  let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
+async function record(ready){if(mic||lrec)return;if(!assets)return toast('No edit access.');if(playing)stop();hush();unlock();
+  let st=ready;if(!st){try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}}
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000});
   const meta={id:uid(),at:Date.now(),title:await recName(),type:mr.mimeType||type||'audio/mp4',n:0,sec:0};let q=Promise.resolve(),bad=false;
   const m=mic={mr,st,meta,t0:performance.now(),drop:false,lv:[]};
   mr.ondataavailable=e=>{if(!e.data.size)return;const n=meta.n++,c=e.data;meta.sec=(performance.now()-m.t0)/1000;const snap={...meta};q=q.then(async()=>{await store('bits','readwrite',o=>o.put(c,[meta.id,n]));await store('meta','readwrite',o=>o.put(snap,meta.id))}).catch(()=>{if(!bad){bad=true;toast('This device is out of space. Stopping.');finish()}})};
-  mr.onstop=async()=>{clearInterval(m.iv);st.getTracks().forEach(t=>t.stop());micDone();m.ac?.close().catch(()=>{});m.lock?.release?.().catch(()=>{});await q;mic=null;$('rp').hidden=true;ui();if(m.drop)await wipe(meta.id);else await showKept()};
+  mr.onstop=async()=>{clearInterval(m.iv);metStop();st.getTracks().forEach(t=>t.stop());micDone();m.ac?.close().catch(()=>{});m.lock?.release?.().catch(()=>{});await q;mic=null;$('rp').hidden=true;ui();if(m.drop)await wipe(meta.id);else await showKept()};
   st.getAudioTracks()[0].onended=()=>finish();
   try{const A=window.AudioContext||window.webkitAudioContext;m.ac=new A();m.ac.resume();m.an=m.ac.createAnalyser();m.an.fftSize=2048;m.ac.createMediaStreamSource(st).connect(m.an);m.buf=new Uint8Array(m.an.fftSize)}catch{}
   mr.start(4000);awake();$('rp').hidden=false;ui();m.iv=setInterval(()=>{$('rt').textContent=fmt((performance.now()-m.t0)/1000);const g=ctx($('rl'));if(!g||!m.an)return;const[x,W,H]=g;m.an.getByteTimeDomainData(m.buf);let v=0;for(const b of m.buf)v=Math.max(v,Math.abs(b-128));m.lv.push(v/128);const n=Math.floor(W/4);if(m.lv.length>n)m.lv.splice(0,m.lv.length-n);m.lv.forEach((l,i)=>{const h=Math.max(2,l*H);x.fillStyle=l>.97?'#ff5a5a':COL[0];x.fillRect(i*4,(H-h)/2,2.6,h)})},100)}
@@ -1009,7 +1009,60 @@ function finish(){if(mic&&mic.mr.state!=='inactive')mic.mr.stop()}
 async function awake(){try{if(mic&&document.visibilityState==='visible')mic.lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',awake);
 $('vuk').onclick=levelCheck;
-$('rec').onclick=record;$('rs').onclick=finish;
+$('rec').onclick=armOpen;$('rs').onclick=finish;
+/* ---------- metronome ----------
+   Its own little clock, scheduled ahead of time rather than fired by a timer:
+   setInterval drifts, but an AudioContext start time does not. We look 200 ms
+   into the future every 40 ms and book any clicks that fall in that window.
+   It runs whether or not we are recording, so you can find the tempo first. */
+const mStash=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},mGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+metOn=mGet('cc-met')==='1';
+let bpm=clamp(+mGet('cc-bpm')||100,30,300),MET=null;
+function metClick(ac,t,acc){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=acc?1500:900;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?.5:.3,t+.002);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.07)}
+function metStop(){if(!MET)return;clearInterval(MET.iv);try{MET.ac.close()}catch{}MET=null}
+function metRun(){metStop();if(!metOn)return;
+  let ac;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch{return}
+  ac.resume?.();
+  const M=MET={ac,next:ac.currentTime+.15,beat:0,iv:0};
+  M.iv=setInterval(()=>{if(MET!==M)return;const step=60/bpm;
+    while(M.next<ac.currentTime+.2){metClick(ac,M.next,M.beat%4===0);M.next+=step;M.beat++}},40)}
+function setMet(v){metOn=v;mStash('cc-met',v?'1':'0');
+  for(const b of document.querySelectorAll('.metb')){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
+  v?metRun():metStop()}
+function setBpm(v){bpm=clamp(Math.round(v)||100,30,300);mStash('cc-bpm',bpm);
+  $('bpm').value=bpm;$('bpv').textContent=bpm;
+  /* retime from the next beat so a drag does not stutter what is already booked */
+  if(MET){MET.next=Math.min(MET.next,MET.ac.currentTime+60/bpm);}}
+$('bpm').oninput=e=>setBpm(+e.target.value);
+for(const b of document.querySelectorAll('.metb'))b.onclick=()=>setMet(!metOn);
+{let taps=[];$('btap').onclick=()=>{const t=performance.now();
+  if(taps.length&&t-taps[taps.length-1]>2500)taps=[];
+  taps.push(t);if(taps.length>5)taps.shift();
+  if(taps.length<2)return $('bpv').textContent='\u2026';
+  const gaps=taps.slice(1).map((v,i)=>v-taps[i]),avg=gaps.reduce((a,b)=>a+b)/gaps.length;
+  setBpm(60000/avg)}}
+setBpm(bpm);setMet(metOn);
+
+/* ---------- arming ----------
+   Record used to open the mic and start the tape in the same breath. Now it
+   opens the mic and stops there, so you can pick an input, watch the meter and
+   set a tempo before anything is being kept. */
+async function armOpen(){if(mic||lrec||arming)return;if(!assets)return toast('No edit access.');
+  if(playing)stop();hush();unlock();
+  let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
+  arming={st,vu:vuRun(st,$('al'),0)};$('ap').hidden=false;ui();micList();
+  if(metOn)metRun();$('ago').focus()}
+function armEnd(){if(!arming)return null;const st=arming.st;arming.vu?.();arming=null;$('ap').hidden=true;return st}
+function armGo(){const st=armEnd();if(st)record(st)}
+function armCancel(){const st=armEnd();if(st){micOff();metStop();ui()}}
+async function armSwap(){if(!arming)return;const st=armEnd();micOff();await armOpen()}
+$('ago').onclick=armGo;$('acx').onclick=armCancel;
+
 sure($('rx'),()=>{if(mic){mic.drop=true;finish()}});
 
 /* ---------- lining a layer up by ear ----------
@@ -1191,7 +1244,7 @@ async function micList(){const l=await mics(),named=l.filter(d=>d.label),few=nam
     L.hidden=few;
     S.replaceChildren(...[{deviceId:'',label:'automatic'},...named].map(d=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label;return o}));
     S.value=micCh();if(S.selectedIndex<0)S.value=''}}
-for(const id of['md','md2'])$(id).onchange=e=>{try{localStorage.setItem('cc-mic',e.target.value)}catch{}micList()};;
+for(const id of['md','md2'])$(id).onchange=e=>{try{localStorage.setItem('cc-mic',e.target.value)}catch{}micList();if(arming&&id==='md2')armSwap()};;
 let syncing=false;async function popSync(){if(syncing||lrec||mic)return;if(playing)stop();hush();const say=t=>$('sm').textContent=t,el=new Audio(),url=URL.createObjectURL(popTrack(POPS));el.src=url;if(G)wire(el,1);let st;syncing=true;$('sg').disabled=true;
   try{st=await openMic();const type=recType(),mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000}),bits=[],sys=sysLat(st);mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};let t0=0;await new Promise(ok=>{mr.onstart=()=>{t0=performance.now();ok()};mr.start(1000)});micList();await el.play();say('listening');const marks=[];
     await new Promise(ok=>{const iv=setInterval(()=>{if(el.currentTime>.15&&!el.ended)marks.push(el.currentTime-(performance.now()-t0)/1000);if(el.ended||performance.now()-t0>20000){clearInterval(iv);ok()}},50)});await new Promise(ok=>setTimeout(ok,900));await new Promise(ok=>{mr.onstop=ok;mr.stop()});
@@ -1210,9 +1263,10 @@ const monGains=new Set();
 let monOn=false;try{monOn=localStorage.getItem('cc-mon')==='1'}catch{}
 function setMon(v){monOn=v;try{localStorage.setItem('cc-mon',v?'1':'0')}catch{}
   for(const g of monGains)try{g.gain.setTargetAtTime(v?1:0,g.context.currentTime,.02)}catch{}
-  const b=$('mon');if(b){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
+  for(const b of document.querySelectorAll('.monb')){b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
   if(v&&!monSaid){monSaid=true;toast('Monitoring on. Headphones only, or it will feed back.')}}
-$('mon').onclick=()=>setMon(!monOn);setMon(monOn);
+for(const b of document.querySelectorAll('.monb'))b.onclick=()=>setMon(!monOn);
+setMon(monOn);
 function vuRun(st,cv,until){
   let ac,an,buf,iv,hist=[],mg;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;

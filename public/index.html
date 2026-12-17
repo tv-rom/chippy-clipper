@@ -321,6 +321,12 @@ const rec=()=>recs.get(cur);
 /* ---------- mixer: only switched on once a volume is moved or a filter is used. iPhones ignore a page's volume control, so level is set here ---------- */
 const FX={radio:{on:false,amt:.6},tape:{on:false,amt:.6},reverb:{on:false,amt:.45}};let mainVol=1,G=null,waking=null;
 const sess=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
+/* iOS hands back a mono output once the mic has been open. Because the doubler
+   and wobble work by delaying copies a few ms apart and sending them opposite
+   ways, summing them does not merely lose the width: the copies comb against
+   each other and it goes hollow. Ask for two channels, and ask again when the
+   mic is done, since the route changes under us. */
+const stereoOut=c=>{try{const d=c&&c.destination;if(d&&d.maxChannelCount>=2&&d.channelCount<2)d.channelCount=2}catch{}};
 const fxOn=()=>Object.values(FX).some(f=>f.on),mixing=()=>fxOn()||mainVol!==1||[...onL].some(i=>num(lays.get(i)?.vol,1)!==1)||needBuf()||layHasFx(recs.get(cur)||{});
 const curve=(f,span=1)=>{const n=4097,c=new Float32Array(n);for(let i=0;i<n;i++)c[i]=f((i/(n-1)*2-1)*span);return c},soft=x=>{const m=Math.abs(x);return m<=.8?x:Math.sign(x)*(.8+.19*Math.tanh((m-.8)/.19))};
 /* radio, then tape, then reverb, then a ceiling so nothing clips. The same chain runs live and for MP3s */
@@ -352,7 +358,7 @@ function wire(e,v){if(!G||e.gn)return;const s=G.c.createMediaElementSource(e);e.
 const level=(e,v)=>{if(e.gn)e.gn.gain.setTargetAtTime(v,G.c.currentTime,.02);else try{e.volume=clamp(v,0,1)}catch{}};
 function levels(){const t=G?.c.currentTime;if(bGain)bGain.gain.setTargetAtTime(clamp(mainVol,0,2),t,.02);for(const[i,g]of lGain)g.gain.setTargetAtTime(layVol(i),t,.02);for(const e of els)level(e,mainVol);for(const[i,e]of lEl)level(e,layVol(i));for(const[i,f]of lFx){const y=lays.get(i);if(y)f.set(y)}if(mF)mF.set(recFx())}
 /* must be called from a tap */
-function wake(){if(G){if(G.c.state!=='running')G.c.resume().catch(()=>{});return Promise.resolve(true)}if(!mixing())return Promise.resolve(false);if(waking)return waking;const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve(false);sess('playback');const c=new A({latencyHint:'playback'}),go=c.resume().catch(()=>{});
+function wake(){if(G){if(G.c.state!=='running')G.c.resume().catch(()=>{});return Promise.resolve(true)}if(!mixing())return Promise.resolve(false);if(waking)return waking;const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve(false);sess('playback');const c=new A({latencyHint:'playback'});stereoOut(c);const go=c.resume().then(()=>stereoOut(c)).catch(()=>{});
   return waking=Promise.race([go,new Promise(ok=>setTimeout(ok,1500))]).then(()=>{waking=null;if(c.state!=='running'){c.close().catch(()=>{});return false}G={c,...chain(c)};mF=layFx(c);mF.output.connect(G.input);mF.set(recFx(),true);for(const e of els)wire(e,mainVol);for(const[i,e]of lEl)wire(e,num(lays.get(i)?.vol,1));levels();return true}).catch(e=>{console.error(e);waking=null;return false})}
 function mixed(){if(G)G.apply();levels();const p=wake();p?.then(ok=>{if(ok)G.apply()})}
 const dur=()=>num(rec()?.dur);
@@ -868,7 +874,7 @@ for(const b of['rm','scrap']){const el=$(b),label=el.textContent;let t;el.onclic
 const BT=/airpod|bluetooth|buds|beats|headset|hands-?free|wh-|wf-|bose|jabra/i,OWN=/built-?in|internal|iphone|ipad|macbook|imac|phone mic|bottom|microphone array/i;
 const micCh=()=>{try{return localStorage.getItem('cc-mic')||''}catch{return''}},mics=async()=>{try{return(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId&&!/^(default|communications)$/.test(d.deviceId))}catch{return[]}};
 /* the chosen mic, or the usual one; a Bluetooth headset's mic is poor and slow, so the device's own is used in its place */
-const micDone=()=>sess(G?'playback':'auto');
+const micDone=()=>{sess(G?'playback':'auto');if(G)setTimeout(()=>stereoOut(G.c),120)};
 async function openMic(){sess('play-and-record');const ask=id=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(id?{deviceId:{exact:id}}:{})}}),want=micCh();if(want)try{return await ask(want)}catch(e){if(e?.name==='NotAllowedError')throw e}
   const st=await ask();if(!want&&BT.test(st.getAudioTracks()[0].label)){const own=(await mics()).find(d=>OWN.test(d.label)&&!BT.test(d.label));if(own){st.getTracks().forEach(t=>t.stop());try{return await ask(own.deviceId)}catch{return ask()}}}return st}
 let mic=null;const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&window.indexedDB);

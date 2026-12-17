@@ -118,40 +118,41 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ht:hover::before,#ht.on::before{background:var(--b)}#ht.on{cursor:grabbing}
 @media(pointer:coarse){#hs,#hook{height:20px}#ht{left:-28px;top:-8px;width:56px;height:50px}#ht::before{top:8px;width:16px;height:20px;margin-left:-8px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn,#an2{font-size:13px;color:var(--g);margin-top:8px}
-#mv{display:flex;align-items:center;gap:6px 14px;font-size:13px;color:var(--g)}
-#mv .vo{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
-#mv .vo input{flex:1;min-width:0}#mvn{min-width:6ch;text-align:right}#ap{border-color:var(--b)}#ar,#mt,#ag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#ar{margin-bottom:10px}#mt{margin-bottom:12px}#ah{color:var(--b)}#al{position:static;flex:1;min-width:120px;width:auto;height:28px}#bpm{flex:1;min-width:140px;max-width:320px}#bpv{font-size:20px;color:var(--b);min-width:3ch;text-align:right}.dim{color:var(--g);font-size:13px}#ago{background:var(--b);border-color:var(--b);color:var(--k)}.metb.on,#mon.on,#mon2.on{background:var(--y);border-color:var(--y);color:var(--k);text-decoration:none}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
+#mvn{min-width:5ch;text-align:right}
+/* The audio zone is the mixer: the recording, a lane per layer, master last.
+   Lanes only on wide screens -- on a phone the strips stack, which is what
+   this panel always did. */
+#mx{display:flex;flex-direction:column;gap:0}
+#mx .mxl{padding:10px 0;border-top:1px solid var(--ln)}
+#mx .mxl:first-child{border-top:0;padding-top:0}
+#mx .grp{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#mx .mname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mx .mtop{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#mx .mtop .tg{min-width:52px;padding-inline:6px!important}
+#mx .mxl.on .tg{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
+#mx .vo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--g)}
+#mx .vo input{flex:1;min-width:0}
+#mx .mst ul{margin:10px 0 0}
+@media(min-width:760px){
+ #mx{flex-direction:row;gap:0;overflow-x:auto;align-items:stretch;padding-bottom:4px}
+ #mx .mxl{flex:0 0 190px;align-self:stretch;display:flex;flex-direction:column;gap:8px;
+   padding:0 12px;border-top:0;border-left:1px solid var(--ln)}
+ #mx .mxl:first-child{padding-left:0;border-left:0}
+ #mx .mxl.mst{flex-basis:230px}
+ #mx .grp{margin:0 0 2px}
+ #mx .vo{flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.04em;flex:none}
+ #mx .vo input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;
+   flex:none;width:34px;height:116px;margin:0;cursor:pointer;
+   background:linear-gradient(var(--ln),var(--ln)) center/2px 100% no-repeat;accent-color:var(--b)}
+ #mx .vo input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:11px;border:0;border-radius:2px;background:var(--y)}
+ #mx .vo input::-moz-range-thumb{width:26px;height:11px;border:0;border-radius:2px;background:var(--y)}
+ #mx .fdrow{gap:4px 0}
+ #mx .fd{min-width:36px}
+ #mx .fd input{width:26px;height:78px}
+ #mx .mst li{flex-wrap:wrap}
+}#ap{border-color:var(--b)}#ar,#mt,#ag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#ar{margin-bottom:10px}#mt{margin-bottom:12px}#ah{color:var(--b)}#al{position:static;flex:1;min-width:120px;width:auto;height:28px}#bpm{flex:1;min-width:140px;max-width:320px}#bpv{font-size:20px;color:var(--b);min-width:3ch;text-align:right}.dim{color:var(--g);font-size:13px}#ago{background:var(--b);border-color:var(--b);color:var(--k)}.metb.on,#mon.on,#mon2.on{background:var(--y);border-color:var(--y);color:var(--k);text-decoration:none}#rs#rs{background:var(--b);border-color:var(--b);color:var(--k)}
 #ll{list-style:none;margin:0;padding:0}#ll li{border-top:1px solid var(--ln);padding:10px 0}
-#lvw{display:inline-flex;margin-left:2px;border:1px solid var(--ln);border-radius:4px;overflow:hidden;vertical-align:middle}
-#lvw .lvo{border:0!important;border-radius:0!important;background:transparent;color:var(--g);
-  font-size:12px;letter-spacing:.14em;padding:7px 15px!important;min-width:0!important;line-height:1}
-#lvw .lvo+.lvo{border-left:1px solid var(--ln)!important}
-#lvw .lvo.on{background:var(--b);color:var(--k)}
-/* Lanes are the same rows, turned on their side -- same markup, same state,
-   one place. Phones never get them: side-by-side strips are the least
-   thumb-friendly layout there is, so the rules only exist on wide screens. */
-@media(min-width:720px){
- #ll.lanes{display:flex;gap:0;overflow-x:auto;align-items:stretch;padding-bottom:4px}
- #ll.lanes>li{flex:0 0 164px;align-self:flex-start;border-top:0;border-left:1px solid var(--ln);padding:8px 10px;display:flex;flex-direction:column;gap:8px}
- /* a strip is too narrow for the effects, so the one you open widens to fit them */
- #ll.lanes>li:has(.l3:not([hidden])){flex-basis:330px}
- #ll.lanes>li:first-child{border-left:0;padding-left:0}
- #ll.lanes .l1{grid-template-columns:minmax(0,1fr);gap:4px}
- #ll.lanes .acts{display:flex;gap:4px}
- #ll.lanes .sub{font-size:10px}
- #ll.lanes .lane{height:20px;margin-top:0}
- #ll.lanes .l2{flex-direction:column;align-items:center;justify-content:flex-start;margin-top:0;gap:8px}
- #ll.lanes .vo{flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.04em;flex:none}
- #ll.lanes .vo input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;width:34px;height:112px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/2px 100% no-repeat;accent-color:var(--b)}
- #ll.lanes .vo input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:11px;border:0;border-radius:2px;background:var(--y)}
- #ll.lanes .vo input::-moz-range-thumb{width:26px;height:11px;border:0;border-radius:2px;background:var(--y)}
- #ll.lanes .l3{margin-top:0}
- #ll.lanes .l3a{flex-wrap:wrap;gap:4px}
- #ll.lanes .fdrow{gap:4px 0}
- #ll.lanes .fd{min-width:34px}
- #ll.lanes .fd input{width:24px;height:70px}
-}
-@media(max-width:719px){#lvw{display:none}}#ll .l1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}#ll .tg{min-width:52px;padding-inline:6px!important}#ll li.on .tg{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
+#ll .l1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}#ll .tg{min-width:52px;padding-inline:6px!important}#ll li.on .tg{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
 #ll .lane{position:relative;height:30px;margin-top:8px;background:#151514}#ll .l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--g)}
 #mrow{margin-bottom:8px}
 #m3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--g)}
@@ -216,25 +217,25 @@ body.ink .box{background:none;border-style:dashed}body.ink .box>*{opacity:.07}bo
 :is(#ll .l3b,#m3){display:block}
 /* Vertical faders read like a mixer and give a thumb you can actually catch on
    a phone. Pan stays horizontal: left and right is what it means. */
-:is(.l3b,#m3) .fdrow{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:flex-end}
-:is(.l3b,#m3) .fd{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:46px}
-:is(.l3b,#m3) .fd b{font-weight:400;font-size:10px;letter-spacing:.04em;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-:is(.l3b,#m3) .fd input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;width:30px;height:96px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/2px 100% no-repeat;accent-color:var(--b)}
-:is(.l3b,#m3) .fd input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:10px;border:0;border-radius:2px;background:var(--y)}
-:is(.l3b,#m3) .fd input::-moz-range-thumb{width:22px;height:10px;border:0;border-radius:2px;background:var(--y)}
-:is(.l3b,#m3) .panrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-:is(.l3b,#m3) .panrow b{font-weight:400;font-size:10px;letter-spacing:.04em;color:var(--g)}
-:is(.l3b,#m3) .panrow .lr{font-size:10px;color:var(--g)}
-:is(.l3b,#m3) .panrow input{flex:0 1 190px;min-width:0;-webkit-appearance:none;appearance:none;height:30px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/100% 2px no-repeat;accent-color:var(--b)}
-:is(.l3b,#m3) .panrow input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;border:0;border-radius:2px;background:var(--y)}
-:is(.l3b,#m3) .panrow input::-moz-range-thumb{width:10px;height:20px;border:0;border-radius:2px;background:var(--y)}
+.mxl .fdrow{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:flex-end}
+.mxl .fd{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:46px}
+.mxl .fd b{font-weight:400;font-size:10px;letter-spacing:.04em;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mxl .fd input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;width:30px;height:96px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/2px 100% no-repeat;accent-color:var(--b)}
+.mxl .fd input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:10px;border:0;border-radius:2px;background:var(--y)}
+.mxl .fd input::-moz-range-thumb{width:22px;height:10px;border:0;border-radius:2px;background:var(--y)}
+.mxl .panrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mxl .panrow b{font-weight:400;font-size:10px;letter-spacing:.04em;color:var(--g)}
+.mxl .panrow .lr{font-size:10px;color:var(--g)}
+.mxl .panrow input{flex:0 1 190px;min-width:0;-webkit-appearance:none;appearance:none;height:30px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/100% 2px no-repeat;accent-color:var(--b)}
+.mxl .panrow input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;border:0;border-radius:2px;background:var(--y)}
+.mxl .panrow input::-moz-range-thumb{width:10px;height:20px;border:0;border-radius:2px;background:var(--y)}
 @media(pointer:coarse){
-  :is(.l3b,#m3) .fd input{width:40px;height:120px}
-  :is(.l3b,#m3) .fd input::-webkit-slider-thumb{width:30px;height:16px}
-  :is(.l3b,#m3) .fd input::-moz-range-thumb{width:30px;height:16px}
-  :is(.l3b,#m3) .panrow input{height:40px}
-  :is(.l3b,#m3) .panrow input::-webkit-slider-thumb{width:16px;height:28px}
-  :is(.l3b,#m3) .panrow input::-moz-range-thumb{width:16px;height:28px}
+  .mxl .fd input{width:40px;height:120px}
+  .mxl .fd input::-webkit-slider-thumb{width:30px;height:16px}
+  .mxl .fd input::-moz-range-thumb{width:30px;height:16px}
+  .mxl .panrow input{height:40px}
+  .mxl .panrow input::-webkit-slider-thumb{width:16px;height:28px}
+  .mxl .panrow input::-moz-range-thumb{width:16px;height:28px}
   #ll .l2 input{height:40px}
   #ll .l2 input::-webkit-slider-thumb{width:14px;height:26px}
   #ll .l2 input::-moz-range-thumb{width:14px;height:26px}
@@ -334,9 +335,9 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><span id="lvw" role="group" aria-label="Layer layout" hidden><button class="lvo" data-v="1" aria-pressed="false">LANES</button><button class="lvo" data-v="0" aria-pressed="true">LIST</button></span><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
-<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><div id="m3"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div><h3 class="grp">master volume</h3><div id="mv"><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"></span><span id="mvn" class="dim"></span><button id="mvr" class="a">reset</button></div><h3 class="grp">master effects</h3><ul id="fl"></ul><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
+<section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><div id="m3"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="m-loc" type="range" min="0" max="1" step=".02" aria-label="main low cut"><b>low cut</b></span><span class="fd"><input class="m-hic" type="range" min="0" max="1" step=".02" aria-label="main high cut"><b>high cut</b></span><span class="fd"><input class="m-cho" type="range" min="0" max="1" step=".02" aria-label="main chorus"><b>chorus</b></span><span class="fd"><input class="m-dbl" type="range" min="0" max="1" step=".02" aria-label="main doubler"><b>doubler</b></span><span class="fd"><input class="m-wob" type="range" min="0" max="1" step=".02" aria-label="main wobble"><b>wobble</b></span><span class="fd"><input class="m-echo" type="range" min="0" max="1" step=".02" aria-label="main echo"><b>echo</b></span><span class="fd"><input class="m-drive" type="range" min="0" max="1" step=".02" aria-label="main drive"><b>drive</b></span><span class="fd"><input class="m-crush" type="range" min="0" max="1" step=".02" aria-label="main crush"><b>crush</b></span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><ul id="fl"></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
 <section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section></main>
 
@@ -864,7 +865,12 @@ const mSet=(o,save_)=>{const id=cur;if(!id)return;recs.set(id,{...recs.get(id),.
 $('mrs').onclick=()=>mSet(Object.fromEntries(FXK.map(k=>[k,0])),true);
 for(const k of FXK){const q=$m(k);if(!q)continue;
   q.oninput=()=>mSet({[k]:+q.value},false);q.onchange=()=>mSet({[k]:+q.value},true)}
-$('vol').oninput=()=>{let v=posVol(+$('vol').value);if(Math.abs(v-1)<.07)v=1;mainVol=v;mixed()};
+/* one value, two faders: the transport one and the mixer lane */
+function mainSet(src){let v=posVol(+src.value);if(Math.abs(v-1)<.07)v=1;mainVol=v;
+  for(const o of[$('vol'),$('vol2')])if(o&&o!==src&&document.activeElement!==o)o.value=volPos(v);
+  mixed()}
+$('vol').oninput=()=>mainSet($('vol'));
+$('vol2').oninput=()=>mainSet($('vol2'));
 $('xm').onclick=()=>{const s=sel?{start:sel.start,end:sel.end}:{start:0,end:dur()};exportMp3(null,$('xm'),s)};
 async function exportMp3(ids,btn,whole){if(making){if(making.btn!==btn)return toast('Export in progress.');if(!making.saving){making.off=true;btn.textContent='canceling'}return}if(!dl)return;making={btn};const label=btn.textContent,r=rec(),l=mine(),files=[],say=p=>{halt();btn.textContent=`cancel ${p}%`};say(0);
   try{if(whole){const t=(r.title||'Mix')+' - mix',b=await encode(whole,r,{TIT2:t,TALB:r.title||'ChipClip'},p=>say(Math.round(clamp(p,0,1)*100)));files.push([clean(r.title||kindOf(r))+' - mix.mp3',b])}else for(let i=0;i<ids.length;i++){const n=l.findIndex(x=>x[0]===ids[i]),m=l[n]?.[1];if(!m)continue;const nm=m.name||'Untitled';
@@ -1116,15 +1122,6 @@ function setMaster(v){masterVol=clamp(v,0,2);mStash('cc-master',masterVol);
 $('mvol').oninput=e=>setMaster(posVol(+e.target.value));
 $('mvr').onclick=()=>setMaster(1);
 setMaster(masterVol);
-/* one set of rows, two shapes */
-let laneView=mGet('cc-lanes')==='1';
-function lvwPaint(){for(const b of $('lvw').querySelectorAll('.lvo')){const on=(b.dataset.v==='1')===laneView;
-    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
-  $('ll').classList.toggle('lanes',laneView)}
-function setLanes(v){laneView=v;mStash('cc-lanes',v?'1':'0');lvwPaint();lKey='';dirty=true}
-$('lvw').onclick=e=>{const b=e.target.closest('.lvo');if(!b)return;
-  const v=b.dataset.v==='1';if(v!==laneView){setLanes(v);layPaint()}};
-lvwPaint();   /* stored choice applied without touching the paint cache above */
 
 /* ---------- arming ----------
    Record used to open the mic and start the tape in the same breath. Now it
@@ -1390,26 +1387,64 @@ async function laySave(id){const l=lays.get(id);if(!l?.draft||l.busy)return;l.bu
     const{blob,url,draft,busy,err,...d}=l;await db.doc('layers/'+id).set(d);if(!lays.has(id)){db.doc('layers/'+id).delete().catch(()=>{});assets.delete(d.asset).catch(()=>{});return}lays.set(id,{...d,url});layForget(id);meter()}catch(e){console.error(e);l.busy=false;l.err=true;toast('Layer not saved yet. It’s kept on this device.')}layList()}
 async function layDrop(id){const l=lays.get(id);layOff(id);lAB.delete(id);const lf=lFx.get(id);if(lf){lf.kill();lFx.delete(id)}const lg=lGain.get(id);if(lg){try{lg.disconnect()}catch{}lGain.delete(id)}lays.delete(id);layForget(id);layList();if(l.draft){URL.revokeObjectURL(l.url);if(l.asset&&!l.busy)assets.delete(l.asset).catch(()=>{});return}save('layers/'+id,d=>d.delete()).catch(()=>{});try{await assets.delete(l.asset)}catch{}meter()}
 const layPatch=(id,o)=>{const l=lays.get(id);if(!l)return;Object.assign(l.draft?l:(lays.set(id,{...l,...o}),lays.get(id)),o);layList();if(l.draft)layKeep(id,l);else save('layers/'+id,d=>d.update(o)).catch(()=>{})};
+/* The mixer lane for one layer. Same `lays` entry the list row reads, same
+   layPatch on the way out -- two views of one value, never two values. */
+const lMix=new Map();
+function mixList(){
+  const l=layIn(),box=$('mx'),last=box.querySelector('.mst'),ids=new Set(l.map(x=>x[0]));
+  for(const[id,M]of lMix)if(!ids.has(id)){M.el.remove();lMix.delete(id)}
+  const memo=dur()<=BUFMAX;
+  l.forEach(([id,y],i)=>{let M=lMix.get(id);
+    if(!M){const el=document.createElement('div');el.className='mxl';
+      el.innerHTML=`<h3 class="grp"><span class="mname"></span><button class="a mrst">reset</button></h3>`
+        +`<div class="mtop"><button class="tg" aria-pressed="false">off</button><button class="so">solo</button></div>`
+        +`<span class="vo">volume <input class="mvo" type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span>`
+        +`<div class="panrow"><b>pan</b><span class="lr">L</span><input class="k-pan" type="range" min="-1" max="1" step=".02" aria-label="pan"><span class="lr">R</span></div>`
+        +`<div class="fdrow">`+FXK.filter(k=>k!=='pan').map(k=>
+          `<span class="fd"><input class="k-${k}" type="range" min="0" max="1" step=".02" aria-label="${k}"><b>${{loc:'low cut',hic:'high cut',cho:'chorus',dbl:'doubler',wob:'wobble',echo:'echo',drive:'drive',crush:'crush'}[k]}</b></span>`).join('')
+        +`</div>`;
+      const q=x=>el.querySelector(x);
+      M={el,nm:q('.mname'),tg:q('.tg'),so:q('.so'),vo:q('.mvo'),rs:q('.mrst'),fx:q('.fdrow'),pan:q('.panrow'),
+         k:Object.fromEntries(FXK.map(n=>[n,q('.k-'+n)]))};
+      lMix.set(id,M);
+      M.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};
+      M.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
+      M.vo.oninput=()=>{const y2=lays.get(id);if(y2)y2.vol=posVol(+M.vo.value);mixed();syncVol(id)};
+      M.vo.onchange=()=>layPatch(id,{vol:posVol(+M.vo.value)});
+      M.rs.onclick=()=>layPatch(id,Object.fromEntries(FXK.map(k=>[k,0])));
+      for(const n in M.k){const q2=M.k[n];
+        q2.oninput=()=>{const y2=lays.get(id);if(y2){y2[n]=+q2.value;mixed()}};
+        q2.onchange=()=>layPatch(id,{[n]:+q2.value})}}
+    const want=box.children[i+1];
+    if(want!==M.el&&!M.el.contains(document.activeElement))box.insertBefore(M.el,last);
+    const on=onL.has(id);
+    M.el.classList.toggle('on',on);
+    M.nm.textContent=y.name||'Layer';
+    M.tg.textContent=on?'on':'off';M.tg.setAttribute('aria-pressed',on);
+    M.so.classList.toggle('on',soloL.has(id));M.so.setAttribute('aria-pressed',soloL.has(id));
+    M.so.hidden=!on;M.rs.hidden=!canWrite||!memo;
+    M.vo.disabled=!canWrite;
+    M.fx.hidden=M.pan.hidden=!memo||!canWrite;
+    if(document.activeElement!==M.vo)M.vo.value=volPos(num(y.vol,1));
+    for(const n in M.k)if(document.activeElement!==M.k[n])M.k[n].value=num(y[n],0)})}
+/* the same layer volume shows in the list and in the mixer */
+function syncVol(id){const y=lays.get(id);if(!y)return;const p=volPos(num(y.vol,1));
+  for(const el of [lRow.get(id)?.vo,lMix.get(id)?.vo])if(el&&document.activeElement!==el)el.value=p}
 function layList(){const l=layIn(),ul=$('ll'),ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
-  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div><div class="l3b"><div class="panrow"><b>pan</b><span class="lr">L</span><input class="k-pan" type="range" min="-1" max="1" step=".02" aria-label="pan"><span class="lr">R</span></div><div class="fdrow"><span class="fd"><input class="k-loc" type="range" min="0" max="1" step=".02" aria-label="low cut"><b>low cut</b></span><span class="fd"><input class="k-hic" type="range" min="0" max="1" step=".02" aria-label="high cut"><b>high cut</b></span><span class="fd"><input class="k-cho" type="range" min="0" max="1" step=".02" aria-label="chorus"><b>chorus</b></span><span class="fd"><input class="k-dbl" type="range" min="0" max="1" step=".02" aria-label="doubler"><b>doubler</b></span><span class="fd"><input class="k-wob" type="range" min="0" max="1" step=".02" aria-label="wobble"><b>wobble</b></span><span class="fd"><input class="k-echo" type="range" min="0" max="1" step=".02" aria-label="echo"><b>echo</b></span><span class="fd"><input class="k-drive" type="range" min="0" max="1" step=".02" aria-label="drive"><b>drive</b></span><span class="fd"><input class="k-crush" type="range" min="0" max="1" step=".02" aria-label="crush"><b>crush</b></span></div><button class="rs">reset</button></div></div>`;
-      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3'),l3b:s('.l3b'),rs:s('.rs'),
-        k:Object.fromEntries(FXK.map(n=>[n,s('.k-'+n)]))};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
-      for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed()};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
+  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
+      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
+      for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed();syncVol(id)};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
       R.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
       R.av.onclick=()=>{R.adv=!R.adv;layList()};
-      R.rs.onclick=()=>layPatch(id,Object.fromEntries(FXK.map(k=>[k,0])));
-      for(const n in R.k){const q=R.k[n];
-        q.oninput=()=>{const y=lays.get(id);if(y){y[n]=+q.value;mixed()}};
-        q.onchange=()=>layPatch(id,{[n]:+q.value})}}
+}
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
     R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=volPos(num(y.vol,1));
     /* timing and snap matter on a long one too; only the effects are memo-only */
     const memo=dur()<=BUFMAX;R.av.hidden=!canWrite;R.so.hidden=!on;
     R.so.classList.toggle('on',soloL.has(id));R.so.setAttribute('aria-pressed',soloL.has(id));
-    R.l3.hidden=!R.adv||!canWrite;R.l3b.hidden=!memo;R.av.setAttribute('aria-expanded',!!R.adv);
-    R.av.textContent=(R.adv?'hide':'advanced')+(memo&&layHasFx(y)?' *':'');
-    for(const n in R.k)if(document.activeElement!==R.k[n])R.k[n].value=num(y[n],0)});
-  $('yh').textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';$('lvw').hidden=l.length<2;canLay=!!l.length||!!(assets&&canRec);paintTabs();dirty=true;layPaint()}
+    R.l3.hidden=!R.adv||!canWrite;R.av.setAttribute('aria-expanded',!!R.adv);
+    R.av.textContent=(R.adv?'hide':'timing')+(memo&&layHasFx(y)?' *':'')});
+  $('yh').textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';mixList();canLay=!!l.length||!!(assets&&canRec);paintTabs();dirty=true;layPaint()}
 let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
 $('lr').onclick=layRecord;$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 

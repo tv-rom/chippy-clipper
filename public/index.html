@@ -1093,7 +1093,7 @@ const inF=id=>order().filter(([,x])=>(folds.has(x.folder)?x.folder:'')===id),fKe
 function newFolder(then){const id=uid(),f={name:'New folder',at:Date.now(),by:me};folds.set(id,f);fOpen.add(id);fKeep();naming=id;save('folders/'+id,d=>d.set(f)).catch(()=>{folds.delete(id);recList(true)});if(then)then(id);recList(true);const n=$('recs').querySelector('.fn');n?.focus();n?.select()}
 const fileIn=(id,f)=>{const x=recs.get(id);if(!x)return;recs.set(id,{...x,folder:f});save('recordings/'+id,d=>d.update({folder:f})).catch(()=>{})};
 function dropFolder(id){for(const[k]of inF(id))fileIn(k,'');folds.delete(id);fOpen.delete(id);fKeep();save('folders/'+id,d=>d.delete()).catch(()=>{});recList(true)}
-function recRow([id,x]){const el=(t,c,v)=>{const e=document.createElement(t);if(c)e.className=c;if(v!=null)e.textContent=v;return e},n=[...moms.values()].filter(m=>m.rec===id).length,b=el('button','open'),w=el('div','rw');w.dataset.id=id;
+function recRow([id,x]){const el=(t,c,v)=>{const e=document.createElement(t);if(c)e.className=c;if(v!=null)e.textContent=v;return e},n=[...moms.values()].filter(m=>m.rec===id).length,b=el('button','open'),w=el('div','rw');w.dataset.id=id;if(id===cur)w.classList.add('now');
   b.append(el('strong','',x.title||('Untitled '+kindOf(x))),el('span','',`${day(x.at)} · ${fmt(x.dur)}${n?` · ${n} moment${n===1?'':'s'}`:''}${names[x.by]?' · by '+names[x.by]:''}`));b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};w.append(b);
   if(assets&&canWrite){const m=el('select','mv'),opt=(v,t)=>{const o=el('option','',t);o.value=v;m.append(o)};m.setAttribute('aria-label','Move to folder');opt('','move');const at=folds.has(x.folder)?x.folder:'';for(const[f,q]of fList())if(f!==at)opt(f,q.name||'Folder');if(at)opt('-','no folder');opt('+','new folder');m.onchange=()=>{const v=m.value;m.blur();if(v==='+')return newFolder(f=>fileIn(id,f));if(v){fileIn(id,v==='-'?'':v);if(v!=='-'){fOpen.add(v);fKeep()}}recList(true)};m.onblur=()=>setTimeout(recList);
     const d=el('button','a del','delete');sure(d,()=>scrap(id));w.prepend(grip2(id,'rec',()=>w));w.append(m,d)}return w}
@@ -1161,7 +1161,6 @@ const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'sh
 function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
   feedDraw();   /* names in the log come from these maps, so redraw when they move */
-  for(const w of $('recs').querySelectorAll('.rw'))w.classList.toggle('now',w.dataset.id===cur);
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
   $('wait').hidden=true;$('empty').hidden=recs.size>0;$('app').hidden=!recs.size;$('tp').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic||!!arming;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='Nothing here yet.';mUi();$('drop').hidden=assets===null&&askedA;
   recList();paintTabs();

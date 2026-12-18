@@ -132,7 +132,9 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #fdl li{display:flex;gap:8px;align-items:baseline}
 #fdl b{color:var(--on);font-weight:400;flex:none}
 #fdl li>span{min-width:0;overflow-wrap:anywhere}
-#fdl li.did>span{opacity:.72;font-style:italic}
+#fdl li.did>span{color:var(--g);font-style:italic}
+#fdl a.fl{font-style:normal;color:var(--on);text-decoration:none;border-bottom:1px dotted var(--ln);cursor:pointer}
+#fdl a.fl:hover,#fdl a.fl:focus-visible{color:var(--b);border-bottom-color:var(--b)}
 #fdl time{margin-left:auto;opacity:.55;white-space:nowrap;font-size:11px;flex:none}
 #sayf{display:flex;gap:8px;margin-top:10px}
 #sayi{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid var(--ln);
@@ -520,14 +522,26 @@ let feedLog=[],feedWho={},feedAsking=false;
 /* Names are looked up when the line is drawn rather than stored with it, so a
    layer or recording renamed later reads correctly in everything already logged. */
 const feedTrack=r=>{const x=r&&recs.get(r);return x?(x.title||kindOf(x)):''};
-function feedSays(e){
-  const t=feedTrack(e.rec);
-  if(e.c==='layers'){const y=lays.get(e.id),n=y&&y.name;
-    return'added '+(n||'a layer')+(t?' to '+t:'')}
-  if(e.c==='recordings')return'recorded'+(t?' '+t:'');
-  if(e.c==='comments')return'commented'+(t?' on '+t:'');
-  if(e.c==='moments')return'marked a moment'+(t?' in '+t:'');
-  return e.what}
+/* A line is a hint about where to look, so the names in it go there: the
+   recording opens and the panel that holds the thing comes to the front. */
+function feedLink(txt,rec,to){const a=document.createElement('a');
+  a.className='fl';a.textContent=txt;a.href='#'+rec;
+  a.onclick=ev=>{ev.preventDefault();if(!recs.has(rec))return;
+    show(rec);if(to&&tab!==to)setTab(to);
+    window.scrollTo({top:0,behavior:'smooth'})};
+  return a}
+function feedSay(e,sp){
+  const t=feedTrack(e.rec),live=e.rec&&recs.has(e.rec),
+        txt=x=>sp.append(document.createTextNode(x)),
+        trk=to=>live?sp.append(feedLink(t,e.rec,to)):txt(t||'a recording');
+  if(e.c==='layers'){const y=lays.get(e.id),n=(y&&y.name)||'a layer';
+    txt('added ');live?sp.append(feedLink(n,e.rec,'lbox')):txt(n);
+    if(t||live){txt(' to ');trk('lbox')}}
+  else if(e.c==='recordings'){txt('recorded ');trk(null)}
+  else if(e.c==='comments'){txt('commented on ');trk('talk')}
+  else if(e.c==='moments'){txt('marked a moment in ');trk('mom')}
+  else txt(e.what);
+  if(e.n>1)txt(' \u00d7'+e.n)}
 /* the roster from the server, not the names gathered off documents: someone can
    sign in before they have touched anything, and still belongs in the list */
 function feedNames(force){if(feedAsking)return;feedAsking=true;
@@ -539,7 +553,7 @@ function feedDraw(){const l=feedLog.slice(-40);let miss=false;
       b=document.createElement('b'),sp=document.createElement('span'),t=document.createElement('time');
     if(!feedWho[e.who]&&!names[e.who])miss=true;
     b.textContent=feedWho[e.who]||names[e.who]||'someone';
-    sp.textContent=(e.s?e.what:feedSays(e))+(e.n>1?' \u00d7'+e.n:'');
+    if(e.s)sp.textContent=e.what;else feedSay(e,sp);
     li.className=e.s?'said':'did';
     t.textContent=ago(e.at);t.dateTime=new Date(e.at).toISOString();
     t.title=new Date(e.at).toLocaleString();

@@ -97,10 +97,11 @@ function usage(B) {
    what they changed, and a client cannot put words in someone else's mouth.
    Repeats of the same action by the same person inside five minutes collapse,
    so a run of moments does not bury everything else. */
-function logAdd(B, who, what) {
+function logAdd(B, who, what, said) {
   const now = Date.now(), last = B.log[B.log.length - 1];
-  if (last && last.who === who && last.what === what && now - last.at < 3e5) { last.at = now; last.n = (last.n || 1) + 1; }
-  else { B.log.push({ at: now, who, what }); if (B.log.length > LOGMAX) B.log = B.log.slice(-LOGMAX); }
+  // things people type are never folded together; the same action twice is
+  if (!said && last && !last.s && last.who === who && last.what === what && now - last.at < 3e5) { last.at = now; last.n = (last.n || 1) + 1; }
+  else { B.log.push(said ? { at: now, who, what, s: 1 } : { at: now, who, what }); if (B.log.length > LOGMAX) B.log = B.log.slice(-LOGMAX); }
   const e = B.log[B.log.length - 1];
   const line = `data: ${JSON.stringify({ log: 1, e })}\n\n`; for (const r of B.listeners) r.write(line);
   if (!B.logTimer) B.logTimer = setTimeout(() => { B.logTimer = null; try { writeSafe(B.logFile, JSON.stringify(B.log)); } catch (err) { console.error(err); } }, 1500);
@@ -151,6 +152,11 @@ async function handle(req, res) {
   if (PAGES[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/' ? {} : { 'cache-control': 'private, max-age=3600' });
   if (p === '/api/me') return send(res, 200, { id: me, users: B.users, band: B.slug, bandName: B.name });
   if (p === '/api/log' && m === 'GET') return send(res, 200, { log: B.log });
+  if (p === '/api/say' && m === 'POST') {
+    const b = await json(req, 4096), text = String(b.text || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (!text) return send(res, 400, { error: 'Say something.' });
+    logAdd(B, me, text, true); return send(res, 200, {});
+  }
   if (p === '/api/band' && m === 'POST') {
     const b = await json(req, 2048), name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
     if (name !== B.name) { B.name = name; writeSafe(B.nameFile, JSON.stringify({ name })); 

@@ -126,12 +126,19 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ht:hover::before,#ht.on::before{background:var(--b)}#ht.on{cursor:grabbing}
 @media(pointer:coarse){#hs,#hook{height:20px}#ht{left:-28px;top:-8px;width:56px;height:50px}#ht::before{top:8px;width:16px;height:20px;margin-left:-8px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn,#an2{font-size:13px;color:var(--g);margin-top:8px}
-#feed{margin:26px 0 40px;color:var(--g)}
+#feed{margin:26px 0 44px;color:var(--g)}
 #feed h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);opacity:.7;margin:0 0 8px}
 #fdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
 #fdl li{display:flex;gap:8px;align-items:baseline}
-#fdl b{color:var(--on);font-weight:400}
-#fdl time{margin-left:auto;opacity:.6;white-space:nowrap;font-size:11px}
+#fdl b{color:var(--on);font-weight:400;flex:none}
+#fdl li>span{min-width:0;overflow-wrap:anywhere}
+#fdl li.did>span{opacity:.72;font-style:italic}
+#fdl time{margin-left:auto;opacity:.55;white-space:nowrap;font-size:11px;flex:none}
+#sayf{display:flex;gap:8px;margin-top:10px}
+#sayi{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid var(--ln);
+  color:var(--on);font:inherit;font-size:13px;padding:5px 2px;outline:0}
+#sayi:focus{border-bottom-color:var(--b)}
+#sayi::placeholder{color:var(--g);opacity:.6}
 #mvn{min-width:5ch;text-align:right}
 /* The audio zone is the mixer: the recording, a lane per layer, master last.
    Lanes only on wide screens -- on a phone the strips stack, which is what
@@ -196,7 +203,7 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ll .l3 input{width:90px;accent-color:var(--b);-webkit-appearance:none;appearance:none;height:27px;margin:0;cursor:pointer;background:linear-gradient(var(--ln),var(--ln)) center/100% 2px no-repeat}
 #ll .l3 input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}
 #ll .l3 input::-moz-range-thumb{width:9px;height:17px;border:0;border-radius:2px;background:var(--y)}
-.so.on{background:var(--y);color:var(--b)}#ll :is(.l2,.l3a) span{display:flex;align-items:center;gap:6px}#ll :is(.l2,.l3a) button:not(.a){min-width:34px;padding-inline:4px!important}/* let it take whatever the row has spare rather than a fixed length */
+.so.on:not(.a){background:var(--y);border-color:var(--y);color:var(--b)}#ll :is(.l2,.l3a) span{display:flex;align-items:center;gap:6px}#ll :is(.l2,.l3a) button:not(.a){min-width:34px;padding-inline:4px!important}/* let it take whatever the row has spare rather than a fixed length */
 #ll .l2{flex-wrap:nowrap}
 #ll .l2 .vo{flex:1;min-width:0}
 #ll .l2 input{flex:1;width:auto;min-width:0;accent-color:var(--b)}#ll .sv{background:var(--b)!important;border-color:var(--b)!important;color:var(--k)!important}
@@ -369,13 +376,13 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
 <section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section></main>
-<section id="feed" hidden><h2>lately</h2><ol id="fdl"></ol></section>
+<section id="feed" hidden><h2>lately</h2><ol id="fdl"></ol><form id="sayf"><input id="sayi" maxlength="200" autocomplete="off" placeholder="say something" aria-label="Say something to the band"><button id="sayb">send</button></form></section>
 
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
 <div id="toast" role="status" hidden><span></span><button hidden>undo</button></div>
 
-<script src="host.js?v=4"></script>
+<script src="host.js?v=5"></script>
 <script src="mediabunny.js"></script>
 <script src="lamejs.js" defer></script>
 <script src="fflate.js" defer></script>
@@ -515,13 +522,14 @@ let feedLog=[],feedWho={},feedAsking=false;
 function feedNames(force){if(feedAsking)return;feedAsking=true;
   fetch('/api/me').then(r=>r.json()).then(d=>{feedWho=d.users||{};feedAsking=false;feedDraw()})
     .catch(()=>{feedAsking=false})}
-function feedDraw(){const l=feedLog.slice(-40).reverse();let miss=false;
-  $('feed').hidden=!l.length;
+function feedDraw(){const l=feedLog.slice(-40);let miss=false;
+  $('feed').hidden=false;
   $('fdl').replaceChildren(...l.map(e=>{const li=document.createElement('li'),
       b=document.createElement('b'),sp=document.createElement('span'),t=document.createElement('time');
     if(!feedWho[e.who]&&!names[e.who])miss=true;
     b.textContent=feedWho[e.who]||names[e.who]||'someone';
     sp.textContent=e.what+(e.n>1?' \u00d7'+e.n:'');
+    li.className=e.s?'said':'did';
     t.textContent=ago(e.at);t.dateTime=new Date(e.at).toISOString();
     t.title=new Date(e.at).toLocaleString();
     li.append(b,sp,t);return li}));
@@ -531,8 +539,11 @@ function feedDraw(){const l=feedLog.slice(-40).reverse();let miss=false;
   /* the server collapses repeats by rewriting the last entry, so match it the
      same way it does -- on who and what inside the window, not on the clock */
   api.on(e=>{const last=feedLog[feedLog.length-1];
-    if(last&&last.who===e.who&&last.what===e.what&&e.at-last.at<3e5)feedLog[feedLog.length-1]=e;
+    if(!e.s&&last&&!last.s&&last.who===e.who&&last.what===e.what&&e.at-last.at<3e5)feedLog[feedLog.length-1]=e;
     else feedLog.push(e);feedDraw()});
+  $('sayf').onsubmit=async ev=>{ev.preventDefault();
+    const t=$('sayi').value.replace(/\s+/g,' ').trim();if(!t)return;
+    $('sayi').value='';try{await api.say(t)}catch{$('sayi').value=t}};
   setInterval(()=>{if(feedLog.length)feedDraw()},60000);
 }catch{}})();
 const BUFMAX=420;

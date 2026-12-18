@@ -32,6 +32,7 @@
     send: (p, e) => call('POST', '/api/wall', { p, e, from }), on(f) { inked = m => { if (m.from !== from) f(m); }; listen(); } };
   const band = { get: async () => { const d = await me(); return { slug: d.band, name: d.bandName || '' }; },
     set: n => call('POST', '/api/band', { name: n }), on(f) { named = f; listen(); } };
-  const feed = { list: async () => (await call('GET', '/api/log')).log || [], on(f) { logged = f; listen(); } };
+  const feed = { list: async () => (await call('GET', '/api/log')).log || [],
+    say: t => call('POST', '/api/say', { text: t }), on(f) { logged = f; listen(); } };
   const all = { wall, db, assets, user, downloads, band, feed }; window.claude = { use: async n => all[n] || null };
 })();

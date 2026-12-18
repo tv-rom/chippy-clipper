@@ -680,16 +680,16 @@ const FXAMT=FXK.filter(k=>k!=='pan'),FXDEF=.45;
 const fxListHtml=pre=>'<ul class="fxl">'+FXAMT.map(k=>
   `<li data-k="${k}"><button class="fxt" type="button" aria-pressed="false">off</button><span>${FXLAB[k]}</span>`
   +`<input class="${pre}${k}" type="range" min="0" max="1" step=".02" aria-label="${FXLAB[k]} amount" hidden></li>`).join('')+'</ul>';
-function fxPaint(rows,on,val){for(const k in rows){const{li,btn,inp}=rows[k],v=val(k),live=v>0||on.has(k);
-  if(v>0)on.add(k);
+function fxPaint(rows,val){for(const k in rows){const{li,btn,inp}=rows[k],v=val(k),live=v>0;
   li.classList.toggle('on',live);btn.textContent=live?'on':'off';btn.setAttribute('aria-pressed',live);
-  inp.hidden=!live;if(document.activeElement!==inp)inp.value=v}}
-function fxWire(root,on,get,put){const rows={};
+  /* keep the slider while it is being dragged, even as it passes zero */
+  inp.hidden=!live&&document.activeElement!==inp;
+  if(document.activeElement!==inp)inp.value=v}}
+function fxWire(root,get,put){const rows={};
   for(const li of root.querySelectorAll('.fxl li')){const k=li.dataset.k,
       btn=li.querySelector('.fxt'),inp=li.querySelector('input');
     rows[k]={li,btn,inp};
-    btn.onclick=()=>{if(get(k)>0||on.has(k)){on.delete(k);put(k,0,true)}
-      else{on.add(k);put(k,get(k)||FXDEF,true)}};
+    btn.onclick=()=>put(k,get(k)>0?0:FXDEF,true);
     inp.oninput=()=>put(k,+inp.value,false);
     inp.onchange=()=>put(k,+inp.value,true)}
   return rows}
@@ -990,16 +990,15 @@ for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button a
 /* main-track advanced: same graph the layers use, pointed at the practice */
 function mUi(){const r=recs.get(cur)||{};
   {const q=$m('pan');if(q&&document.activeElement!==q)q.value=num(r.pan,0)}
-  fxPaint(mRows,mOn,k=>num(r[k],0));
+  fxPaint(mRows,k=>num(r[k],0));
   $('ogfx').textContent='FX'+(layHasFx(r)?' *':'')}
 $('m3').insertAdjacentHTML('beforeend',fxListHtml('m-'));
-const mOn=new Set();
 const $m=k=>document.querySelector('.m-'+k);
 const mSet=(o,save_)=>{const id=cur;if(!id)return;recs.set(id,{...recs.get(id),...o});
   if(save_&&canWrite)save('recordings/'+id,d=>d.update(o)).catch(()=>{});mixed();mUi()};
-$('mrs').onclick=()=>{mOn.clear();mSet(Object.fromEntries(FXK.map(k=>[k,0])),true)};
+$('mrs').onclick=()=>mSet(Object.fromEntries(FXK.map(k=>[k,0])),true);
 {const q=$m('pan');if(q){q.oninput=()=>mSet({pan:+q.value},false);q.onchange=()=>mSet({pan:+q.value},true)}}
-const mRows=fxWire($('m3'),mOn,k=>num((recs.get(cur)||{})[k],0),(k,v,save_)=>mSet({[k]:v},save_));
+const mRows=fxWire($('m3'),k=>num((recs.get(cur)||{})[k],0),(k,v,save_)=>mSet({[k]:v},save_));
 /* one value, two faders: the transport one and the mixer lane */
 function mainSet(src){let v=posVol(+src.value);if(Math.abs(v-1)<.07)v=1;mainVol=v;
   for(const o of[$('vol'),$('vol2')])if(o&&o!==src&&document.activeElement!==o)o.value=volPos(v);
@@ -1540,8 +1539,8 @@ function mixList(){
         +fxListHtml('k-')+`</div>`;
       const q=x=>el.querySelector(x);
       M={el,nm:q('.mname'),tg:q('.tg'),so:q('.so'),vo:q('.mvo'),rs:q('.mrst'),fx:q('.mfx'),fxb:q('.fxb'),
-         pan:q('.k-pan'),on:new Set()};
-      M.rows=fxWire(el,M.on,k=>num(lays.get(id)?.[k],0),(k,v,save_)=>{
+         pan:q('.k-pan')};
+      M.rows=fxWire(el,k=>num(lays.get(id)?.[k],0),(k,v,save_)=>{
         const y2=lays.get(id);if(y2)y2[k]=v;
         if(save_)layPatch(id,{[k]:v});else mixed()});
       lMix.set(id,M);
@@ -1549,7 +1548,7 @@ function mixList(){
       M.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
       M.vo.oninput=()=>{const y2=lays.get(id);if(y2)y2.vol=posVol(+M.vo.value);mixed();syncVol(id)};
       M.vo.onchange=()=>layPatch(id,{vol:posVol(+M.vo.value)});
-      M.rs.onclick=()=>{M.on.clear();layPatch(id,Object.fromEntries(FXK.map(k=>[k,0])))};
+      M.rs.onclick=()=>layPatch(id,Object.fromEntries(FXK.map(k=>[k,0])));
       M.pan.oninput=()=>{const y2=lays.get(id);if(y2){y2.pan=+M.pan.value;mixed()}};
       M.pan.onchange=()=>layPatch(id,{pan:+M.pan.value})}
     const want=box.children[i+1];
@@ -1565,7 +1564,7 @@ function mixList(){
     M.fxb.textContent='FX'+(layHasFx(y)?' *':'');
     if(document.activeElement!==M.vo)M.vo.value=volPos(num(y.vol,1));
     if(document.activeElement!==M.pan)M.pan.value=num(y.pan,0);
-    fxPaint(M.rows,M.on,k=>num(y[k],0))})}
+    fxPaint(M.rows,k=>num(y[k],0))})}
 $('mx').onclick=e=>{const b=e.target.closest('.fxb');if(!b)return;
   const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;
   b.setAttribute('aria-expanded',open);b.classList.toggle('on',open);

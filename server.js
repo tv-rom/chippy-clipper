@@ -16,7 +16,7 @@ const PORT = +process.env.PORT || 3000;
 const DATA = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const MAX = (+process.env.MAX_GB || 20) * 1024 ** 3, PART_MAX = 64 * 1024 ** 2, DOC_MAX = 512 * 1024;
 const COLS = ['recordings', 'moments', 'comments', 'waves', 'layers', 'folders'];
-const WW = 800, WH = 1600;
+const WW = 800, WH = 1600, LOGMAX = 200;
 
 function writeSafe(file, text) { const t = file + '.' + crypto.randomBytes(4).toString('hex') + '.tmp'; fs.writeFileSync(t, text); fs.renameSync(t, file); }
 fs.mkdirSync(DATA, { recursive: true });
@@ -44,10 +44,12 @@ function addBand(slug, key, dir) {
   let users = {}; try { users = JSON.parse(fs.readFileSync(usersFile, 'utf8')); } catch {}
   const nameFile = path.join(dir, 'band.json');
   let name = ''; try { name = String(JSON.parse(fs.readFileSync(nameFile, 'utf8')).name || ''); } catch {}
+  const logFile = path.join(dir, 'log.json');
+  let log = []; try { const v = JSON.parse(fs.readFileSync(logFile, 'utf8')); if (Array.isArray(v)) log = v.slice(-LOGMAX); } catch {}
   const wallFile = path.join(dir, 'wall.bin');
   let wall = Buffer.alloc(WW * WH / 8); try { const b = fs.readFileSync(wallFile); if (b.length === wall.length) wall = b; } catch {}
   // the band key is part of this, so changing it signs that band out and no other
-  const B = { slug, key, dir, DB, AUDIO, usersFile, users, nameFile, name, wallFile, wall, wallTimer: null, listeners: new Set(),
+  const B = { slug, key, dir, DB, AUDIO, usersFile, users, nameFile, name, logFile, log, logTimer: null, wallFile, wall, wallTimer: null, listeners: new Set(),
               KEY: crypto.createHash('sha256').update(SECRET + key).digest() };
   BANDS.set(slug, B); return B;
 }
@@ -89,6 +91,22 @@ function usage(B) {
   return { files, bytes, maxFiles: 1e6, maxBytes: Math.min(MAX, bytes + free) };
 }
 
+/* ---------- the log ----------
+   Who did what, so someone coming back can see where to look. It is written
+   here rather than by the page: the server already knows who is asking and
+   what they changed, and a client cannot put words in someone else's mouth.
+   Repeats of the same action by the same person inside five minutes collapse,
+   so a run of moments does not bury everything else. */
+function logAdd(B, who, what) {
+  const now = Date.now(), last = B.log[B.log.length - 1];
+  if (last && last.who === who && last.what === what && now - last.at < 3e5) { last.at = now; last.n = (last.n || 1) + 1; }
+  else { B.log.push({ at: now, who, what }); if (B.log.length > LOGMAX) B.log = B.log.slice(-LOGMAX); }
+  const e = B.log[B.log.length - 1];
+  const line = `data: ${JSON.stringify({ log: 1, e })}\n\n`; for (const r of B.listeners) r.write(line);
+  if (!B.logTimer) B.logTimer = setTimeout(() => { B.logTimer = null; try { writeSafe(B.logFile, JSON.stringify(B.log)); } catch (err) { console.error(err); } }, 1500);
+}
+const SAID = { recordings: 'recorded', layers: 'added a layer', comments: 'commented', moments: 'marked a moment', folders: 'made a folder' };
+
 /* ---------- the wall: one shared bitmap behind the app, 1 bit per dot ---------- */
 const saveWall = B => { clearTimeout(B.wallTimer); B.wallTimer = null; try { writeSafe(B.wallFile, B.wall); } catch (e) { console.error(e); } };
 const dot = (B, x, y, on) => { if (x < 0 || y < 0 || x >= WW || y >= WH) return; const i = y * WW + x, m = 1 << (i & 7); if (on) B.wall[i >> 3] |= m; else B.wall[i >> 3] &= ~m; };
@@ -120,6 +138,7 @@ async function handle(req, res) {
     if (!name) return send(res, 400, { error: 'Enter a name.' });
     const id = 'u' + crypto.createHash('sha256').update(name.toLowerCase()).digest('hex').slice(0, 16), exp = now + 180 * 864e5;
     if (B.users[id] !== name) { B.users[id] = name; writeSafe(B.usersFile, JSON.stringify(B.users)); }
+    logAdd(B, id, 'signed in');
     const https = req.headers['x-forwarded-proto'] === 'https' || req.socket.encrypted;
     const v = `${B.slug}.${id}.${exp}`;
     return send(res, 200, { ok: true }, undefined, { 'set-cookie': `cc=${v}.${sign(B, v)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${180 * 86400}${https ? '; Secure' : ''}` });
@@ -131,6 +150,7 @@ async function handle(req, res) {
   if (p === '/logout') return send(res, 302, '', 'text/plain', { location: '/', 'set-cookie': 'cc=; Path=/; HttpOnly; Max-Age=0' });
   if (PAGES[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/' ? {} : { 'cache-control': 'private, max-age=3600' });
   if (p === '/api/me') return send(res, 200, { id: me, users: B.users, band: B.slug, bandName: B.name });
+  if (p === '/api/log' && m === 'GET') return send(res, 200, { log: B.log });
   if (p === '/api/band' && m === 'POST') {
     const b = await json(req, 2048), name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
     if (name !== B.name) { B.name = name; writeSafe(B.nameFile, JSON.stringify({ name })); 
@@ -161,7 +181,9 @@ async function handle(req, res) {
     if (m === 'PUT' || m === 'PATCH') {
       const b = await json(req, DOC_MAX), old = read(B, c, id);
       if (m === 'PATCH' && !old) return send(res, 404, { code: 'invalid_argument', message: 'That was deleted.' });
-      const d = m === 'PATCH' ? { ...old, ...b } : b; writeSafe(file(B, c, id), JSON.stringify(d)); tell(B, c, id, d); return send(res, 200, {});
+      const d = m === 'PATCH' ? { ...old, ...b } : b; writeSafe(file(B, c, id), JSON.stringify(d)); tell(B, c, id, d);
+      if (!old && SAID[c]) logAdd(B, me, SAID[c]);   // only the first write: edits are not news
+      return send(res, 200, {});
     }
     if (m === 'DELETE') { fs.rmSync(file(B, c, id), { force: true }); tell(B, c, id, null); return send(res, 200, {}); }
   }
@@ -191,4 +213,6 @@ server.listen(PORT, () => {
   console.log(`ChipClip is running on port ${PORT}. Data is in ${DATA}`);
   for (const B of BANDS.values()) console.log(`  ${B.slug}: your site address followed by /#${B.key}`);
 });
-for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { for (const B of BANDS.values()) if (B.wallTimer) saveWall(B); process.exit(0); });
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => {
+  for (const B of BANDS.values()) { if (B.wallTimer) saveWall(B); if (B.logTimer) try { writeSafe(B.logFile, JSON.stringify(B.log)); } catch {} }
+  process.exit(0); });

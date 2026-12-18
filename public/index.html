@@ -147,6 +147,12 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #keys .w{height:86px;background:var(--w);color:#6b6a64}
 #keys .b{height:54px;background:var(--k);color:var(--g);border-color:#1b1b19;z-index:2}
 #keys .k.down{background:var(--b);color:var(--k);border-color:var(--b)}
+#adsr{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:12px}
+#adsr .ad{display:flex;flex-direction:column;gap:3px;min-width:76px;flex:1 1 76px;max-width:130px}
+#adsr .ad b{font-size:11px;letter-spacing:.14em;color:var(--on);font-weight:400}
+#adsr .ad i{font-size:10px;color:var(--g);font-style:normal}
+#adsr .ad input{width:100%;min-width:0}
+#env{width:150px;height:44px;flex:none;color:var(--b);opacity:.85}
 #synh{font-size:12px;color:var(--g);margin:9px 0 0}
 #synh b{color:var(--on);font-weight:400}
 #feed{margin:26px 0 44px;color:var(--g)}
@@ -396,7 +402,8 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">synth</button><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Synth level"></span></div><div id="keys"></div><p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">synth</button><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Synth level"></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -1568,22 +1575,43 @@ let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
     sWave=mGet('cc-wave')||'sawtooth',sOct=clamp(+mGet('cc-oct')||4,1,7),
     sLvl=(v=>isFinite(v)?clamp(v,0,1):.55)(parseFloat(mGet('cc-slvl')));
 const sVoices=new Map();
+/* ADSR. The sliders are positions, not seconds: time is exponential so the
+   short end stays usable instead of all living in the first few pixels. */
+const EXP={A:[.002,1000],D:[.005,600],R:[.01,400]};
+const eP={A:.28,D:.58,S:.8,R:.4};
+for(const k in eP){const v=parseFloat(mGet('cc-e'+k));if(isFinite(v))eP[k]=clamp(v,0,1)}
+const eT=k=>EXP[k][0]*Math.pow(EXP[k][1],eP[k]);
+const eMs=x=>x>=1?x.toFixed(2)+'s':Math.round(x*1000)+'ms';
+function envDraw(){
+  const a=eT('A'),d=eT('D'),r=eT('R'),sus=eP.S,
+        hold=.25,span=a+d+hold+r,x=t=>6+t/span*138,y=v=>40-v*34;
+  $('envp').setAttribute('points',
+    [[6,y(0)],[x(a),y(1)],[x(a+d),y(sus)],[x(a+d+hold),y(sus)],[x(span),y(0)]]
+      .map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+  for(const k of['A','D','R'])$('v'+k).textContent=eMs(eT(k));
+  $('vS').textContent=Math.round(eP.S*100)+'%'}
+for(const k in eP){const el=$('e'+k);el.value=eP[k];
+  el.oninput=()=>{eP[k]=+el.value;mStash('cc-e'+k,eP[k]);envDraw()}}
+envDraw();
 function synAC(){if(sAC)return sAC;
   sAC=new (window.AudioContext||window.webkitAudioContext)();
   sBus=sAC.createGain();sBus.gain.value=sLvl;sBus.connect(sAC.destination);
   return sAC}
 const note=i=>60+(sOct-4)*12+i;
 function noteOn(n){if(sVoices.has(n)||sVoices.size>7)return;const ac=synAC();ac.resume?.();
-  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),PK=.3;
   o.type=sWave;o.frequency.value=440*Math.pow(2,(n-69)/12);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.014);   /* no click going in */
+  const a=Math.max(.002,eT('A')),d=Math.max(.004,eT('D'));
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(PK,t+a);                 /* attack */
+  g.gain.linearRampToValueAtTime(PK*eP.S,t+a+d);          /* decay down to sustain */
   o.connect(g);g.connect(sBus);o.start();
   sVoices.set(n,{o,g});keyPaint(n,true)}
 function noteOff(n){const v=sVoices.get(n);if(!v)return;sVoices.delete(n);
-  const t=v.g.context.currentTime;
+  const t=v.g.context.currentTime,r=Math.max(.008,eT('R'));
   v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);
-  v.g.gain.linearRampToValueAtTime(0,t+.11);                              /* nor coming out */
-  try{v.o.stop(t+.16)}catch{}
+  v.g.gain.linearRampToValueAtTime(0,t+r);                /* release from wherever it had got to */
+  try{v.o.stop(t+r+.04)}catch{}
   keyPaint(n,false)}
 const allOff=()=>{for(const n of[...sVoices.keys()])noteOff(n)};
 function keyPaint(n,down){const el=$('keys').querySelector('[data-n="'+n+'"]');if(el)el.classList.toggle('down',down)}

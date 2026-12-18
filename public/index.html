@@ -1728,7 +1728,11 @@ async function layBack(){if(!canRec||!assets)return;let a=[];try{a=await store('
 async function laySave(id){const l=lays.get(id);if(!l?.draft||l.busy)return;l.busy=true;l.err=false;layList();try{if(!l.asset)l.asset=(await assets.upload(l.blob)).id;if(!lays.has(id)){assets.delete(l.asset).catch(()=>{});return}
     const{blob,url,draft,busy,err,...d}=l;await db.doc('layers/'+id).set(d);if(!lays.has(id)){db.doc('layers/'+id).delete().catch(()=>{});assets.delete(d.asset).catch(()=>{});return}lays.set(id,{...d,url});layForget(id);meter()}catch(e){console.error(e);l.busy=false;l.err=true;toast('Layer not saved yet. It’s kept on this device.')}layList()}
 async function layDrop(id){const l=lays.get(id);layOff(id);lAB.delete(id);const lf=lFx.get(id);if(lf){lf.kill();lFx.delete(id)}const lg=lGain.get(id);if(lg){try{lg.disconnect()}catch{}lGain.delete(id)}lays.delete(id);layForget(id);layList();if(l.draft){URL.revokeObjectURL(l.url);if(l.asset&&!l.busy)assets.delete(l.asset).catch(()=>{});return}save('layers/'+id,d=>d.delete()).catch(()=>{});try{await assets.delete(l.asset)}catch{}meter()}
-const layPatch=(id,o)=>{const l=lays.get(id);if(!l)return;Object.assign(l.draft?l:(lays.set(id,{...l,...o}),lays.get(id)),o);layList();if(l.draft)layKeep(id,l);else save('layers/'+id,d=>d.update(o)).catch(()=>{})};
+/* Every layer change comes through here, so the audio graph is re-applied here
+   too. It used to repaint the list and save, and leave the sound as it was --
+   so switching an effect off only took hold once something else happened to
+   call mixed(), like nudging the pan. */
+const layPatch=(id,o)=>{const l=lays.get(id);if(!l)return;Object.assign(l.draft?l:(lays.set(id,{...l,...o}),lays.get(id)),o);mixed();layList();if(l.draft)layKeep(id,l);else save('layers/'+id,d=>d.update(o)).catch(()=>{})};
 /* The mixer lane for one layer. Same `lays` entry the list row reads, same
    layPatch on the way out -- two views of one value, never two values. */
 const lMix=new Map();

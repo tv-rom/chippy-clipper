@@ -1691,7 +1691,26 @@ for(const b of $('modes').children)b.onclick=()=>{const m=b.dataset.m==='mono';
 synUi();
 /* the stream the recorder listens to when you press "record synth" */
 async function synStream(){
+  /* A microphone open anywhere puts a Bluetooth headset into call mode, and once
+     it is there everything the machine plays or renders comes back at telephone
+     quality -- which is why a synth take could sound like it went through the
+     headset mic even with "mic too" off. So when we don't want the mic: let go of
+     any stream still holding it, hand the audio session back to playback, and if
+     the synth's own context already came up on the call-mode route, throw it away
+     and build a clean one. */
+  const wantMic=$('synmicc').checked;
+  if(!wantMic){
+    const had=micOff();
+    sess('playback');
+    if(sAC&&sAC.sampleRate<32000){
+      try{await sAC.close()}catch{}
+      sAC=null;sBus=null;sVoices.clear();monoV=null;held.length=0;
+      await new Promise(r=>setTimeout(r,150));
+    }
+    if(had)await new Promise(r=>setTimeout(r,150));
+  }
   const ac=synAC();await ac.resume?.();
+  if(ac.sampleRate<32000)toast('Audio is stuck in call mode at '+ac.sampleRate+' Hz. Disconnect and reconnect your headphones.');
   const dest=ac.createMediaStreamDestination();sBus.connect(dest);
   /* A stream carrying nothing but silence can leave the recorder waiting for its
      first frame, which would mean the take only begins when you play a note. A

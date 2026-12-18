@@ -376,7 +376,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
 <section class="pane box" id="amb" hidden><canvas id="ac" aria-hidden="true"></canvas></section></main>
-<section id="feed" hidden><h2>lately</h2><ol id="fdl"></ol><form id="sayf"><input id="sayi" maxlength="200" autocomplete="off" placeholder="say something" aria-label="Say something to the band"><button id="sayb">send</button></form></section>
+<section id="feed"><h2>lately</h2><ol id="fdl"></ol><form id="sayf"><input id="sayi" maxlength="200" autocomplete="off" placeholder="say something" aria-label="Say something to the band"><button id="sayb">send</button></form></section>
 
 </div>
 <div id="tip" hidden><b></b><span></span><p></p></div>
@@ -534,18 +534,26 @@ function feedDraw(){const l=feedLog.slice(-40);let miss=false;
     t.title=new Date(e.at).toLocaleString();
     li.append(b,sp,t);return li}));
   if(miss)feedNames()}
-(async()=>{try{const api=await window.claude?.use('feed');if(!api)return;
-  feedNames();feedLog=await api.list();feedDraw();
-  /* the server collapses repeats by rewriting the last entry, so match it the
-     same way it does -- on who and what inside the window, not on the clock */
-  api.on(e=>{const last=feedLog[feedLog.length-1];
+/* Read and post straight from the api. The bridge script is cached separately
+   from this page, so anything that depends on it can quietly fail to appear --
+   it has happened twice. Live updates ride on the bridge; everything else does
+   not need it. */
+feedNames();
+fetch('/api/log').then(r=>r.json()).then(d=>{feedLog=d.log||[];feedDraw()}).catch(()=>feedDraw());
+$('sayf').onsubmit=async ev=>{ev.preventDefault();
+  const t=$('sayi').value.replace(/\s+/g,' ').trim();if(!t)return;
+  $('sayi').value='';
+  try{const r=await fetch('/api/say',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t})});
+    if(!r.ok)throw 0;
+    /* if live updates are not running, show it immediately anyway */
+    setTimeout(()=>fetch('/api/log').then(x=>x.json()).then(d=>{feedLog=d.log||[];feedDraw()}).catch(()=>{}),250);
+  }catch{$('sayi').value=t}};
+setInterval(()=>{if(feedLog.length)feedDraw()},60000);
+(async()=>{try{const api=await window.claude?.use('feed');
+  api?.on(e=>{const last=feedLog[feedLog.length-1];
     if(!e.s&&last&&!last.s&&last.who===e.who&&last.what===e.what&&e.at-last.at<3e5)feedLog[feedLog.length-1]=e;
-    else feedLog.push(e);feedDraw()});
-  $('sayf').onsubmit=async ev=>{ev.preventDefault();
-    const t=$('sayi').value.replace(/\s+/g,' ').trim();if(!t)return;
-    $('sayi').value='';try{await api.say(t)}catch{$('sayi').value=t}};
-  setInterval(()=>{if(feedLog.length)feedDraw()},60000);
-}catch{}})();
+    else if(!feedLog.some(x=>x.at===e.at&&x.who===e.who&&x.what===e.what))feedLog.push(e);
+    feedDraw()})}catch{}})();
 const BUFMAX=420;
 /* A memo is short enough to be held whole and played off one clock, which is
    what makes layering exact; a session is the long one you listen to and clip

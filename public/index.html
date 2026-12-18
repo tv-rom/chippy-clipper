@@ -1611,6 +1611,15 @@ function synAC(){if(sAC)return sAC;
   sAC=new (window.AudioContext||window.webkitAudioContext)();
   sBus=sAC.createGain();sBus.gain.value=sLvl;sBus.connect(sAC.destination);
   return sAC}
+/* layers get named after what made them: "Synth layer", "Alex layer",
+   numbered only once a second one of the same kind exists */
+function layName(synth){
+  const who=(feedWho&&feedWho[me])||names[me]||'',
+        base=synth?'Synth':(who||'New'),want=base+' layer',
+        used=new Set(layIn().map(([,y])=>String(y.name||'').trim().toLowerCase()));
+  if(!used.has(want.toLowerCase()))return want;
+  for(let i=2;i<200;i++){const n=want+' '+i;if(!used.has(n.toLowerCase()))return n}
+  return want}
 const note=i=>60+(sOct-4)*12+i;
 const hz=n=>440*Math.pow(2,(n-69)/12);
 let monoV=null;const held=[];          /* mono keeps a stack, so letting go of the
@@ -1704,7 +1713,7 @@ async function layRecord(synth){if(syncing)return;$('sy').hidden=true;if(lrec||m
     const m=R.marks.sort((a,b)=>a-b)[R.marks.length>>1],id=uid();$('lc').textContent='...';
     try{const k=await cook(new File(bits,'layer',{type:mr.mimeType.split(';')[0]}));const ref=(AB&&abFor===R.rec?bufLoud(AB)*LAYDUCK:0)||LAYREF;
       const vol=k.loud>0?clamp(+(ref/k.loud).toFixed(2),.2,2):1;
-      lays.set(id,{rec:R.rec,start:+(m-sys).toFixed(3),shift:lag(),vol,dur:k.dur,pk:k.pk,name:'Layer '+(layIn().length+1),by:me,at:Date.now(),blob:k.blob,url:URL.createObjectURL(k.blob),draft:true});here.add(id);await layKeep(id,lays.get(id));laySave(id);if(cur===R.rec){layOn(id).then(()=>snapLay(id,null,true));clip=null;seek(R.from,false)}}catch(e){console.error(e);toast('Layer didn’t record. Try again.')}lrec=null;layUi();layList()};
+      lays.set(id,{rec:R.rec,start:+(m-sys).toFixed(3),shift:lag(),vol,dur:k.dur,pk:k.pk,name:layName(synth),by:me,at:Date.now(),blob:k.blob,url:URL.createObjectURL(k.blob),draft:true});here.add(id);await layKeep(id,lays.get(id));laySave(id);if(cur===R.rec){layOn(id).then(()=>snapLay(id,null,true));clip=null;seek(R.from,false)}}catch(e){console.error(e);toast('Layer didn’t record. Try again.')}lrec=null;layUi();layList()};
   st.getAudioTracks()[0].onended=()=>layStop();clip=null;pending=null;
   /* don't hang on onstart: if it is slow to arrive the take still begins on time */
   await new Promise(ok=>{let done=false;const go=()=>{if(done)return;done=true;R.t0=performance.now();ok()};

@@ -42,10 +42,12 @@ function addBand(slug, key, dir) {
   for (const d of [AUDIO, ...COLS.map(c => path.join(DB, c))]) fs.mkdirSync(d, { recursive: true });
   const usersFile = path.join(dir, 'users.json');
   let users = {}; try { users = JSON.parse(fs.readFileSync(usersFile, 'utf8')); } catch {}
+  const nameFile = path.join(dir, 'band.json');
+  let name = ''; try { name = String(JSON.parse(fs.readFileSync(nameFile, 'utf8')).name || ''); } catch {}
   const wallFile = path.join(dir, 'wall.bin');
   let wall = Buffer.alloc(WW * WH / 8); try { const b = fs.readFileSync(wallFile); if (b.length === wall.length) wall = b; } catch {}
   // the band key is part of this, so changing it signs that band out and no other
-  const B = { slug, key, dir, DB, AUDIO, usersFile, users, wallFile, wall, wallTimer: null, listeners: new Set(),
+  const B = { slug, key, dir, DB, AUDIO, usersFile, users, nameFile, name, wallFile, wall, wallTimer: null, listeners: new Set(),
               KEY: crypto.createHash('sha256').update(SECRET + key).digest() };
   BANDS.set(slug, B); return B;
 }
@@ -128,7 +130,13 @@ async function handle(req, res) {
   const { B, id: me } = sess;
   if (p === '/logout') return send(res, 302, '', 'text/plain', { location: '/', 'set-cookie': 'cc=; Path=/; HttpOnly; Max-Age=0' });
   if (PAGES[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/' ? {} : { 'cache-control': 'private, max-age=3600' });
-  if (p === '/api/me') return send(res, 200, { id: me, users: B.users, band: B.slug });
+  if (p === '/api/me') return send(res, 200, { id: me, users: B.users, band: B.slug, bandName: B.name });
+  if (p === '/api/band' && m === 'POST') {
+    const b = await json(req, 2048), name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    if (name !== B.name) { B.name = name; writeSafe(B.nameFile, JSON.stringify({ name })); 
+      const line = `data: ${JSON.stringify({ band: 1, name })}\n\n`; for (const r of B.listeners) r.write(line); }
+    return send(res, 200, { name });
+  }
 
   if (p === '/api/events') {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' }); res.write('retry: 2000\n\n');

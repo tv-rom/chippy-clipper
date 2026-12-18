@@ -126,6 +126,29 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #ht:hover::before,#ht.on::before{background:var(--b)}#ht.on{cursor:grabbing}
 @media(pointer:coarse){#hs,#hook{height:20px}#ht{left:-28px;top:-8px;width:56px;height:50px}#ht::before{top:8px;width:16px;height:20px;margin-left:-8px}}
 #rp,#left{border-color:var(--b)}#rr{display:flex;align-items:center;gap:14px}#rd{width:12px;height:12px;border-radius:50%;background:#ff5a5a;flex:none;animation:rb 1.2s steps(2,jump-none) infinite}@keyframes rb{to{opacity:.25}}#rt{font-size:26px;color:var(--b);min-width:4ch}#rl{position:static;flex:1;width:auto;height:34px}#rn,#an2{font-size:13px;color:var(--g);margin-top:8px}
+#syn{margin:10px 0 14px}
+#synb{margin-top:10px}
+#synt[aria-expanded="true"]{color:var(--b)}
+#synfoot{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+#synmic{font-size:12px;color:var(--g);display:flex;align-items:center;gap:6px}
+#synbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}
+#synbar .wvs{display:inline-flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden;flex:none}
+#synbar .wv{border:0!important;border-radius:0!important;background:transparent;color:var(--g);
+  font-size:11px;letter-spacing:.08em;padding:5px 10px!important;min-width:0!important}
+#synbar .wv+.wv{border-left:1px solid var(--ln)!important}
+#synbar .wv.on{background:var(--b);color:var(--k)}
+#synbar .vo{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g);flex:1;min-width:140px}
+#synbar .vo input{flex:1;min-width:0}
+#octn{min-width:2ch;text-align:center;color:var(--on)}
+#keys{position:relative;height:86px;user-select:none;touch-action:none}
+#keys .k{position:absolute;top:0;border:1px solid var(--ln);border-radius:0 0 3px 3px;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;
+  font-size:10px;letter-spacing:.04em;cursor:pointer}
+#keys .w{height:86px;background:var(--w);color:#6b6a64}
+#keys .b{height:54px;background:var(--k);color:var(--g);border-color:#1b1b19;z-index:2}
+#keys .k.down{background:var(--b);color:var(--k);border-color:var(--b)}
+#synh{font-size:12px;color:var(--g);margin:9px 0 0}
+#synh b{color:var(--on);font-weight:400}
 #feed{margin:26px 0 44px;color:var(--g)}
 #feed h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);opacity:.7;margin:0 0 8px}
 #fdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
@@ -373,7 +396,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">synth</button><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Synth level"></span></div><div id="keys"></div><p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -1534,12 +1557,83 @@ async function levelCheck(){
   const off=vuRun(st,$('vu'),0);
   const done=()=>{off();st.getTracks().forEach(t=>t.stop());micOff();vuStop=null;$('vuw').hidden=true;$('vuk').textContent='check'};
   vuStop=done;setTimeout(()=>{if(vuStop===done)done()},15000)}
-async function layRecord(){if(syncing)return;$('sy').hidden=true;if(lrec||mic)return;if(!assets)return toast('No edit access.');if(rec()?.status!=='ready')return toast('Upload in progress.');unlock();hush();if(playing)stop();let st;try{st=await openMic()}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
+
+/* ---------- keyboard synth ----------
+   Runs in its own AudioContext so it can be heard over the practice track
+   playing through the main one, and so the recorder can take its output as a
+   stream without reaching into the playback graph. */
+const SMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15,';':16};
+const BLACK=new Set([1,3,6,8,10,13,15]);
+let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
+    sWave=mGet('cc-wave')||'sawtooth',sOct=clamp(+mGet('cc-oct')||4,1,7),
+    sLvl=(v=>isFinite(v)?clamp(v,0,1):.55)(parseFloat(mGet('cc-slvl')));
+const sVoices=new Map();
+function synAC(){if(sAC)return sAC;
+  sAC=new (window.AudioContext||window.webkitAudioContext)();
+  sBus=sAC.createGain();sBus.gain.value=sLvl;sBus.connect(sAC.destination);
+  return sAC}
+const note=i=>60+(sOct-4)*12+i;
+function noteOn(n){if(sVoices.has(n)||sVoices.size>7)return;const ac=synAC();ac.resume?.();
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type=sWave;o.frequency.value=440*Math.pow(2,(n-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.014);   /* no click going in */
+  o.connect(g);g.connect(sBus);o.start();
+  sVoices.set(n,{o,g});keyPaint(n,true)}
+function noteOff(n){const v=sVoices.get(n);if(!v)return;sVoices.delete(n);
+  const t=v.g.context.currentTime;
+  v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);
+  v.g.gain.linearRampToValueAtTime(0,t+.11);                              /* nor coming out */
+  try{v.o.stop(t+.16)}catch{}
+  keyPaint(n,false)}
+const allOff=()=>{for(const n of[...sVoices.keys()])noteOff(n)};
+function keyPaint(n,down){const el=$('keys').querySelector('[data-n="'+n+'"]');if(el)el.classList.toggle('down',down)}
+function keysDraw(){
+  const box=$('keys'),white=[...Array(17).keys()].filter(i=>!BLACK.has(i)),W=100/white.length;
+  const lab=Object.fromEntries(Object.entries(SMAP).map(([k,v])=>[v,k===';'?';':k.toUpperCase()]));
+  box.replaceChildren();let w=0;
+  for(let i=0;i<17;i++){const el=document.createElement('div'),black=BLACK.has(i),n=note(i);
+    el.className='k '+(black?'b':'w');el.dataset.n=n;el.textContent=lab[i]||'';
+    if(black){el.style.left='calc('+(w*W)+'% - (('+W+'% ) * .3))';el.style.width='calc('+W+'% * .6)'}
+    else{el.style.left=(w*W)+'%';el.style.width=W+'%';w++}
+    el.onpointerdown=ev=>{ev.preventDefault();noteOn(n)};
+    el.onpointerup=el.onpointercancel=el.onpointerleave=()=>noteOff(n);
+    box.append(el)}}
+function synUi(){
+  $('synb').hidden=!sOpen;$('synt').setAttribute('aria-expanded',sOpen);
+  for(const b of $('synbar').querySelectorAll('.wv'))b.classList.toggle('on',b.dataset.w===sWave);
+  $('octn').textContent=sOct;$('synv').value=sLvl;
+  if(sOpen&&!$('keys').children.length)keysDraw()}
+const typing=e=>{const t=e.target;return!!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)};
+const synLive=()=>sOpen&&!$('lbox').hidden;
+function octBy(d){sOct=clamp(sOct+d,1,7);mStash('cc-oct',sOct);allOff();keysDraw();$('octn').textContent=sOct}
+addEventListener('keydown',e=>{if(!synLive()||typing(e)||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  const k=e.key.toLowerCase();
+  if(k==='z'||k==='x'){e.preventDefault();return octBy(k==='x'?1:-1)}
+  if(!(k in SMAP))return;e.preventDefault();noteOn(note(SMAP[k]))});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in SMAP)noteOff(note(SMAP[k]))});
+addEventListener('blur',allOff);
+$('synt').onclick=()=>{sOpen=!sOpen;mStash('cc-syn',sOpen?'1':'0');if(!sOpen)allOff();synUi()};
+$('synv').oninput=()=>{sLvl=+$('synv').value;mStash('cc-slvl',sLvl);if(sBus)sBus.gain.setTargetAtTime(sLvl,sAC.currentTime,.02)};
+$('octd').onclick=()=>octBy(-1);$('octu').onclick=()=>octBy(1);
+for(const b of $('synbar').querySelectorAll('.wv'))b.onclick=()=>{sWave=b.dataset.w;mStash('cc-wave',sWave);
+  for(const v of sVoices.values())v.o.type=sWave;synUi()};
+synUi();
+/* the stream the recorder listens to when you press "record synth" */
+async function synStream(){
+  const ac=synAC();await ac.resume?.();
+  const dest=ac.createMediaStreamDestination();sBus.connect(dest);
+  let micSt=null;
+  if($('synmicc').checked){micSt=await openMic();
+    try{ac.createMediaStreamSource(micSt).connect(dest)}catch{}}
+  return{st:dest.stream,synth:true,micSt,close(){try{sBus.disconnect(dest)}catch{}}}}
+async function layRecord(synth){if(syncing)return;$('sy').hidden=true;if(lrec||mic)return;if(!assets)return toast('No edit access.');if(rec()?.status!=='ready')return toast('Upload in progress.');unlock();hush();if(playing)stop();
+  let src;try{src=synth?await synStream():{st:await openMic()}}catch(e){return toast(e?.name==='NotAllowedError'?'Microphone is blocked. Allow it in your browser settings.':'No microphone found.')}
+  const st=src.st;
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000}),bits=[],s=sel&&selFresh?sel:null,from=Math.max(0,(s?s.start:T>=dur()-1?0:T)-2),R=lrec={mr,st,rec:cur,from,to:s?s.end+.5:dur(),t0:0,marks:[],drop:false};
-  const sys=sysLat(st);
+  const sys=src.synth&&!src.micSt?0:sysLat(st);   /* nothing acoustic in the loop, so no round trip to take off */
   R.vu=vuRun(st,$('lvm'),0);
   mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
-  mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();st.getTracks().forEach(t=>t.stop());micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
+  mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();allOff();src.close?.();st.getTracks().forEach(t=>t.stop());micOff();micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
     const m=R.marks.sort((a,b)=>a-b)[R.marks.length>>1],id=uid();$('lc').textContent='...';
     try{const k=await cook(new File(bits,'layer',{type:mr.mimeType.split(';')[0]}));const ref=(AB&&abFor===R.rec?bufLoud(AB)*LAYDUCK:0)||LAYREF;
       const vol=k.loud>0?clamp(+(ref/k.loud).toFixed(2),.2,2):1;
@@ -1622,7 +1716,7 @@ function layList(){const l=layIn(),ul=$('ll'),ids=new Set(l.map(x=>x[0]));for(co
     R.av.textContent=(R.adv?'hide':'timing')+(memo&&layHasFx(y)?' *':'')});
   $('yh').textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';mixList();canLay=!!l.length||!!(assets&&canRec);paintTabs();dirty=true;layPaint()}
 let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
-$('lr').onclick=layRecord;$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
+$('lr').onclick=()=>layRecord(false);$('srec').onclick=()=>layRecord(true);$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */
 function mark(){if(!canWrite)return;if(pending==null){pending=T;unlock();if(!playing)seek(T,true);paint()}else{const a=Math.min(pending,T),b=Math.max(pending,T);pending=null;setSel(a,b)}}

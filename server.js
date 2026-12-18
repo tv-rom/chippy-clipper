@@ -97,16 +97,20 @@ function usage(B) {
    what they changed, and a client cannot put words in someone else's mouth.
    Repeats of the same action by the same person inside five minutes collapse,
    so a run of moments does not bury everything else. */
-function logAdd(B, who, what, said) {
+function logAdd(B, who, what, said, ref) {
   const now = Date.now(), last = B.log[B.log.length - 1];
-  // things people type are never folded together; the same action twice is
-  if (!said && last && !last.s && last.who === who && last.what === what && now - last.at < 3e5) { last.at = now; last.n = (last.n || 1) + 1; }
-  else { B.log.push(said ? { at: now, who, what, s: 1 } : { at: now, who, what }); if (B.log.length > LOGMAX) B.log = B.log.slice(-LOGMAX); }
+  // Typed messages never fold. Nor does anything the page will name, since two
+  // layers folded into one line would lose both names. Unnamed repeats do.
+  const foldable = !said && (!ref || FOLD[ref.c]);
+  if (foldable && last && !last.s && last.who === who && last.what === what && last.rec === (ref && ref.rec)
+      && now - last.at < 3e5) { last.at = now; last.n = (last.n || 1) + 1; }
+  else { B.log.push(said ? { at: now, who, what, s: 1 } : { at: now, who, what, ...(ref || {}) }); if (B.log.length > LOGMAX) B.log = B.log.slice(-LOGMAX); }
   const e = B.log[B.log.length - 1];
   const line = `data: ${JSON.stringify({ log: 1, e })}\n\n`; for (const r of B.listeners) r.write(line);
   if (!B.logTimer) B.logTimer = setTimeout(() => { B.logTimer = null; try { writeSafe(B.logFile, JSON.stringify(B.log)); } catch (err) { console.error(err); } }, 1500);
 }
 const SAID = { recordings: 'recorded', layers: 'added a layer', comments: 'commented', moments: 'marked a moment', folders: 'made a folder' };
+const FOLD = { moments: 1, comments: 1 };   // these have no name of their own to show
 
 /* ---------- the wall: one shared bitmap behind the app, 1 bit per dot ---------- */
 const saveWall = B => { clearTimeout(B.wallTimer); B.wallTimer = null; try { writeSafe(B.wallFile, B.wall); } catch (e) { console.error(e); } };
@@ -188,7 +192,9 @@ async function handle(req, res) {
       const b = await json(req, DOC_MAX), old = read(B, c, id);
       if (m === 'PATCH' && !old) return send(res, 404, { code: 'invalid_argument', message: 'That was deleted.' });
       const d = m === 'PATCH' ? { ...old, ...b } : b; writeSafe(file(B, c, id), JSON.stringify(d)); tell(B, c, id, d);
-      if (!old && SAID[c]) logAdd(B, me, SAID[c]);   // only the first write: edits are not news
+      // the page turns these ids into current names, so a later rename shows through
+      if (!old && SAID[c]) logAdd(B, me, SAID[c], false,
+        { c, id, rec: c === 'recordings' ? id : (typeof d.rec === 'string' ? d.rec : undefined) });
       return send(res, 200, {});
     }
     if (m === 'DELETE') { fs.rmSync(file(B, c, id), { force: true }); tell(B, c, id, null); return send(res, 200, {}); }

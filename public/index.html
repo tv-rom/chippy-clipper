@@ -517,6 +517,17 @@ function ago(ms){const s=Math.max(0,(Date.now()-ms)/1000);
   for(let i=1;i<AGO.length;i++)if(s<AGO[i][0])return Math.round(s/AGO[i-1][0])+AGO[i][1];
   return Math.round(s/86400)+'d'}
 let feedLog=[],feedWho={},feedAsking=false;
+/* Names are looked up when the line is drawn rather than stored with it, so a
+   layer or recording renamed later reads correctly in everything already logged. */
+const feedTrack=r=>{const x=r&&recs.get(r);return x?(x.title||kindOf(x)):''};
+function feedSays(e){
+  const t=feedTrack(e.rec);
+  if(e.c==='layers'){const y=lays.get(e.id),n=y&&y.name;
+    return'added '+(n||'a layer')+(t?' to '+t:'')}
+  if(e.c==='recordings')return'recorded'+(t?' '+t:'');
+  if(e.c==='comments')return'commented'+(t?' on '+t:'');
+  if(e.c==='moments')return'marked a moment'+(t?' in '+t:'');
+  return e.what}
 /* the roster from the server, not the names gathered off documents: someone can
    sign in before they have touched anything, and still belongs in the list */
 function feedNames(force){if(feedAsking)return;feedAsking=true;
@@ -528,7 +539,7 @@ function feedDraw(){const l=feedLog.slice(-40);let miss=false;
       b=document.createElement('b'),sp=document.createElement('span'),t=document.createElement('time');
     if(!feedWho[e.who]&&!names[e.who])miss=true;
     b.textContent=feedWho[e.who]||names[e.who]||'someone';
-    sp.textContent=e.what+(e.n>1?' \u00d7'+e.n:'');
+    sp.textContent=(e.s?e.what:feedSays(e))+(e.n>1?' \u00d7'+e.n:'');
     li.className=e.s?'said':'did';
     t.textContent=ago(e.at);t.dateTime=new Date(e.at).toISOString();
     t.title=new Date(e.at).toLocaleString();
@@ -1096,6 +1107,7 @@ const rank=x=>Number.isFinite(x.pos)?x.pos:-num(x.at),order=()=>[...recs].sort((
 const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
+  feedDraw();   /* names in the log come from these maps, so redraw when they move */
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
   $('wait').hidden=true;$('empty').hidden=recs.size>0;$('app').hidden=!recs.size;$('tp').hidden=!cur;$('rm').hidden=!cur||!assets;$('up').hidden=!recs.size||!assets;$('rec').hidden=!assets||!canRec||!!mic||!!arming;$('drop').disabled=!assets;$('emptytext').hidden=!(assets===null&&askedA);$('emptytext').textContent='Nothing here yet.';mUi();$('drop').hidden=assets===null&&askedA;
   recList();paintTabs();

@@ -153,10 +153,14 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #engs .eg+.eg{border-left:1px solid var(--ln)!important}
 #pickw{font-size:12px;color:var(--g)}
 #pickw select{max-width:210px}
-#keys.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:auto;position:static}
-#keys.pads .k{position:static;height:58px;border-radius:3px;background:var(--lo);color:var(--k);
-  flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;
+/* the narrow third column is the gap between the hands */
+#keys.pads{display:grid;grid-template-columns:1fr 1fr 20px 1fr 1fr 1fr;gap:6px;height:auto;position:static}
+#keys.pads .k{position:static;height:76px;border-radius:3px;background:var(--lo);color:var(--k);
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 5px;
   text-align:center;font-size:11px;line-height:1.15;overflow:hidden}
+#keys.pads .k input{width:100%;margin:3px 0 0;height:3px;flex:none}
+@media(max-width:700px){#keys.pads{grid-template-columns:1fr 1fr 8px 1fr 1fr 1fr;gap:4px}
+  #keys.pads .k{height:70px;font-size:10px;padding:4px 3px}}
 #keys.pads .k b{font-weight:400;opacity:.55;font-size:10px;letter-spacing:.1em}
 #keys.pads .k i{font-style:normal;font-size:9px;opacity:.5;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #keys.pads .k.none{background:none;border-style:dashed;color:var(--g);opacity:.45;cursor:default}
@@ -1602,18 +1606,26 @@ const SMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:1
 const BLACK=new Set([1,3,6,8,10,13,15]);
 /* Nine pads, always the same nine in the same places, so muscle memory carries
    from one machine to the next. Each kit's own sample names get matched onto
-   these roles; anything a kit doesn't have is left dark. The keys sit in a 3x3
-   block on the keyboard that mirrors the grid on screen. */
+   these roles; anything a kit doesn't have is left dark.
+
+   The layout is split between the hands the way a kit is. Left hand holds kick
+   and snare on the home row; right hand holds the hats and ride, because a
+   steady hat is the fastest thing you play and the index finger is the fastest
+   finger. Toms run high-to-low left-to-right across the top, as they do on a
+   real kit, so fills fall across both hands. The grid on screen sits where the
+   keys sit on the keyboard: W E over S D, I O P over J K L.
+
+   Array order is match priority; c/r is only where the pad is drawn. */
 const PADROLES=[
- {k:'q',lab:'hat',     pats:[/clos|(^|[^o])hh|\bch\b/i, /hi-?hat|hat/i]},
- {k:'w',lab:'open hat',pats:[/open|\boh/i, /hi-?hat|hat/i]},
- {k:'e',lab:'ride',    pats:[/ride/i, /crash|cymb/i]},
- {k:'a',lab:'kick',    pats:[/kick|bass.?drum|\bbd\b/i]},
- {k:'s',lab:'snare',   pats:[/snare|\bsd\b/i]},
- {k:'d',lab:'clap',    pats:[/clap|\bcp\b/i, /rim|stick|clave/i]},
- {k:'z',lab:'tom lo',  pats:[/(lo|low|3).*tom|tom.*(lo|low|3)/i, /conga.*(lo|low)/i, /tom|conga/i]},
- {k:'x',lab:'tom mid', pats:[/(mid|med|2).*tom|tom.*(mid|med|2)/i, /conga.*(mid|med)/i, /tom|conga/i]},
- {k:'c',lab:'tom hi',  pats:[/(hi|high|1).*tom|tom.*(hi|high|1)/i, /conga.*(hi|high)/i, /tom|conga/i]},
+ {k:'j',lab:'hat',     c:4,r:2, pats:[/clos|(^|[^o])hh|\bch\b/i, /hi-?hat|hat/i]},
+ {k:'k',lab:'open hat',c:5,r:2, pats:[/open|\boh/i, /hi-?hat|hat/i]},
+ {k:'l',lab:'ride',    c:6,r:2, pats:[/ride/i, /crash|cymb/i]},
+ {k:'s',lab:'kick',    c:1,r:2, pats:[/kick|bass.?drum|\bbd\b/i]},
+ {k:'d',lab:'snare',   c:2,r:2, pats:[/snare|\bsd\b/i]},
+ {k:'o',lab:'clap',    c:5,r:1, pats:[/clap|\bcp\b/i, /rim|stick|clave/i]},
+ {k:'i',lab:'tom lo',  c:4,r:1, pats:[/(lo|low|3).*tom|tom.*(lo|low|3)/i, /conga.*(lo|low)/i, /tom|conga/i]},
+ {k:'e',lab:'tom mid', c:2,r:1, pats:[/(mid|med|2).*tom|tom.*(mid|med|2)/i, /conga.*(mid|med)/i, /tom|conga/i]},
+ {k:'w',lab:'tom hi',  c:1,r:1, pats:[/(hi|high|1).*tom|tom.*(hi|high|1)/i, /conga.*(hi|high)/i, /tom|conga/i]},
 ];
 const PADKEYS=PADROLES.map(r=>r.k);
 function padMap(all){
@@ -1624,7 +1636,21 @@ function padMap(all){
       if(hit){used.add(hit);return hit}
     }
     return null};
-  return PADROLES.map(r=>({key:r.k,lab:r.lab,name:pick(r)}))}
+  return PADROLES.map(r=>({key:r.k,lab:r.lab,c:r.c,r:r.r,name:pick(r)}))}
+/* Each pad keeps its own level, per machine, so a balance you set on the 808
+   is still there when you come back to it. Kits differ wildly in how hot their
+   samples are, so this is per kit rather than per role. */
+let padVols={};try{padVols=JSON.parse(mGet('cc-padvol')||'{}')||{}}catch{}
+const padKey=role=>pickName()+'|'+role;
+const padVol=role=>{const v=padVols[padKey(role)];return v==null?1:clamp(+v,0,1.5)};
+const padSet=(role,v)=>{padVols[padKey(role)]=clamp(v,0,1.5);mStash('cc-padvol',JSON.stringify(padVols))};
+let padG=new Map(),padGBus=null;
+function padGain(role){
+  if(padGBus!==sBus){padG=new Map();padGBus=sBus}   /* the bus is rebuilt when the context is */
+  let g=padG.get(role);
+  if(!g){g=sAC.createGain();g.connect(sBus);padG.set(role,g)}
+  g.gain.value=padVol(role);                        /* read at the hit, so the fader is always live */
+  return g}
 let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
     eng=(['synth','samples','drums'].includes(mGet('cc-eng'))?mGet('cc-eng'):'synth'),
     SM=null,          /* the smplr module, loaded the first time it is needed */
@@ -1732,7 +1758,7 @@ function noteOn(n){const ac=synAC();ac.resume?.();const t=ac.currentTime;
   if(eng!=='synth'){
     if(!inst)return;
     if(eng==='drums'){const p=pads[n];if(!p||!p.name)return;
-      inst.start({note:p.name});keyPaint(n,true);
+      inst.start({note:p.name,destination:padGain(p.lab)});keyPaint(n,true);
       setTimeout(()=>keyPaint(n,false),120);return}
     if(handles.has(n))return;
     try{handles.set(n,inst.start({note:n,velocity:92}))}catch{}
@@ -1765,8 +1791,17 @@ function keysDraw(){
     box.className='pads';box.replaceChildren();
     pads.forEach((p,i)=>{const el=document.createElement('div');
       el.className='k'+(p.name?'':' none');el.dataset.n=i;
+      el.style.gridColumn=p.c;el.style.gridRow=p.r;
       el.innerHTML='<b>'+p.key.toUpperCase()+'</b> '+p.lab+(p.name?'<i>'+p.name+'</i>':'');
-      if(p.name)el.onpointerdown=ev=>{ev.preventDefault();noteOn(i)};
+      if(p.name){
+        el.onpointerdown=ev=>{ev.preventDefault();noteOn(i)};
+        const sl=document.createElement('input');
+        sl.type='range';sl.min=0;sl.max=1.5;sl.step=.02;sl.value=padVol(p.lab);
+        sl.setAttribute('aria-label',p.lab+' level');
+        sl.title=p.lab+' level';
+        sl.onpointerdown=ev=>ev.stopPropagation();   /* dragging the fader is not a hit */
+        sl.oninput=()=>padSet(p.lab,+sl.value);
+        el.append(sl)}
       box.append(el)});
     if(!pads.length){box.className='';
       box.textContent=inst?'This kit has no pads.':'Pick a machine above to load it.'}
@@ -1789,7 +1824,7 @@ function engUi(){
   $('pickw').hidden=synthOnly;
   $('srec').textContent='record '+({synth:'synth',samples:'sample',drums:'drums'}[eng]);
   $('synh').innerHTML = eng==='drums'
-    ? 'Tap the pads, or press the key on each one \u2014 Q W E / A S D / Z X C.'
+    ? 'Tap the pads, or press the key on each one. Left hand takes kick and snare, right hand the hats and ride. Each pad has its own level.'
     : 'Play with the keyboard. <b>A</b>\u2013<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave.'
       + (synthOnly?' Glide slides between notes in mono.':'');
   const list=eng==='drums'?dmNames:sfNames;

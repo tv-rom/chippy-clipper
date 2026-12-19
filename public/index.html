@@ -142,7 +142,20 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #synbar .wv{border:0!important;border-radius:0!important;background:transparent;color:var(--g);
   font-size:11px;letter-spacing:.08em;padding:5px 10px!important;min-width:0!important}
 #synbar .wv+.wv{border-left:1px solid var(--ln)!important}
-#synbar .wv.on,#synbar .md.on{background:var(--b);color:var(--k)}
+#synbar .wv.on,#synbar .md.on,#engs .eg.on{background:var(--b);color:var(--k)}
+#engrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
+#engs{display:inline-flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden;flex:none}
+#engs .eg{border:0!important;border-radius:0!important;background:transparent;color:var(--g);
+  font-size:11px;letter-spacing:.14em;padding:6px 13px!important;min-width:0!important}
+#engs .eg+.eg{border-left:1px solid var(--ln)!important}
+#pickw{font-size:12px;color:var(--g)}
+#pickw select{max-width:210px}
+#keys.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:auto;position:static}
+#keys.pads .k{position:static;height:54px;border-radius:3px;background:var(--lo);color:var(--g);
+  align-items:center;padding:0 4px;text-align:center;font-size:10px;line-height:1.15;overflow:hidden}
+#keys.pads .k.down{background:var(--b);color:var(--k);border-color:var(--b)}
+#keys:not(.pads):empty,#keys:not(.pads){min-height:0}
+#syn #keys:not(.pads):not(:has(.k)){height:auto;font-size:12px;color:var(--g)}
 #synbar .md{border:0!important;border-radius:0!important;background:transparent;color:var(--g);
   font-size:11px;letter-spacing:.08em;padding:5px 10px!important;min-width:0!important}
 #synbar .md+.md{border-left:1px solid var(--ln)!important}
@@ -411,7 +424,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" style="margin:0">none</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">synth</button><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><span class="wvs" id="modes"><button class="md" data-m="poly">poly</button><button class="md" data-m="mono">mono</button></span><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Synth level"></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><span class="ad" id="glw"><b>GLIDE</b><input id="eG" type="range" min="0" max="1" step=".01" aria-label="Glide"><i id="vG"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">instruments</button><div id="synb" hidden><div id="engrow"><span class="wvs" id="engs"><button class="eg" data-e="synth">SYNTH</button><button class="eg" data-e="samples">SAMPLES</button><button class="eg" data-e="drums">DRUMS</button></span><label id="pickw"><select id="pick"></select></label><span id="ldg" class="dim" hidden>loading…</span></div><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><span class="wvs" id="modes"><button class="md" data-m="poly">poly</button><button class="md" data-m="mono">mono</button></span><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Synth level"></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><span class="ad" id="glw"><b>GLIDE</b><input id="eG" type="range" min="0" max="1" step=".01" aria-label="Glide"><i id="vG"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
 <p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave. Glide slides between notes in mono.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
@@ -1580,7 +1593,14 @@ async function levelCheck(){
    stream without reaching into the playback graph. */
 const SMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15,';':16};
 const BLACK=new Set([1,3,6,8,10,13,15]);
+const PADKEYS=['a','s','d','f','g','h','j','k','w','e','t','y','u','o','p',';'];
 let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
+    eng=(['synth','samples','drums'].includes(mGet('cc-eng'))?mGet('cc-eng'):'synth'),
+    SM=null,          /* the smplr module, loaded the first time it is needed */
+    inst=null,        /* the live sampled instrument */
+    instKey='',       /* what inst currently is, so we don't rebuild it */
+    pads=[],          /* drum sample names */
+    sfNames=[], dmNames=[],
     sWave=mGet('cc-wave')||'sawtooth',sOct=clamp(+mGet('cc-oct')||4,1,7),
     sLvl=(v=>isFinite(v)?clamp(v,0,1):.55)(parseFloat(mGet('cc-slvl')));
 const sVoices=new Map();
@@ -1614,13 +1634,49 @@ function synAC(){if(sAC)return sAC;
    numbered only once a second one of the same kind exists */
 function layName(synth){
   const who=(feedWho&&feedWho[me])||names[me]||'',
-        base=synth?'Synth':(who||'New'),want=base+' layer',
+        base=synth?({synth:'Synth',samples:'Sample',drums:'Drums'}[eng]||'Synth'):(who||'New'),
+        want=base+' layer',
         used=new Set(layIn().map(([,y])=>String(y.name||'').trim().toLowerCase()));
   if(!used.has(want.toLowerCase()))return want;
   for(let i=2;i<200;i++){const n=want+' '+i;if(!used.has(n.toLowerCase()))return n}
   return want}
 const note=i=>60+(sOct-4)*12+i;
 const hz=n=>440*Math.pow(2,(n-69)/12);
+/* smplr is only fetched the first time you ask for a sampled instrument, so the
+   synth stays as light as it was. Its samples stream from the project's CDN. */
+async function smplr(){
+  if(SM)return SM;
+  $('ldg').hidden=false;
+  try{SM=await import('/smplr.mjs');
+    sfNames=SM.getSoundfontNames?SM.getSoundfontNames():[];
+    dmNames=SM.getDrumMachineNames?SM.getDrumMachineNames():[];
+  }catch(e){toast('Could not load the instrument library.');throw e}
+  finally{$('ldg').hidden=true}
+  return SM}
+const DEFAULTS={samples:'electric_piano_1',drums:'TR-808'};
+function pickName(){
+  const want=mGet('cc-pick-'+eng)||DEFAULTS[eng]||'';
+  const list=eng==='drums'?dmNames:sfNames;
+  return list.includes(want)?want:(list[0]||want)}
+async function loadInst(){
+  if(eng==='synth'){inst=null;instKey='';return}
+  const M=await smplr(); synAC();
+  const name=pickName(), key=eng+':'+name;
+  if(instKey===key&&inst)return;
+  if(inst){try{inst.stop()}catch{}}
+  inst=null;instKey=key;
+  $('ldg').hidden=false;
+  try{
+    const made = eng==='drums'
+      ? M.DrumMachine(sAC,{instrument:name,destination:sBus})
+      : M.Soundfont(sAC,{instrument:name,destination:sBus});
+    await (made.ready||made.load);
+    if(instKey!==key)return;             /* a later pick won the race */
+    inst=made;
+    pads = eng==='drums' ? (inst.getGroupNames?inst.getGroupNames():inst.getSampleNames()).slice(0,16) : [];
+    keysDraw();
+  }catch(e){console.error(e);toast('Could not load '+name+'.');instKey=''}
+  finally{$('ldg').hidden=true}}
 let monoV=null;const held=[];          /* mono keeps a stack, so letting go of the
                                           top note falls back to the one under it */
 function attack(g,t){const PK=.3,a=Math.max(.002,eT('A')),d=Math.max(.004,eT('D'));
@@ -1638,7 +1694,16 @@ function slide(o,n,t){const gl=glide();
 function build(n,t){const ac=sAC,o=ac.createOscillator(),g=ac.createGain();
   o.type=sWave;o.frequency.setValueAtTime(hz(n),t);
   o.connect(g);g.connect(sBus);attack(g,t);o.start();return{o,g}}
+const handles=new Map();
 function noteOn(n){const ac=synAC();ac.resume?.();const t=ac.currentTime;
+  if(eng!=='synth'){
+    if(!inst)return;
+    if(eng==='drums'){const name=pads[n];if(!name)return;
+      inst.start({note:name});keyPaint(n,true);
+      setTimeout(()=>keyPaint(n,false),120);return}
+    if(handles.has(n))return;
+    try{handles.set(n,inst.start({note:n,velocity:92}))}catch{}
+    keyPaint(n,true);return}
   if(sMono){if(held.includes(n))return;
     held.push(n);keyPaint(n,true);
     /* already sounding: slide to the new note and leave the envelope alone */
@@ -1646,6 +1711,10 @@ function noteOn(n){const ac=synAC();ac.resume?.();const t=ac.currentTime;
   if(sVoices.has(n)||sVoices.size>7)return;
   sVoices.set(n,build(n,t));keyPaint(n,true)}
 function noteOff(n){
+  if(eng!=='synth'){
+    if(eng==='drums')return;            /* one shots ring out on their own */
+    const h=handles.get(n);if(h){handles.delete(n);try{h.stop()}catch{}}
+    keyPaint(n,false);return}
   if(sMono){const i=held.indexOf(n);if(i<0)return;
     held.splice(i,1);keyPaint(n,false);
     if(!monoV)return;const t=sAC.currentTime;
@@ -1653,10 +1722,25 @@ function noteOff(n){
     release(monoV,t);monoV=null;return}
   const v=sVoices.get(n);if(!v)return;sVoices.delete(n);
   release(v,v.g.context.currentTime);keyPaint(n,false)}
-const allOff=()=>{for(const n of[...sVoices.keys()])noteOff(n);for(const n of[...held])noteOff(n)};
+const allOff=()=>{for(const n of[...sVoices.keys()])noteOff(n);for(const n of[...held])noteOff(n);
+  for(const n of[...handles.keys()])noteOff(n);
+  if(inst&&eng!=='drums'){try{inst.stop()}catch{}}};
 function keyPaint(n,down){const el=$('keys').querySelector('[data-n="'+n+'"]');if(el)el.classList.toggle('down',down)}
 function keysDraw(){
-  const box=$('keys'),white=[...Array(17).keys()].filter(i=>!BLACK.has(i)),W=100/white.length;
+  const box=$('keys');
+  if(eng==='drums'){
+    box.className='pads';box.replaceChildren();
+    pads.forEach((nm,i)=>{const el=document.createElement('div');
+      el.className='k';el.dataset.n=i;
+      const k=PADKEYS[i];
+      el.textContent=(k?k.toUpperCase()+'  ':'')+nm;
+      el.onpointerdown=ev=>{ev.preventDefault();noteOn(i)};
+      box.append(el)});
+    if(!pads.length){box.className='';
+      box.textContent=inst?'This kit has no pads.':'Pick a machine above to load it.'}
+    return}
+  box.className='';
+  const white=[...Array(17).keys()].filter(i=>!BLACK.has(i)),W=100/white.length;
   const lab=Object.fromEntries(Object.entries(SMAP).map(([k,v])=>[v,k===';'?';':k.toUpperCase()]));
   box.replaceChildren();let w=0;
   for(let i=0;i<17;i++){const el=document.createElement('div'),black=BLACK.has(i),n=note(i);
@@ -1666,11 +1750,28 @@ function keysDraw(){
     el.onpointerdown=ev=>{ev.preventDefault();noteOn(n)};
     el.onpointerup=el.onpointercancel=el.onpointerleave=()=>noteOff(n);
     box.append(el)}}
+function engUi(){
+  for(const b of $('engs').children)b.classList.toggle('on',b.dataset.e===eng);
+  const synthOnly=eng==='synth';
+  $('synbar').hidden=!synthOnly;$('adsr').hidden=!synthOnly;
+  $('pickw').hidden=synthOnly;
+  $('srec').textContent='record '+({synth:'synth',samples:'sample',drums:'drums'}[eng]);
+  $('synh').innerHTML = eng==='drums'
+    ? 'Tap the pads, or press the key shown on each one.'
+    : 'Play with the keyboard. <b>A</b>\u2013<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave.'
+      + (synthOnly?' Glide slides between notes in mono.':'');
+  const list=eng==='drums'?dmNames:sfNames;
+  if(!synthOnly){
+    const cur=pickName();
+    $('pick').replaceChildren(...list.map(n=>{const o=document.createElement('option');
+      o.value=n;o.textContent=n.replace(/_/g,' ');o.selected=n===cur;return o}));
+  }}
 function synUi(){
   $('synb').hidden=!sOpen;$('synt').setAttribute('aria-expanded',sOpen);
   for(const b of $('synbar').querySelectorAll('.wv'))b.classList.toggle('on',b.dataset.w===sWave);
   for(const b of $('modes').children)b.classList.toggle('on',(b.dataset.m==='mono')===sMono);
   $('octn').textContent=sOct;$('synv').value=sLvl;
+  engUi();
   if(sOpen&&!$('keys').children.length)keysDraw()}
 const typing=e=>{const t=e.target;return!!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)};
 const synLive=()=>sOpen&&!$('lbox').hidden;
@@ -1678,10 +1779,20 @@ function octBy(d){sOct=clamp(sOct+d,1,7);mStash('cc-oct',sOct);allOff();keysDraw
 addEventListener('keydown',e=>{if(!synLive()||typing(e)||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   const k=e.key.toLowerCase();
   if(k==='z'||k==='x'){e.preventDefault();return octBy(k==='x'?1:-1)}
+  if(eng==='drums'){const i=PADKEYS.indexOf(k);if(i<0||i>=pads.length)return;e.preventDefault();return noteOn(i)}
   if(!(k in SMAP))return;e.preventDefault();noteOn(note(SMAP[k]))});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k in SMAP)noteOff(note(SMAP[k]))});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();
+  if(eng==='drums')return;                        /* one shots end on their own */
+  if(k in SMAP)noteOff(note(SMAP[k]))});
 addEventListener('blur',allOff);
-$('synt').onclick=()=>{sOpen=!sOpen;mStash('cc-syn',sOpen?'1':'0');if(!sOpen)allOff();synUi()};
+$('synt').onclick=()=>{sOpen=!sOpen;mStash('cc-syn',sOpen?'1':'0');if(!sOpen)allOff();synUi();
+  if(sOpen&&eng!=='synth')loadInst().then(()=>{engUi();keysDraw()})};
+for(const b of $('engs').children)b.onclick=async()=>{
+  if(eng===b.dataset.e)return;
+  allOff();eng=b.dataset.e;mStash('cc-eng',eng);
+  engUi();keysDraw();
+  if(eng!=='synth'){await loadInst();engUi();keysDraw()}};
+$('pick').onchange=async()=>{mStash('cc-pick-'+eng,$('pick').value);await loadInst();keysDraw()};
 $('synv').oninput=()=>{sLvl=+$('synv').value;mStash('cc-slvl',sLvl);if(sBus)sBus.gain.setTargetAtTime(sLvl,sAC.currentTime,.02)};
 $('octd').onclick=()=>octBy(-1);$('octu').onclick=()=>octBy(1);
 for(const b of $('synbar').querySelectorAll('.wv'))b.onclick=()=>{sWave=b.dataset.w;mStash('cc-wave',sWave);

@@ -126,7 +126,7 @@ function ink(B, p, erase) {  // same steps as the page takes, so everyone ends u
 const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', ...extra }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
 const body = (req, max) => new Promise((ok, no) => { const a = []; let n = 0; req.on('data', d => { n += d.length; if (n > max) { no({ code: 413 }); req.destroy(); } else a.push(d); }); req.on('end', () => ok(Buffer.concat(a))); req.on('error', no); });
 const json = async (req, max) => { let v; try { v = JSON.parse((await body(req, max)).toString('utf8')); } catch (e) { throw e.code ? e : { code: 400 }; } if (!v || typeof v !== 'object' || Array.isArray(v)) throw { code: 400 }; return v; };
-const PAGES = { '/': ['index.html', 'text/html; charset=utf-8'], '/host.js': ['host.js', 'text/javascript'], '/mediabunny.js': ['mediabunny.js', 'text/javascript'], '/lamejs.js': ['lamejs.js', 'text/javascript'], '/fflate.js': ['fflate.js', 'text/javascript'] };
+const PAGES = { '/': ['index.html', 'text/html; charset=utf-8'], '/host.js': ['host.js', 'text/javascript'], '/mediabunny.js': ['mediabunny.js', 'text/javascript'], '/lamejs.js': ['lamejs.js', 'text/javascript'], '/fflate.js': ['fflate.js', 'text/javascript'], '/smplr.mjs': ['smplr.mjs', 'text/javascript'] };
 const page = f => fs.readFileSync(path.join(__dirname, 'public', f));
 
 async function handle(req, res) {

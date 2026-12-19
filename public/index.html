@@ -157,10 +157,14 @@ p.what{margin:0;font-size:13px;color:var(--g)}
 #ll li.mini :is(.lane,.l2,.l3,.acts){display:none}
 #ll li.mini .l1{display:flex;align-items:center;gap:8px;padding:0 10px;min-height:44px;
   background:var(--lo);border-left:3px solid var(--lc,var(--ln))}
-/* the name and the times are most of the bar's width; let taps fall through to
-   the bar itself rather than landing in a text field. Renaming is a tap away in
-   the open view. */
-#ll li.mini .l1>div{pointer-events:none}
+/* The name and times are most of the header's width, so taps aimed at the bar
+   kept landing in a text field -- opening was fine, closing was not. Let them
+   fall through to the bar in both states; "rename" turns the field back on. */
+#ll :is(li.mini,li.opened) .l1>div:not(.acts){pointer-events:none}
+#ll li.naming .l1>div{pointer-events:auto}
+#ll .rn{display:none}
+#ll li.opened .rn{display:inline-block}
+#ll li.opened .acts{display:flex;gap:12px}
 #ll li.mini.on .l1{background:var(--lc)}
 #ll li.mini .l1>div:not(.acts){display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
 #ll li.mini .nm{border:0;background:none;padding:0;font-size:12px;height:auto;flex:0 1 auto;min-width:0}
@@ -2086,17 +2090,20 @@ function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
    if(l.length){if(w.previousElementSibling!==ul)p.insertBefore(w,ul.nextSibling)}
    else if(w.nextElementSibling!==$('lnone'))p.insertBefore(w,$('lnone'))}
   const ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
-  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div><button class="xp a" aria-label="Open layer">+</button></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
-      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3'),xp:s('.xp')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
+  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a rn">rename</button><button class="a del">delete</button></div><button class="xp a" aria-label="Open layer">+</button></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
+      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3'),xp:s('.xp'),rn:s('.rn')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
       for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed();syncVol(id)};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
       R.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
       R.av.onclick=()=>{R.adv=!R.adv;layList()};
       /* tap the bar to open just this layer; the buttons on it still do their own job */
-      const flip=()=>{R.big=!R.big;R.key='';layList();layPaint()};
+      const flip=()=>{R.li.classList.remove('naming');R.big=!R.big;R.key='';layList();layPaint()};
       R.xp.onclick=flip;
-      /* anywhere on a closed bar opens it; the buttons on it still do their own job */
+      R.rn.onclick=()=>{R.li.classList.add('naming');R.nm.focus();R.nm.select()};
+      R.nm.addEventListener('blur',()=>R.li.classList.remove('naming'));
+      /* the header opens and closes the layer; its buttons still do their own job */
       R.li.addEventListener('click',e=>{
-        if(!lMini||R.big||!e.target.closest('.l1')||e.target.closest('button,input,select,a'))return;
+        if(!lMini||R.li.classList.contains('naming'))return;
+        if(!e.target.closest('.l1')||e.target.closest('button,input,select,a'))return;
         flip()});
 }
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);

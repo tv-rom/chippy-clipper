@@ -153,16 +153,22 @@ p.what{margin:0;font-size:13px;color:var(--g)}
    It keeps the list short so "add layer" underneath stays within reach instead
    of sitting a screen away once a few takes pile up. */
 #lview{margin:2px 0 6px}
-#ll.mini li{padding:0;margin:0 0 3px;border:0}
-#ll.mini .lane,#ll.mini .l2,#ll.mini .l3,#ll.mini .acts{display:none}
-#ll.mini .l1{display:flex;align-items:center;gap:8px;padding:3px 8px;
+#ll li.mini{padding:0;margin:0 0 3px;border:0}
+#ll li.mini :is(.lane,.l2,.l3,.acts){display:none}
+#ll li.mini .l1{display:flex;align-items:center;gap:8px;padding:3px 8px;
   background:var(--lo);border-left:3px solid var(--lc,var(--ln))}
-#ll.mini li.on .l1{background:var(--lc)}
-#ll.mini .l1>div:not(.acts){display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
-#ll.mini .nm{border:0;background:none;padding:0;font-size:12px;height:auto;flex:0 1 auto;min-width:0}
-#ll.mini .sub{font-size:10px;opacity:.8;white-space:nowrap}
-#ll.mini li.on :is(.nm,.sub){color:var(--k)}
-#ll.mini .tg{min-width:0!important;padding:1px 7px!important;font-size:10px}
+#ll li.mini.on .l1{background:var(--lc)}
+#ll li.mini .l1>div:not(.acts){display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
+#ll li.mini .nm{border:0;background:none;padding:0;font-size:12px;height:auto;flex:0 1 auto;min-width:0}
+#ll li.mini .sub{font-size:10px;opacity:.8;white-space:nowrap}
+#ll li.mini.on :is(.nm,.sub){color:var(--k)}
+#ll li.mini .tg{min-width:0!important;padding:1px 7px!important;font-size:10px}
+/* the one open layer keeps a header you can click to shut it again */
+#ll li.opened .l1{display:flex;align-items:center;gap:12px}
+#ll li.opened .l1>div:not(.acts){flex:1;min-width:0}
+#ll :is(li.mini,li.opened) .l1{cursor:pointer}
+#ll li.mini .l1::after,#ll li.opened .l1::after{content:'+';opacity:.55;font-size:12px;flex:none}
+#ll li.opened .l1::after{content:'\2212'}
 #bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
   justify-content:center;gap:10px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));
   background:var(--bg,#1a1a18);border-top:1px solid var(--ln)}
@@ -2066,7 +2072,6 @@ function syncVol(id){const y=lays.get(id);if(!y)return;const p=volPos(num(y.vol,
   for(const el of [lRow.get(id)?.vo,lMix.get(id)?.vo])if(el&&document.activeElement!==el)el.value=p}
 let lMini=mGet('cc-lmini')!=='0';    /* short by default; the full view is a click away */
 function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
-  ul.classList.toggle('mini',lMini);
   $('lview').hidden=!l.length;$('lview').textContent=lMini?'full view':'minimize';
   {const w=$('addwrap'),p=ul.parentNode;          /* above an empty list, below a full one */
    if(l.length){if(w.previousElementSibling!==ul)p.insertBefore(w,ul.nextSibling)}
@@ -2077,9 +2082,15 @@ function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
       for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed();syncVol(id)};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
       R.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
       R.av.onclick=()=>{R.adv=!R.adv;layList()};
+      /* tap the bar to open just this layer; the buttons on it still do their own job */
+      R.li.addEventListener('click',e=>{
+        if(!lMini||!e.target.closest('.l1')||e.target.closest('button,input,select,a'))return;
+        R.big=!R.big;R.key='';layList();layPaint()});
 }
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);
-    {const c=layCol(id,y);for(const v of['--lc','--y','--b'])R.li.style.setProperty(v,c)}R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
+    {const c=layCol(id,y);for(const v of['--lc','--y','--b'])R.li.style.setProperty(v,c)}
+    R.li.classList.toggle('mini',lMini&&!R.big);
+    R.li.classList.toggle('opened',lMini&&!!R.big);R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
     R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=volPos(num(y.vol,1));
     /* timing and snap matter on a long one too; only the effects are memo-only */
     const memo=dur()<=BUFMAX;R.av.hidden=!canWrite;R.so.hidden=!on;
@@ -2094,7 +2105,9 @@ let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('
     const key=k+id+col;if(R.key===key)continue;
     const l=l0,g=ctx(R.cv);if(!l||!g)continue;R.key=key;
     const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=col;if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
-$('lview').onclick=()=>{lMini=!lMini;mStash('cc-lmini',lMini?'1':'0');layList();layPaint()};
+$('lview').onclick=()=>{lMini=!lMini;mStash('cc-lmini',lMini?'1':'0');
+  for(const R of lRow.values()){R.big=false;R.key=''}     /* one state, not two */
+  layList();layPaint()};
 $('lr').onclick=()=>layRecord(false);$('srec').onclick=()=>layRecord(true);$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */

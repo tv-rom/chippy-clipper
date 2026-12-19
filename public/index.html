@@ -1644,13 +1644,15 @@ let padVols={};try{padVols=JSON.parse(mGet('cc-padvol')||'{}')||{}}catch{}
 const padKey=role=>pickName()+'|'+role;
 const padVol=role=>{const v=padVols[padKey(role)];return v==null?1:clamp(+v,0,1.5)};
 const padSet=(role,v)=>{padVols[padKey(role)]=clamp(v,0,1.5);mStash('cc-padvol',JSON.stringify(padVols))};
-let padG=new Map(),padGBus=null;
-function padGain(role){
-  if(padGBus!==sBus){padG=new Map();padGBus=sBus}   /* the bus is rebuilt when the context is */
-  let g=padG.get(role);
-  if(!g){g=sAC.createGain();g.connect(sBus);padG.set(role,g)}
-  g.gain.value=padVol(role);                        /* read at the hit, so the fader is always live */
-  return g}
+/* The library gives every voice one shared output, so a pad's level has to ride
+   on velocity instead. Note gain is (velocity/127)^2 and the default velocity is
+   100, so a fader at 1 must come back out at exactly that default. Squaring is
+   undone here so the fader reads as real level, not as a velocity number. */
+const PADVEL=100, PADBASE=(PADVEL/127)*(PADVEL/127);
+function padVelocity(role){
+  const v=padVol(role);
+  if(v<=0)return 0;                                  /* all the way down is silent */
+  return clamp(Math.round(127*Math.sqrt(Math.min(1,PADBASE*v))),1,127)}
 let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
     eng=(['synth','samples','drums'].includes(mGet('cc-eng'))?mGet('cc-eng'):'synth'),
     SM=null,          /* the smplr module, loaded the first time it is needed */
@@ -1758,7 +1760,9 @@ function noteOn(n){const ac=synAC();ac.resume?.();const t=ac.currentTime;
   if(eng!=='synth'){
     if(!inst)return;
     if(eng==='drums'){const p=pads[n];if(!p||!p.name)return;
-      inst.start({note:p.name,destination:padGain(p.lab)});keyPaint(n,true);
+      const vel=padVelocity(p.lab);
+      if(vel)inst.start({note:p.name,velocity:vel});
+      keyPaint(n,true);
       setTimeout(()=>keyPaint(n,false),120);return}
     if(handles.has(n))return;
     try{handles.set(n,inst.start({note:n,velocity:92}))}catch{}

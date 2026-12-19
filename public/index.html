@@ -144,6 +144,10 @@ textarea{background:#151514;border:1.5px solid var(--ln);border-radius:2px}texta
 #synbar .wv+.wv{border-left:1px solid var(--ln)!important}
 #synbar .wv.on,#synbar .md.on,#engs .eg.on{background:var(--b);color:var(--k)}
 p.what{margin:0;font-size:13px;color:var(--g)}
+#addwrap{margin:4px 0 2px}
+#addl{display:block;width:100%;padding:11px;letter-spacing:.12em}
+#addbox{margin-top:10px}
+#addbox #engrow{margin-bottom:10px}
 #engrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
 #octw{display:inline-flex;align-items:center;gap:8px;flex:none}
 #engrow .vo{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g);flex:1;min-width:150px}
@@ -444,8 +448,8 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <div class="head"><button id="all">play all</button><button id="loop" aria-pressed="false">loop one</button><button id="exp" hidden>save all as mp3</button></div>
   <p id="none" class="what">clipped moments go here</p>
   <ol id="list"></ol></div></section>
-<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div class="head"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><button id="synt" class="a" aria-expanded="false">instruments</button><div id="synb" hidden><div id="engrow"><span class="wvs" id="engs"><button class="eg" data-e="synth">SYNTH</button><button class="eg" data-e="samples">SAMPLES</button><button class="eg" data-e="drums">DRUMS</button></span><label id="pickw"><select id="pick"></select></label><span id="octw"><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button></span><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Level"></span><span id="ldg" class="dim" hidden>loading…</span></div><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><span class="wvs" id="modes"><button class="md" data-m="poly">poly</button><button class="md" data-m="mono">mono</button></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><span class="ad" id="glw"><b>GLIDE</b><input id="eG" type="range" min="0" max="1" step=".01" aria-label="Glide"><i id="vG"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-<p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave. Glide slides between notes in mono.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div><p id="lnone" class="what" hidden>layers you record go here</p><ul id="ll"></ul></div></section>
+<section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div id="addwrap"><button id="addl" aria-expanded="false">add layer</button><div id="addbox" hidden><div id="engrow"><span class="wvs" id="engs"><button class="eg" data-e="audio">AUDIO</button><button class="eg" data-e="synth">SYNTH</button><button class="eg" data-e="samples">SOUNDFONT</button><button class="eg" data-e="drums">DRUMS</button></span><label id="pickw"><select id="pick"></select></label><span id="octw"><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button></span><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Level"></span><span id="ldg" class="dim" hidden>loading…</span></div><div class="head" id="mhead"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><span class="wvs" id="modes"><button class="md" data-m="poly">poly</button><button class="md" data-m="mono">mono</button></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><span class="ad" id="glw"><b>GLIDE</b><input id="eG" type="range" min="0" max="1" step=".01" aria-label="Glide"><i id="vG"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave. Glide slides between notes in mono.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div></div></div><p id="lnone" class="what" hidden>layers you record go here</p><ul id="ll"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><p id="cnone" class="what" hidden>notes for the band go here</p><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -1685,7 +1689,7 @@ function padVelocity(role){
   if(v<=0)return 0;                                  /* all the way down is silent */
   return clamp(Math.round(127*Math.sqrt(Math.min(1,PADBASE*v))),1,127)}
 let sAC=null,sBus=null,sOpen=mGet('cc-syn')==='1',
-    eng=(['synth','samples','drums'].includes(mGet('cc-eng'))?mGet('cc-eng'):'synth'),
+    eng=(['audio','synth','samples','drums'].includes(mGet('cc-eng'))?mGet('cc-eng'):'audio'),
     SM=null,          /* the smplr module, loaded the first time it is needed */
     inst=null,        /* the live sampled instrument */
     instKey='',       /* what inst currently is, so we don't rebuild it */
@@ -1746,7 +1750,7 @@ function pickName(){
   const list=eng==='drums'?dmNames:sfNames;
   return list.includes(want)?want:(list[0]||want)}
 async function loadInst(){
-  if(eng==='synth'){inst=null;instKey='';return}
+  if(eng==='synth'||eng==='audio'){inst=null;instKey='';return}
   const M=await smplr(); synAC();
   const name=pickName(), key=eng+':'+name;
   if(instKey===key&&inst)return;
@@ -1819,6 +1823,7 @@ const allOff=()=>{for(const n of[...sVoices.keys()])noteOff(n);for(const n of[..
 function keyPaint(n,down){const el=$('keys').querySelector('[data-n="'+n+'"]');if(el)el.classList.toggle('down',down)}
 function keysDraw(){
   const box=$('keys');
+  if(eng==='audio'){box.className='';box.replaceChildren();return}
   if(eng==='drums'){
     box.className='pads';box.replaceChildren();
     pads.forEach((p,i)=>{const el=document.createElement('div');
@@ -1851,9 +1856,14 @@ function keysDraw(){
     box.append(el)}}
 function engUi(){
   for(const b of $('engs').children)b.classList.toggle('on',b.dataset.e===eng);
-  const synthOnly=eng==='synth';
-  $('synbar').hidden=!synthOnly;$('adsr').hidden=!synthOnly;$('octw').hidden=eng==='drums';
-  $('pickw').hidden=synthOnly;
+  const air=eng==='audio',synthOnly=eng==='synth';
+  /* the microphone and the instruments share one panel, so each hides the
+     other's controls rather than both being on screen at once */
+  $('synb').hidden=air;$('mhead').hidden=!air;
+  $('synbar').hidden=!synthOnly;$('adsr').hidden=!synthOnly;
+  $('octw').hidden=air||eng==='drums';
+  $('pickw').hidden=air||synthOnly;
+  if(air){layUi();return}
   $('srec').textContent='record '+({synth:'synth',samples:'sample',drums:'drums'}[eng]);
   $('synh').innerHTML = eng==='drums'
     ? 'Tap the pads, or press the key on each one. Left hand takes kick and snare, right hand the hats and ride. Each pad has its own level.'
@@ -1866,18 +1876,19 @@ function engUi(){
       o.value=n;o.textContent=n.replace(/_/g,' ');o.selected=n===cur;return o}));
   }}
 function synUi(){
-  $('synb').hidden=!sOpen;$('synt').setAttribute('aria-expanded',sOpen);
+  $('addbox').hidden=!sOpen;$('addl').setAttribute('aria-expanded',sOpen);
+  $('addl').textContent=sOpen?'close':'add layer';
   for(const b of $('synbar').querySelectorAll('.wv'))b.classList.toggle('on',b.dataset.w===sWave);
   for(const b of $('modes').children)b.classList.toggle('on',(b.dataset.m==='mono')===sMono);
   $('octn').textContent=sOct;$('synv').value=sLvl;
   engUi();
-  if(sOpen&&!$('keys').children.length)keysDraw()}
+  if(sOpen&&eng!=='audio'&&!$('keys').children.length)keysDraw()}
 const TEXTY=/^(|text|search|url|email|tel|password|number|date|time)$/;
 const typing=e=>{const t=e.target;if(!t)return false;
   if(t.isContentEditable||t.tagName==='TEXTAREA'||t.tagName==='SELECT')return true;
   if(t.tagName==='INPUT')return TEXTY.test((t.type||'text').toLowerCase());
   return false};
-const synLive=()=>sOpen&&!$('lbox').hidden;
+const synLive=()=>sOpen&&eng!=='audio'&&!$('lbox').hidden;
 function octBy(d){sOct=clamp(sOct+d,1,7);mStash('cc-oct',sOct);allOff();keysDraw();$('octn').textContent=sOct}
 addEventListener('keydown',e=>{if(!synLive()||typing(e)||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   const k=e.key.toLowerCase();
@@ -1888,13 +1899,13 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();
   if(eng==='drums')return;                        /* one shots end on their own */
   if(k in SMAP)noteOff(note(SMAP[k]))});
 addEventListener('blur',allOff);
-$('synt').onclick=()=>{sOpen=!sOpen;mStash('cc-syn',sOpen?'1':'0');if(!sOpen)allOff();synUi();
-  if(sOpen&&eng!=='synth')loadInst().then(()=>{engUi();keysDraw()})};
+$('addl').onclick=()=>{sOpen=!sOpen;mStash('cc-syn',sOpen?'1':'0');if(!sOpen)allOff();synUi();
+  if(sOpen&&eng!=='synth'&&eng!=='audio')loadInst().then(()=>{engUi();keysDraw()})};
 for(const b of $('engs').children)b.onclick=async()=>{
   if(eng===b.dataset.e)return;
   allOff();eng=b.dataset.e;mStash('cc-eng',eng);
   engUi();keysDraw();
-  if(eng!=='synth'){await loadInst();engUi();keysDraw()}};
+  if(eng!=='synth'&&eng!=='audio'){await loadInst();engUi();keysDraw()}};
 $('pick').onchange=async()=>{mStash('cc-pick-'+eng,$('pick').value);$('pick').blur();await loadInst();keysDraw()};
 $('synv').oninput=()=>{sLvl=+$('synv').value;mStash('cc-slvl',sLvl);if(sBus)sBus.gain.setTargetAtTime(sLvl,sAC.currentTime,.02)};
 $('octd').onclick=()=>octBy(-1);$('octu').onclick=()=>octBy(1);
@@ -1954,7 +1965,10 @@ async function layRecord(synth){if(syncing)return;$('sy').hidden=true;if(lrec||m
   /* where the recording's first sample falls in the practice, measured over and over while both run */
   R.iv=setInterval(()=>{const n=performance.now(),t=exact();if(playing&&t!=null&&t>from+.15&&R.marks.length<200)R.marks.push(t-(n-R.t0)/1000);$('lc').textContent=fmt((n-R.t0)/1000);if(cur!==R.rec||T>=R.to||n-R.t0>LMAX*1000||(!playing&&n-R.t0>3000))layStop()},50)}
 function layStop(drop){if(!lrec)return;lrec.drop=!!drop;if(lrec.mr.state!=='inactive')lrec.mr.stop()}
-function layUi(){$('ly').textContent=`sync (${lag()} ms)`;$('lr').hidden=$('ly').hidden=$('lh').hidden=!!lrec||!assets||!canRec;$('lg').hidden=!lrec}
+function layUi(){$('ly').textContent=`sync (${lag()} ms)`;
+  const air=eng==='audio';
+  $('lr').hidden=$('ly').hidden=$('lh').hidden=air?(!!lrec||!assets||!canRec):true;
+  $('lg').hidden=!lrec}
 /* a new layer sits in this device's storage until the server has it, so a refresh or a lost connection can't take it */
 const layKeep=(id,l)=>{const{blob,url,draft,busy,...d}=l;return store('bits','readwrite',o=>o.put({id,d,blob},['layer',id])).catch(()=>{})},layForget=id=>store('bits','readwrite',o=>o.delete(['layer',id])).catch(()=>{});
 async function layBack(){if(!canRec||!assets)return;let a=[];try{a=await store('bits','readonly',o=>o.getAll(IDBKeyRange.bound(['layer',''],['layer','\uffff'])))}catch{}for(const k of a){if(!k?.blob||lays.has(k.id))continue;lays.set(k.id,{...k.d,blob:k.blob,url:URL.createObjectURL(k.blob),draft:true})}if(a.length){layList();for(const k of a)await laySave(k.id)}}
@@ -2017,7 +2031,11 @@ $('mx').onclick=e=>{const b=e.target.closest('.fxb');if(!b)return;
 /* the same layer volume shows in the list and in the mixer */
 function syncVol(id){const y=lays.get(id);if(!y)return;const p=volPos(num(y.vol,1));
   for(const el of [lRow.get(id)?.vo,lMix.get(id)?.vo])if(el&&document.activeElement!==el)el.value=p}
-function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;const ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
+function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
+  {const w=$('addwrap'),p=ul.parentNode;          /* above an empty list, below a full one */
+   if(l.length){if(w.previousElementSibling!==ul)p.insertBefore(w,ul.nextSibling)}
+   else if(w.nextElementSibling!==$('lnone'))p.insertBefore(w,$('lnone'))}
+  const ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
   l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
       const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
       for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed();syncVol(id)};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
@@ -2033,7 +2051,13 @@ function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;const
     R.l3.hidden=!R.adv||!canWrite;R.av.setAttribute('aria-expanded',!!R.adv);
     R.av.textContent=(R.adv?'hide':'timing')+(memo&&layHasFx(y)?' *':'')});
   $('yh').textContent=l.length?`layers (${l.length}${onL.size?', '+onL.size+' on':''})`:'layers';mixList();canLay=!!l.length||!!(assets&&canRec);paintTabs();dirty=true;layPaint()}
-let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const key=k+id;if(R.key===key)continue;const l=lays.get(id),g=ctx(R.cv);if(!l||!g)continue;R.key=key;const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=onL.has(id)?COL[1]:'#5b5a54';if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
+let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('wv').clientWidth].join()+[...lays.values()].map(l=>l.shift).join();for(const[id,R]of lRow){const l0=lays.get(id);
+    /* the layer's own colour here too. It goes in the cache key, so renaming a
+       layer to another colour repaints the wave instead of leaving the old one */
+    const col=l0?(onL.has(id)?layCol(id,l0):'#5b5a54'):'';
+    const key=k+id+col;if(R.key===key)continue;
+    const l=l0,g=ctx(R.cv);if(!l||!g)continue;R.key=key;
+    const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=col;if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
 $('lr').onclick=()=>layRecord(false);$('srec').onclick=()=>layRecord(true);$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */

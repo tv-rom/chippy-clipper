@@ -155,20 +155,29 @@ p.what{margin:0;font-size:13px;color:var(--g)}
 #lview{margin:2px 0 6px}
 #ll li.mini{padding:0;margin:0 0 3px;border:0}
 #ll li.mini :is(.lane,.l2,.l3,.acts){display:none}
-#ll li.mini .l1{display:flex;align-items:center;gap:8px;padding:3px 8px;
+#ll li.mini .l1{display:flex;align-items:center;gap:8px;padding:0 10px;min-height:44px;
   background:var(--lo);border-left:3px solid var(--lc,var(--ln))}
+/* the name and the times are most of the bar's width; let taps fall through to
+   the bar itself rather than landing in a text field. Renaming is a tap away in
+   the open view. */
+#ll li.mini .l1>div{pointer-events:none}
 #ll li.mini.on .l1{background:var(--lc)}
 #ll li.mini .l1>div:not(.acts){display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
 #ll li.mini .nm{border:0;background:none;padding:0;font-size:12px;height:auto;flex:0 1 auto;min-width:0}
 #ll li.mini .sub{font-size:10px;opacity:.8;white-space:nowrap}
 #ll li.mini.on :is(.nm,.sub){color:var(--k)}
-#ll li.mini .tg{min-width:0!important;padding:1px 7px!important;font-size:10px}
+#ll li.mini .tg{min-width:0!important;padding:0 11px!important;min-height:34px;font-size:11px}
+
 /* the one open layer keeps a header you can click to shut it again */
 #ll li.opened .l1{display:flex;align-items:center;gap:12px}
 #ll li.opened .l1>div:not(.acts){flex:1;min-width:0}
-#ll :is(li.mini,li.opened) .l1{cursor:pointer}
-#ll li.mini .l1::after,#ll li.opened .l1::after{content:'+';opacity:.55;font-size:12px;flex:none}
-#ll li.opened .l1::after{content:'\2212'}
+#ll li.mini .l1{cursor:pointer}
+/* a real button, not a pseudo-element: once a layer is open its name field is
+   live again and swallows taps aimed at the middle of the header */
+#ll .xp{display:none}
+#ll :is(li.mini,li.opened) .xp{display:grid;place-items:center;flex:none;opacity:.75;
+  padding:0!important;min-width:40px!important;min-height:40px;font-size:17px;line-height:1;
+  text-decoration:none!important;border:0!important;background:none!important}
 #bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
   justify-content:center;gap:10px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));
   background:var(--bg,#1a1a18);border-top:1px solid var(--ln)}
@@ -2077,20 +2086,25 @@ function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
    if(l.length){if(w.previousElementSibling!==ul)p.insertBefore(w,ul.nextSibling)}
    else if(w.nextElementSibling!==$('lnone'))p.insertBefore(w,$('lnone'))}
   const ids=new Set(l.map(x=>x[0]));for(const[id,R]of lRow)if(!ids.has(id)){R.li.remove();lRow.delete(id)}for(const id of[...onL])if(!ids.has(id))layOff(id);
-  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
-      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
+  l.forEach(([id,y],i)=>{let R=lRow.get(id);if(!R){const li=document.createElement('li');li.innerHTML=`<div class="l1"><button class="tg" aria-pressed="false">off</button><div><input class="nm" aria-label="Layer name" maxlength="80" autocomplete="off"><div class="sub"></div></div><div class="acts"><button class="sv" hidden>save</button><button class="a del">delete</button></div><button class="xp a" aria-label="Open layer">+</button></div><div class="lane"><canvas></canvas></div><div class="l2"><span class="vo">volume <input type="range" min="0" max="1" step=".004" aria-label="Layer volume"></span><button class="av" aria-expanded="false">advanced</button></div><div class="l3" hidden><div class="l3a"><span>timing <button class="te" aria-label="Earlier">&lt;</button><b></b><button class="tl" aria-label="Later">&gt;</button></span><button class="snap">snap</button><button class="so">solo</button></div></div>`;
+      const s=q=>li.querySelector(q),a=s('.te'),b=s('.tl');R={li,tg:s('.tg'),nm:s('.nm'),sub:s('.sub'),sv:s('.sv'),del:s('.del'),cv:s('canvas'),l2:s('.l2'),ms:s('.l3 b'),vo:s('.vo input'),snap:s('.snap'),so:s('.so'),av:s('.av'),l3:s('.l3'),xp:s('.xp')};lRow.set(id,R);R.tg.onclick=()=>{onL.has(id)?layTurnOff(id):layOn(id)};R.nm.onkeydown=e=>{if(e.key==='Enter')R.nm.blur()};R.nm.onchange=()=>layPatch(id,{name:R.nm.value.trim()||'Layer'});R.sv.onclick=()=>laySave(id);sure(R.del,()=>layDrop(id));
       for(const[q,d]of[[a,-10],[b,10]])q.onclick=()=>{const v=clamp(num(lays.get(id).shift)+d,-2000,2000);layPatch(id,{shift:v});if(here.has(id))try{localStorage.setItem('cc-lag',v)}catch{}};R.vo.oninput=()=>{const y=lays.get(id);if(y)y.vol=posVol(+R.vo.value);mixed();syncVol(id)};R.vo.onchange=()=>layPatch(id,{vol:posVol(+R.vo.value)});R.snap.onclick=()=>snapLay(id,R.snap);
       R.so.onclick=()=>{soloL.has(id)?soloL.delete(id):soloL.add(id);mixed();layList()};
       R.av.onclick=()=>{R.adv=!R.adv;layList()};
       /* tap the bar to open just this layer; the buttons on it still do their own job */
+      const flip=()=>{R.big=!R.big;R.key='';layList();layPaint()};
+      R.xp.onclick=flip;
+      /* anywhere on a closed bar opens it; the buttons on it still do their own job */
       R.li.addEventListener('click',e=>{
-        if(!lMini||!e.target.closest('.l1')||e.target.closest('button,input,select,a'))return;
-        R.big=!R.big;R.key='';layList();layPaint()});
+        if(!lMini||R.big||!e.target.closest('.l1')||e.target.closest('button,input,select,a'))return;
+        flip()});
 }
     if(ul.children[i]!==R.li&&!R.li.contains(document.activeElement)||!R.li.isConnected)ul.insertBefore(R.li,ul.children[i]||null);const on=onL.has(id);R.li.classList.toggle('on',on);
     {const c=layCol(id,y);for(const v of['--lc','--y','--b'])R.li.style.setProperty(v,c)}
     R.li.classList.toggle('mini',lMini&&!R.big);
-    R.li.classList.toggle('opened',lMini&&!!R.big);R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
+    R.li.classList.toggle('opened',lMini&&!!R.big);
+    R.xp.textContent=R.big?'\u2212':'+';
+    R.xp.setAttribute('aria-label',(R.big?'Close ':'Open ')+(y.name||'layer'));R.tg.textContent=on?'on':'off';R.tg.setAttribute('aria-pressed',on);if(document.activeElement!==R.nm)R.nm.value=y.name||'';R.nm.readOnly=!canWrite;
     R.sub.textContent=`${fmt(Math.max(0,layAt(y)))} to ${fmt(layAt(y)+num(y.dur))}${names[y.by]?' · by '+names[y.by]:''}${y.draft?(y.busy?' · saving':' · not saved'):' · saved'}`;R.sv.hidden=!y.draft||!!y.busy;R.sv.textContent='retry';R.del.hidden=!assets;R.l2.hidden=!on||!canWrite;R.ms.textContent=(num(y.shift)>0?'+':'')+num(y.shift)+' ms';if(document.activeElement!==R.vo)R.vo.value=volPos(num(y.vol,1));
     /* timing and snap matter on a long one too; only the effects are memo-only */
     const memo=dur()<=BUFMAX;R.av.hidden=!canWrite;R.so.hidden=!on;

@@ -149,6 +149,20 @@ p.what{margin:0;font-size:13px;color:var(--g)}
 #addbox{margin-top:10px}
 #addbox #engrow{margin-bottom:10px}
 #lg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+/* Minimised, a layer is one flat bar in its own colour: on/off, name, length.
+   It keeps the list short so "add layer" underneath stays within reach instead
+   of sitting a screen away once a few takes pile up. */
+#lview{margin:2px 0 6px}
+#ll.mini li{padding:0;margin:0 0 3px;border:0}
+#ll.mini .lane,#ll.mini .l2,#ll.mini .l3,#ll.mini .acts{display:none}
+#ll.mini .l1{display:flex;align-items:center;gap:8px;padding:3px 8px;
+  background:var(--lo);border-left:3px solid var(--lc,var(--ln))}
+#ll.mini li.on .l1{background:var(--lc)}
+#ll.mini .l1>div:not(.acts){display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
+#ll.mini .nm{border:0;background:none;padding:0;font-size:12px;height:auto;flex:0 1 auto;min-width:0}
+#ll.mini .sub{font-size:10px;opacity:.8;white-space:nowrap}
+#ll.mini li.on :is(.nm,.sub){color:var(--k)}
+#ll.mini .tg{min-width:0!important;padding:1px 7px!important;font-size:10px}
 #bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;
   justify-content:center;gap:10px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));
   background:var(--bg,#1a1a18);border-top:1px solid var(--ln)}
@@ -461,7 +475,7 @@ h3.grp:not(:first-child){margin-top:18px;padding-top:14px;border-top:1px solid v
   <p id="none" class="what">clipped moments go here</p>
   <ol id="list"></ol></div></section>
 <section class="pane box" id="lbox" hidden><h2 id="yh">layers</h2><div class="bd" id="ybody"><div id="addwrap"><button id="addl" aria-expanded="false">add layer</button><div id="addbox" hidden><div id="engrow"><span class="wvs" id="engs"><button class="eg" data-e="audio">AUDIO</button><button class="eg" data-e="synth">SYNTH</button><button class="eg" data-e="samples">SOUNDFONT</button><button class="eg" data-e="drums">DRUMS</button></span><label id="pickw"><select id="pick"></select></label><span id="octw"><button id="octd" class="a">oct −</button><span id="octn">4</span><button id="octu" class="a">oct +</button></span><span class="vo">level <input id="synv" type="range" min="0" max="1" step=".02" value=".55" aria-label="Level"></span><span id="ldg" class="dim" hidden>loading…</span></div><span id="lg" hidden><i class="dotr"></i><span id="lc">0:00</span><canvas id="lvm" aria-hidden="true"></canvas><button id="ls">stop</button><button id="lq" class="a">discard</button></span><div class="head" id="mhead"><button id="lr">record layer</button><button id="ly" class="a"></button><span id="lh">use headphones</span><label id="mp" hidden>mic <select id="md"></select></label><button id="vuk" class="a">check</button><button id="mon" class="a monb" aria-pressed="false" aria-label="Hear the input" title="hear the input"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h9v15h-9zM34 24h9v15h-9zM17 10h14v3h-14zM8 18h3v5h-3zM37 18h3v5h-3zM13 12h4v3h-4zM31 12h4v3h-4zM11 14h2v5h-2zM35 14h2v5h-2zM20 9h8v1h-8zM10 15h1v3h-1zM37 15h1v3h-1zM7 21h1v3h-1zM40 21h1v3h-1zM15 11h2v1h-2zM31 11h2v1h-2zM17 13h2v1h-2zM29 13h2v1h-2zM13 15h2v1h-2zM33 15h2v1h-2zM8 23h2v1h-2zM38 23h2v1h-2zM12 13h1v1h-1zM35 13h1v1h-1zM13 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM38 17h1v1h-1zM11 19h1v1h-1zM36 19h1v1h-1z"/></svg></button><span id="vuw" hidden><canvas id="vu" aria-hidden="true"></canvas></span></div><div id="sy" hidden><span id="sm"></span><div id="sb2"><button id="sg">start</button><button id="sn" class="a">close</button></div></div><div id="syn"><div id="synb" hidden><div id="synbar"><span class="wvs"><button class="wv" data-w="sine">sine</button><button class="wv" data-w="triangle">triangle</button><button class="wv" data-w="sawtooth">sawtooth</button><button class="wv" data-w="square">square</button></span><span class="wvs" id="modes"><button class="md" data-m="poly">poly</button><button class="md" data-m="mono">mono</button></span></div><div id="keys"></div><div id="adsr"><span class="ad"><b>A</b><input id="eA" type="range" min="0" max="1" step=".01" aria-label="Attack"><i id="vA"></i></span><span class="ad"><b>D</b><input id="eD" type="range" min="0" max="1" step=".01" aria-label="Decay"><i id="vD"></i></span><span class="ad"><b>S</b><input id="eS" type="range" min="0" max="1" step=".01" aria-label="Sustain"><i id="vS"></i></span><span class="ad"><b>R</b><input id="eR" type="range" min="0" max="1" step=".01" aria-label="Release"><i id="vR"></i></span><span class="ad" id="glw"><b>GLIDE</b><input id="eG" type="range" min="0" max="1" step=".01" aria-label="Glide"><i id="vG"></i></span><svg id="env" viewBox="0 0 150 44" aria-hidden="true"><polyline id="envp" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-<p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave. Glide slides between notes in mono.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div></div></div><p id="lnone" class="what" hidden>layers you record go here</p><ul id="ll"></ul></div></section>
+<p id="synh">Play with the keyboard. <b>A</b>–<b>;</b> for the white notes, <b>W E T Y U O P</b> for the black ones, <b>Z</b> and <b>X</b> to change octave. Glide slides between notes in mono.</p><div id="synfoot"><button id="srec">record synth</button><label id="synmic"><input id="synmicc" type="checkbox"> mic too</label></div></div></div></div></div><p id="lnone" class="what" hidden>layers you record go here</p><button id="lview" class="a" hidden>full view</button><ul id="ll" class="mini"></ul></div></section>
 <section class="pane box" id="talk" hidden><h2 id="ch">comments</h2><div class="bd" id="cbody"><p id="cnone" class="what" hidden>notes for the band go here</p><ul id="cl" class="cs"></ul><div id="cbox"></div></div></section>
 <section class="pane box" id="audio" hidden><h2 id="fh">audio zone</h2><div class="bd" id="fbody"><div id="mx"><div class="mxl" id="mxog"><h3 class="grp">this recording<button id="mrs" class="a">reset</button></h3><span class="vo">volume <input id="vol2" type="range" min="0" max="1" step=".004" value=".75" aria-label="Main volume"></span><button class="fxb" id="ogfx" aria-expanded="false">FX</button><div id="m3" hidden><div class="panrow"><b>pan</b><span class="lr">L</span><input class="m-pan" type="range" min="-1" max="1" step=".02" aria-label="main pan"><span class="lr">R</span></div></div></div><div class="mxl mst"><h3 class="grp">master</h3><span class="vo">level <input id="mvol" type="range" min="0" max="1" step=".004" aria-label="Master volume"><span id="mvn" class="dim"></span></span><button id="mvr" class="a">reset</button><button class="fxb" id="mstfx" aria-expanded="false">FX</button><ul id="fl" hidden></ul></div></div><div id="xr"><button id="xm" hidden>save mix as mp3</button><span id="xt"></span></div></div></section><div id="side" class="pane" hidden><section id="left" class="pane box" hidden><h2>takes on this device</h2><ul id="tl"></ul></section><section class="box"><h2>file cabinet</h2><div class="bd"><div id="recs"></div><button id="nf" class="a" hidden>new folder</button><div id="foot"><span id="store"></span><button id="rm" class="a">delete this</button></div></div></section></div>
 </div></div>
@@ -2050,7 +2064,10 @@ $('mx').onclick=e=>{const b=e.target.closest('.fxb');if(!b)return;
 /* the same layer volume shows in the list and in the mixer */
 function syncVol(id){const y=lays.get(id);if(!y)return;const p=volPos(num(y.vol,1));
   for(const el of [lRow.get(id)?.vo,lMix.get(id)?.vo])if(el&&document.activeElement!==el)el.value=p}
+let lMini=mGet('cc-lmini')!=='0';    /* short by default; the full view is a click away */
 function layList(){const l=layIn(),ul=$('ll');$('lnone').hidden=l.length>0;
+  ul.classList.toggle('mini',lMini);
+  $('lview').hidden=!l.length;$('lview').textContent=lMini?'full view':'minimize';
   {const w=$('addwrap'),p=ul.parentNode;          /* above an empty list, below a full one */
    if(l.length){if(w.previousElementSibling!==ul)p.insertBefore(w,ul.nextSibling)}
    else if(w.nextElementSibling!==$('lnone'))p.insertBefore(w,$('lnone'))}
@@ -2077,6 +2094,7 @@ let lKey='';function layPaint(){const k=[va,vb,cur,COL[1],lays.size,onL.size,$('
     const key=k+id+col;if(R.key===key)continue;
     const l=l0,g=ctx(R.cv);if(!l||!g)continue;R.key=key;
     const[x,W,H]=g,p=l.pk||[],a=layAt(l),n=Math.floor(W/4);x.fillStyle=col;if(num(l.dur)/(vb-va)*n<2&&a<vb&&a+num(l.dur)>va)x.fillRect(clamp((a-va)/(vb-va)*W,0,W-3),4,3,H-8);else for(let i=0;i<n;i++){const t=va+(vb-va)*(i+.5)/n,f=(t-a)/num(l.dur,1);if(f<0||f>=1)continue;const h=Math.max(2,(p[Math.floor(f*p.length)]||0)/99*(H-4));x.fillRect(i*4,(H-h)/2,2.6,h)}}}
+$('lview').onclick=()=>{lMini=!lMini;mStash('cc-lmini',lMini?'1':'0');layList();layPaint()};
 $('lr').onclick=()=>layRecord(false);$('srec').onclick=()=>layRecord(true);$('ls').onclick=()=>layStop();sure($('lq'),()=>layStop(true));
 
 /* ---------- controls ---------- */

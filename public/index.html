@@ -149,6 +149,10 @@ p.what{margin:0;font-size:13px;color:var(--g)}
 #addbox{margin-top:10px}
 #addbox #engrow{margin-bottom:10px}
 #lg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+/* a quick second tap anywhere tappable used to zoom the page, which makes
+   playing impossible. This keeps pinch zoom and scrolling, drops double-tap. */
+button,input,select,label,summary,a,.k,.rw,.mxl,#ll li{touch-action:manipulation}
+#keys,#keys .k{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* Minimised, a layer is one flat bar in its own colour: on/off, name, length.
    It keeps the list short so "add layer" underneath stays within reach instead
    of sitting a screen away once a few takes pile up. */
@@ -240,7 +244,8 @@ body.hasbar{padding-bottom:58px}
 #synh b{color:var(--on);font-weight:400}
 #feed{margin:26px 0 44px;color:var(--g)}
 #feed h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);opacity:.7;margin:0 0 8px}
-#fdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+#fdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;
+  max-height:168px;overflow-y:auto;overscroll-behavior:contain}
 #fdl li{display:flex;gap:8px;align-items:baseline}
 #fdl b{color:var(--on);font-weight:400;flex:none}
 #fdl li>span{min-width:0;overflow-wrap:anywhere}
@@ -1202,7 +1207,11 @@ function recRow([id,x]){const el=(t,c,v)=>{const e=document.createElement(t);if(
   b.append(el('strong','',x.title||('Untitled '+kindOf(x))),el('span','',`${day(x.at)} · ${fmt(x.dur)}${n?` · ${n} moment${n===1?'':'s'}`:''}${names[x.by]?' · by '+names[x.by]:''}`));b.setAttribute('aria-current',id===cur);b.onclick=()=>{show(id);scrollTo({top:0})};w.append(b);
   if(assets&&canWrite){const m=el('select','mv'),opt=(v,t)=>{const o=el('option','',t);o.value=v;m.append(o)};m.setAttribute('aria-label','Move to folder');opt('','move');const at=folds.has(x.folder)?x.folder:'';for(const[f,q]of fList())if(f!==at)opt(f,q.name||'Folder');if(at)opt('-','no folder');opt('+','new folder');m.onchange=()=>{const v=m.value;m.blur();if(v==='+')return newFolder(f=>fileIn(id,f));if(v){fileIn(id,v==='-'?'':v);if(v!=='-'){fOpen.add(v);fKeep()}}recList(true)};m.onblur=()=>setTimeout(recList);
     const d=el('button','a del','delete');sure(d,()=>scrap(id));w.prepend(grip2(id,'rec',()=>w));w.append(m,d)}return w}
-const fRank=f=>Number.isFinite(f.pos)?f.pos:num(f.at),fList=()=>[...folds].sort((a,b)=>fRank(a[1])-fRank(b[1]));
+/* Folders used to sit in the order they were made, so a new take in an old
+   folder landed far down the page. They now follow their newest recording.
+   This overrides dragging folders into an order by hand. */
+const fNew=id=>{let m=-Infinity;for(const[,x]of recs){const f=folds.has(x.folder)?x.folder:'';if(f===id)m=Math.max(m,num(x.at))}return m},
+      fList=()=>[...folds].sort((a,b)=>fNew(b[0])-fNew(a[0])||num(b[1].at)-num(a[1].at));
 /* drag by the handle: recordings go between rows or into a folder, folders go between folders */
 let haul=null;const between=(l,i,k)=>!l.length?0:i<=0?k(l[0][1])-1e6:i>=l.length?k(l[l.length-1][1])+1e6:(k(l[i-1][1])+k(l[i][1]))/2;
 function grip2(id,kind,block){const g=document.createElement('span');g.className='gr';g.setAttribute('aria-hidden','true');g.onpointerdown=e=>{if(e.button||haul)return;e.preventDefault();g.setPointerCapture(e.pointerId);haul={id,kind,y:e.clientY,y0:e.clientY,to:null,on:false}};
@@ -1212,7 +1221,7 @@ function aim(){const box=$('recs'),y=haul.y;for(const e of box.querySelectorAll(
   if(haul.kind==='fold'){const after=y>q.top+q.height/2;haul.to={ref:F,after};best.classList.add(after?'dn1':'up1');return}
   if(y>box.getBoundingClientRect().bottom+6){haul.to={f:'',end:true};const l=box.lastElementChild;l.classList.add('dn1');return}
   if(best.classList.contains('rw')){const after=y>q.top+q.height/2;haul.to={f:F,ref:best.dataset.id,after};best.classList.add(after?'dn1':'up1')}else{haul.to={f:F};best.closest('.fo').querySelector('.fhd').classList.add('in1')}}
-function land(h){if(h.kind==='fold'){const l=fList().filter(x=>x[0]!==h.id),i=l.findIndex(x=>x[0]===h.to.ref);if(i<0)return;const pos=between(l,i+(h.to.after?1:0),fRank);folds.set(h.id,{...folds.get(h.id),pos});save('folders/'+h.id,d=>d.update({pos})).catch(()=>{});return}
+function land(h){if(h.kind==='fold')return;   /* folders order themselves by their newest recording */
   const l=inF(h.to.f).filter(x=>x[0]!==h.id),i=h.to.ref===h.id?-1:l.findIndex(x=>x[0]===h.to.ref);if(h.to.ref===h.id)return;const at=h.to.end?l.length:h.to.ref?i+(h.to.after?1:0):0,o={folder:h.to.f};if(l.length)o.pos=between(l,at,rank);const x=recs.get(h.id);if(!x)return;recs.set(h.id,{...x,...o});save('recordings/'+h.id,d=>d.update(o)).catch(()=>{})}
 (function edge2(){if(haul?.on){const v=haul.y<70?-9:haul.y>innerHeight-70?9:0;if(v){scrollBy(0,v);aim()}}requestAnimationFrame(edge2)})();
 /* A colour per folder, carried on the folder itself so everyone sees the same
@@ -1223,7 +1232,7 @@ function recList(force){if(haul)return;const box=$('recs'),busy=box.querySelecto
   const out=[];for(const[id,f]of fList()){const l=inF(id),o=fOpen.has(id),g=document.createElement('div'),h=document.createElement('div');g.className='fo'+(o?' up':'');g.dataset.id=id;h.className='fhd';
     if(naming===id){const n=document.createElement('input');n.className='fn';n.maxLength=60;n.value=f.name||'';n.setAttribute('aria-label','Folder name');let done=false;const ok=()=>{if(done)return;done=true;naming=null;const v=n.value.trim()||f.name||'Folder',was=folds.get(id);if(was&&v!==was.name){folds.set(id,{...was,name:v});save('folders/'+id,d=>d.update({name:v})).catch(()=>{})}recList(true)};n.onblur=ok;n.onkeydown=e=>{if(e.key==='Enter'||e.key==='Escape')ok()};h.append(n)}
     else{const b=document.createElement('button');b.className='fb';b.setAttribute('aria-expanded',o);const q=document.createElement('span'),c=document.createElement('span'),t=document.createElement('span');q.textContent=o?'-':'+';t.textContent=f.name||'Folder';t.className='ft';c.textContent=l.length;
-      if(f.col){t.style.color=f.col;q.style.color=f.col}b.append(q,t,c);b.onclick=()=>{o?fOpen.delete(id):fOpen.add(id);fKeep();recList(true)};if(assets&&canWrite)h.append(grip2(id,'fold',()=>g));h.append(b)}
+      if(f.col){t.style.color=f.col;q.style.color=f.col}b.append(q,t,c);b.onclick=()=>{o?fOpen.delete(id):fOpen.add(id);fKeep();recList(true)};h.append(b)}
     g.append(h);if(o){const w=document.createElement('div');w.className='fin';if(f.col)w.style.borderLeftColor=f.col;w.append(...l.map(recRow));if(!l.length){const e=document.createElement('p');e.textContent='empty';w.append(e)}if(assets&&canWrite&&naming!==id){const t=document.createElement('div'),a=document.createElement('button'),d=document.createElement('button');t.className='ftl';a.className=d.className='a';a.textContent='rename';d.textContent='delete folder';
       const sw=document.createElement('div');sw.className='fsw';
       for(const col of FCOL){const b2=document.createElement('button');b2.type='button';b2.className='fs'+((f.col||'')===col?' on':'');
@@ -1657,18 +1666,18 @@ function setMon(v){monOn=v;try{localStorage.setItem('cc-mon',v?'1':'0')}catch{}
   if(v&&!monSaid){monSaid=true;toast('Monitoring on. Headphones only, or it will feed back.')}}
 for(const b of document.querySelectorAll('.monb'))b.onclick=()=>setMon(!monOn);
 setMon(monOn);
-function vuRun(st,cv,until){
+function vuRun(st,cv,until,mic=true){
   let ac,an,buf,iv,hist=[],mg;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;
     const src=ac.createMediaStreamSource(st);src.connect(an);
-    mg=ac.createGain();mg.gain.value=monOn?1:0;src.connect(mg);mg.connect(ac.destination);monGains.add(mg);
+    if(mic){mg=ac.createGain();mg.gain.value=monOn?1:0;src.connect(mg);mg.connect(ac.destination);monGains.add(mg)}
     buf=new Uint8Array(an.fftSize)}catch{return()=>{}}
   iv=setInterval(()=>{const g=ctx(cv);if(!g)return;const[x,W,H]=g;
     an.getByteTimeDomainData(buf);let v=0;for(const b of buf)v=Math.max(v,Math.abs(b-128));
     hist.push(v/128);const n=Math.floor(W/4);if(hist.length>n)hist.splice(0,hist.length-n);
     x.clearRect(0,0,W,H);
     hist.forEach((l,i)=>{const h=Math.max(2,l*H);x.fillStyle=l>.97?'#ff5a5a':COL[0];x.fillRect(i*4,(H-h)/2,2.6,h)})},100);
-  const end=()=>{clearInterval(iv);monGains.delete(mg);try{ac.close()}catch{}};
+  const end=()=>{clearInterval(iv);if(mg)monGains.delete(mg);try{ac.close()}catch{}};
   if(until)setTimeout(end,until);
   return end}
 async function levelCheck(){
@@ -1999,7 +2008,9 @@ async function layRecord(synth){if(syncing)return;$('sy').hidden=true;if(lrec||m
   const st=src.st;
   const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',mr=new MediaRecorder(st,{...(type?{mimeType:type}:{}),audioBitsPerSecond:160000}),bits=[],s=sel&&selFresh?sel:null,from=Math.max(0,(s?s.start:T>=dur()-1?0:T)-2),R=lrec={mr,st,rec:cur,from,to:s?s.end+.5:dur(),t0:0,marks:[],drop:false};
   const sys=src.synth&&!src.micSt?0:sysLat(st);   /* nothing acoustic in the loop, so no round trip to take off */
-  R.vu=vuRun(st,$('lvm'),0);
+  /* an instrument already comes out of its own bus; monitoring it here too
+     played it twice, a few ms apart -- it sounded like a double-tracked take */
+  R.vu=vuRun(st,$('lvm'),0,!src.synth);
   mr.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
   mr.onstop=async()=>{clearInterval(R.iv);R.vu?.();allOff();src.close?.();st.getTracks().forEach(t=>t.stop());micOff();micDone();if(playing)stop();layUi();if(R.drop||!R.marks.length||!bits.length){lrec=null;layUi();return}
     const m=R.marks.sort((a,b)=>a-b)[R.marks.length>>1],id=uid();$('lc').textContent='...';

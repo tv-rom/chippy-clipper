@@ -1168,7 +1168,37 @@ async function encode(m,r,tags,tell){const SR=44100,L=num(r.partLen,PART),ids=r.
     for(let i=0;i<n;i+=1152*8){const j=Math.min(n,i+1152*8),b=enc.encodeBuffer(pcm(o[0].subarray(i,j)),pcm(o[1].subarray(i,j)));if(b.length)out.push(new Uint8Array(b));if(performance.now()-pause>30){tell((p+i)/all);await new Promise(r=>setTimeout(r));pause=performance.now()}}}
   const f=enc.flush();if(f.length)out.push(new Uint8Array(f));return new Blob(out,{type:'audio/mpeg'})}
 /* filters */
-for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').textContent='audio zone'+(on.length?` (${on.join(', ')})`:'');$('mstfx').textContent='FX'+(on.length?' *':'')};b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed()};$('fl').append(li)}
+const fxShows=[];
+for(const k in FX){const li=document.createElement('li');li.innerHTML=`<button aria-pressed="false">off</button><span>${k}</span><input type="range" min="0" max="1" step=".01" aria-label="${k} amount">`;const[b,,a]=li.children;a.value=FX[k].amt;const show=()=>{li.classList.toggle('on',FX[k].on);b.textContent=FX[k].on?'on':'off';b.setAttribute('aria-pressed',FX[k].on);if(document.activeElement!==a)a.value=FX[k].amt;const on=Object.keys(FX).filter(x=>FX[x].on);$('fh').textContent='audio zone'+(on.length?` (${on.join(', ')})`:'');$('mstfx').textContent='FX'+(on.length?' *':'')};fxShows.push(show);b.onclick=()=>{FX[k].on=!FX[k].on;show();mixed();mixSave()};a.oninput=()=>{FX[k].amt=+a.value;if(!FX[k].on){FX[k].on=true;show()}mixed();mixSaveSoon()};a.onchange=()=>mixSave();$('fl').append(li)}
+const fxShow=()=>{for(const f of fxShows)f()};
+/* The master effects and the practice level used to live only in this tab's
+   memory: a reload lost them and another device never saw them, while the layer
+   volumes and per-track effects came back from the server as usual. That split
+   is what made the mix look half-remembered. They belong to the recording. */
+const mixKeyOf=(r)=>cur+'|'+JSON.stringify(r.mfx||null)+'|'+num(r.mvol,1);
+let mixKey='\u0000',mixT=null;   /* declared above mixLoad, which reads it */
+function mixLoad(){
+  if(mixT)return;            /* a local edit is still settling; don't overwrite it */
+  const r=recs.get(cur)||{},k=mixKeyOf(r);
+  if(k===mixKey)return;                      /* only when it actually changed */
+  mixKey=k;
+  mainVol=clamp(num(r.mvol,1),0,2);
+  for(const o of[$('vol'),$('vol2')])if(o&&document.activeElement!==o)o.value=volPos(mainVol);
+  const f=r.mfx||{};
+  for(const key in FX){const v=f&&f[key];
+    FX[key].on=!!(v&&v.on);
+    if(v&&Number.isFinite(+v.amt))FX[key].amt=clamp(+v.amt,0,1)}
+  fxShow();mixed()}
+/* a drag fires input continuously and change only on release -- and release is
+   not guaranteed on touch, so don't hang persistence on it */
+const mixSaveSoon=()=>{clearTimeout(mixT);mixT=setTimeout(()=>{mixT=null;mixSave()},400)};
+function mixSave(){clearTimeout(mixT);mixT=null;   /* a spent timer id is still truthy, and would wedge mixLoad shut */
+  const id=cur;if(!id||!canWrite)return;
+  const mfx={};for(const key in FX)mfx[key]={on:!!FX[key].on,amt:+(+FX[key].amt).toFixed(2)};
+  const o={mvol:+mainVol.toFixed(3),mfx};
+  recs.set(id,{...recs.get(id),...o});
+  mixKey=mixKeyOf(o);                        /* our own write is not a remote change */
+  save('recordings/'+id,d=>d.update(o)).catch(()=>{})}
 /* main-track advanced: same graph the layers use, pointed at the practice */
 function mUi(){const r=recs.get(cur)||{};
   {const q=$m('pan');if(q&&document.activeElement!==q)q.value=num(r.pan,0)}
@@ -1184,9 +1214,10 @@ const mRows=fxWire($('m3'),k=>num((recs.get(cur)||{})[k],0),(k,v,save_)=>mSet({[
 /* one value, two faders: the transport one and the mixer lane */
 function mainSet(src){let v=posVol(+src.value);if(Math.abs(v-1)<.07)v=1;mainVol=v;
   for(const o of[$('vol'),$('vol2')])if(o&&o!==src&&document.activeElement!==o)o.value=volPos(v);
-  mixed()}
+  mixed();mixSaveSoon()}
 $('vol').oninput=()=>mainSet($('vol'));
 $('vol2').oninput=()=>mainSet($('vol2'));
+$('vol').onchange=$('vol2').onchange=()=>mixSave();   /* on release, not every pixel of the drag */
 $('xm').onclick=()=>{const s=sel?{start:sel.start,end:sel.end}:{start:0,end:dur()};exportMp3(null,$('xm'),s)};
 async function exportMp3(ids,btn,whole){if(making){if(making.btn!==btn)return toast('Export in progress.');if(!making.saving){making.off=true;btn.textContent='canceling'}return}if(!dl)return;making={btn};const label=btn.textContent,r=rec(),l=mine(),files=[],say=p=>{halt();btn.textContent=`cancel ${p}%`};say(0);
   try{if(whole){const t=(r.title||'Mix')+' - mix',b=await encode(whole,r,{TIT2:t,TALB:r.title||'ChipClip'},p=>say(Math.round(clamp(p,0,1)*100)));files.push([clean(r.title||kindOf(r))+' - mix.mp3',b])}else for(let i=0;i<ids.length;i++){const n=l.findIndex(x=>x[0]===ids[i]),m=l[n]?.[1];if(!m)continue;const nm=m.name||'Untitled';
@@ -1274,6 +1305,7 @@ const rank=x=>Number.isFinite(x.pos)?x.pos:-num(x.at),order=()=>[...recs].sort((
 const day=t=>new Date(num(t,Date.now())).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 function show(id){if(id===cur)return;reset();pending=null;sel=null;openId=null;talkId=null;mainForm.clear();cur=id;soloL.clear();try{if(id)location.hash=id;else if(location.hash)history.pushState(null,'',location.pathname)}catch{}ui();if(id)layReconcile()}
 function ui(){if(!gotR)return;if(cur&&!recs.has(cur)){cur=null;reset()}
+  mixLoad();
   feedDraw();   /* names in the log come from these maps, so redraw when they move */
   if(!cur){const h=location.hash.slice(1);if(recs.has(h))cur=h}
   $('wait').hidden=true;$('empty').hidden=recs.size>0;$('app').hidden=!recs.size;$('tp').hidden=!cur;

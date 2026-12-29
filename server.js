@@ -126,7 +126,10 @@ function ink(B, p, erase) {  // same steps as the page takes, so everyone ends u
 const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', ...extra }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
 const body = (req, max) => new Promise((ok, no) => { const a = []; let n = 0; req.on('data', d => { n += d.length; if (n > max) { no({ code: 413 }); req.destroy(); } else a.push(d); }); req.on('end', () => ok(Buffer.concat(a))); req.on('error', no); });
 const json = async (req, max) => { let v; try { v = JSON.parse((await body(req, max)).toString('utf8')); } catch (e) { throw e.code ? e : { code: 400 }; } if (!v || typeof v !== 'object' || Array.isArray(v)) throw { code: 400 }; return v; };
-const PAGES = { '/': ['index.html', 'text/html; charset=utf-8'], '/host.js': ['host.js', 'text/javascript'], '/mediabunny.js': ['mediabunny.js', 'text/javascript'], '/lamejs.js': ['lamejs.js', 'text/javascript'], '/fflate.js': ['fflate.js', 'text/javascript'], '/smplr.mjs': ['smplr.mjs', 'text/javascript'] };
+const PAGES = { '/': ['index.html', 'text/html; charset=utf-8'], '/host.js': ['host.js', 'text/javascript'], '/mediabunny.js': ['mediabunny.js', 'text/javascript'], '/lamejs.js': ['lamejs.js', 'text/javascript'], '/fflate.js': ['fflate.js', 'text/javascript'], '/smplr.mjs': ['smplr.mjs', 'text/javascript'],
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'], '/sw.js': ['sw.js', 'text/javascript'],
+  '/icon-180.png': ['icon-180.png', 'image/png'], '/icon-192.png': ['icon-192.png', 'image/png'],
+  '/icon-512.png': ['icon-512.png', 'image/png'], '/icon-512m.png': ['icon-512m.png', 'image/png'] };
 const page = f => fs.readFileSync(path.join(__dirname, 'public', f));
 
 async function handle(req, res) {
@@ -149,11 +152,17 @@ async function handle(req, res) {
     return send(res, 200, { ok: true }, undefined, { 'set-cookie': `cc=${v}.${sign(B, v)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${180 * 86400}${https ? '; Secure' : ''}` });
   }
 
+  /* The icons, the manifest and the worker hold nothing private, and a phone
+     asks for them before anyone has signed in -- behind the gate they 401 and
+     the app can't be installed. */
+  const OPEN = { '/manifest.webmanifest': 1, '/sw.js': 1, '/icon-180.png': 1, '/icon-192.png': 1, '/icon-512.png': 1, '/icon-512m.png': 1 };
+  if (OPEN[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/sw.js' ? {} : { 'cache-control': 'public, max-age=3600' });
+
   const sess = who(req);
   if (!sess) return p === '/' ? send(res, 200, page('login.html'), 'text/html; charset=utf-8') : send(res, 401, { code: 'not_granted', message: 'Sign in again.' });
   const { B, id: me } = sess;
   if (p === '/logout') return send(res, 302, '', 'text/plain', { location: '/', 'set-cookie': 'cc=; Path=/; HttpOnly; Max-Age=0' });
-  if (PAGES[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/' ? {} : { 'cache-control': 'private, max-age=3600' });
+  if (PAGES[p] && m === 'GET') return send(res, 200, page(PAGES[p][0]), PAGES[p][1], p === '/' || p === '/sw.js' ? {} : { 'cache-control': 'private, max-age=3600' });
   if (p === '/api/me') return send(res, 200, { id: me, users: B.users, band: B.slug, bandName: B.name });
   if (p === '/api/log' && m === 'GET') return send(res, 200, { log: B.log });
   if (p === '/api/say' && m === 'POST') {

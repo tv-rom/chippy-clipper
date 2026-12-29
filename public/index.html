@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <title>ChipClip</title>
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d1d1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChipClip">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
 <style>
 :root{color-scheme:dark;--y:#f0d722;--b:#8f9dff;--k:#0d0d0c;--bg:#c0c0bc;--w:#e6e5df;--g:#9b9a93;--t:var(--g);--lo:color-mix(in srgb,var(--y) 42%,var(--k));--dim:color-mix(in srgb,var(--y) 13%,var(--k));--ln:#33332f;--fr:transparent;--ty:"Courier Prime","Courier New",Courier,monospace}
@@ -2204,7 +2212,12 @@ for(const i of[0,1]){const n=i+1,box=$('c'+n);box.innerHTML=SW.map(([w,c])=>`<bu
   const tp=()=>{bar.classList.toggle('shut',!open);tb.setAttribute('aria-expanded',open)};
   tb.onclick=()=>{open=!open;keep('cc-theme',open?'1':'0');tp()};tp()}
   $('out').onclick=()=>{location.href='/logout'};
-  const nb=$('night'),lab=()=>nb.textContent=root.classList.contains('night')?'day':'night';nb.onclick=()=>{keep('cc-day',root.classList.toggle('night')?'0':'1');lab();wallPaint()};lab()}
+  const nb=$('night'),lab=()=>nb.textContent=root.classList.contains('night')?'day':'night';
+  /* installed on a phone, this colours the status bar, so keep it with the theme */
+  const tint=()=>{const m=document.querySelector('meta[name=theme-color]');
+    if(m)m.content=getComputedStyle(root).getPropertyValue('--bg').trim()||'#1d1d1c'};
+  nb.onclick=()=>{keep('cc-day',root.classList.toggle('night')?'0':'1');lab();tint();wallPaint()};lab();tint()}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 /* ---------- the wall ---------- */
 async function startWall(W){const w=W.w,h=W.h,S=3,cv=$('wc'),x=cv.getContext('2d'),box=$('wall');let bits=new Uint8Array(w*h/8),tool='',stroke=null,last=0,q=Promise.resolve(),ready=false,wait=[];
